@@ -1469,17 +1469,17 @@ function atalayaHTML(wi){
     if (p.heading) h += "<h2 class=\"sec\">" + esc(p.heading) + "</h2>";
     h += '<div class="qline">' + p.num + ". " + linkify(esc(p.q)) + "</div>";
     if (p.image) h += figHTML(p.image, p.imageCaption, p.imageAsterisk ? (p.q ? p.q + " " + p.imageAsterisk : p.imageAsterisk) : p.q);
-    h += blocks(p.a, bp + "ata-" + p.num.replace(/\s/g,"") + "-a");
+    h += blocks(p.a, bp + "ata-" + String(p.num).replace(/\s/g,"") + "-a");
     if (p.extraQ){
       h += '<div class="extrabox"><div class="k">Pregunta adicional</div>' +
         '<div class="qline" style="margin-top:4px">' + linkify(esc(p.extraQ)) + "</div>" +
-        blocks(p.extraA, bp + "ata-" + p.num.replace(/\s/g,"") + "-ea") + "</div>";
+        blocks(p.extraA, bp + "ata-" + String(p.num).replace(/\s/g,"") + "-ea") + "</div>";
     }
     /* Segunda pregunta adicional (solo semanas que la traen en data.js). */
     if (p.extraQ2){
       h += '<div class="extrabox"><div class="k">Pregunta adicional</div>' +
         '<div class="qline" style="margin-top:4px">' + linkify(esc(p.extraQ2)) + "</div>" +
-        blocks(p.extraA2, bp + "ata-" + p.num.replace(/\s/g,"") + "-ea2") + "</div>";
+        blocks(p.extraA2, bp + "ata-" + String(p.num).replace(/\s/g,"") + "-ea2") + "</div>";
     }
     return h;
   }).join("");
@@ -1648,7 +1648,7 @@ function panelHTML(){
   }
   return head("Panel para publicar") +
   '<p class="panelhint">Cada asignación se prepara por separado. Elige una pestaña, pega todo el texto en el cuadro grande y toca <b>Separar automáticamente</b>. Revisa los campos, agrega imagen si quieres, y al final ve a <b>Publicar</b>.</p>' +
-  '<div class="paneltabs">'+tabBtns+'</div>' + '<div class="panel-date-badge" style="font-size:13px;color:#555;margin:6px 2px">📅 Semana: </div>' +
+  '<div class="paneltabs">'+tabBtns+'</div>' + '<div class="panel-date-badge" style="font-size:13px;color:#555;margin:6px 2px">📅 Semana: </div>' + '<div class="panelrow" style="margin:8px 2px"><button class="panelbtn primary" id="panelSaveTop">💾 Guardar</button><button class="panelbtn" id="panelApplyTop">✅ Aplicar</button><button class="panelbtn warn" id="panelDeleteTop">🗑️ Borrar cambios</button></div>' +
   // SEMANA
   '<div class="panel-tab'+(panelTab==="semana"?" on":"")+'" data-tabpanel="semana"><div class="panelbox"><h3>Semana a editar</h3><label class="panellabel">Elige una semana</label><select class="panelselect" id="panelWeekSelect">'+opts+'</select><div class="panelrow"><button class="panelbtn" id="panelNewWeek">➕ Nueva semana</button><button class="panelbtn" id="panelPreviewWeek">👁️ Ver semana</button></div><label class="panellabel">Rango</label><input class="panelinput" id="pw_range" placeholder="30 de noviembre al 6 de diciembre de 2026"><div class="panelrow"><div style="flex:1;min-width:130px"><label class="panellabel">Fecha inicio</label><input class="panelinput" id="pw_start" type="date"></div><div style="flex:1;min-width:130px"><label class="panellabel">Fecha fin</label><input class="panelinput" id="pw_end" type="date"></div></div></div></div>' +
   // TESOROS
@@ -1670,7 +1670,7 @@ function panelHTML(){
   // PENSAMIENTO
   '<div class="panel-tab'+(panelTab==="pensamiento"?" on":"")+'" data-tabpanel="pensamiento">' + pasteBox("paste_pensamiento","Pegar Pensamiento para meditar","Pega tipo, referencia y texto del pensamiento.") + '<div class="panelbox"><h3>Pensamiento para meditar</h3><label class="panellabel">Elige un pensamiento</label><select class="panelselect" id="panelPensSelect">'+pensOpts+'</select><div class="panelrow"><button class="panelbtn" id="panelNewPens">➕ Nuevo pensamiento</button><button class="panelbtn" id="panelViewPens">👁️ Ver pensamientos</button></div><label class="panellabel">Orden</label><input class="panelinput" id="ppens_orden" type="number"><label class="panellabel">Tipo</label><input class="panelinput" id="ppens_tipo"><label class="panellabel">Referencia</label><input class="panelinput" id="ppens_referencia"><label class="panellabel">Texto</label><textarea class="paneltextarea big" id="ppens_texto"></textarea><label class="panellabel">Descripción</label><textarea class="paneltextarea" id="ppens_descripcion"></textarea><label class="panellabel">Imagen (ruta, opcional)</label><input class="panelinput" id="ppens_image"></div></div>' +
   // PUBLICAR
-  '<div class="panel-tab'+(panelTab==="publicar"?" on":"")+'" data-tabpanel="publicar"><div class="panelbox"><h3>Guardar y publicar</h3><p class="panelhint">“Aplicar en este dispositivo” muestra los cambios solo aquí. Para que lo vean todos, usa “Exportar data.js” y envía ese archivo para publicarlo en el mismo enlace.</p><div class="panelrow"><button class="panelbtn" id="panelSaveDraft">💾 Guardar borrador</button><button class="panelbtn" id="panelLoadDraft">📂 Cargar borrador</button></div><div class="panelrow"><button class="panelbtn primary" id="panelApplyLocal">✅ Aplicar en este dispositivo</button><button class="panelbtn" id="panelExport">⬇️ Exportar data.js</button></div><div class="panelrow"><button class="panelbtn" id="panelWhatsApp">💬 Pedir publicación por WhatsApp</button><button class="panelbtn warn" id="panelClearLocal">🧹 Quitar cambios locales</button></div><p class="panelstatus" id="panelStatus"></p></div></div>';
+  '<div class="panel-tab'+(panelTab==="publicar"?" on":"")+'" data-tabpanel="publicar"><div class="panelbox"><h3>Guardar y publicar</h3><p class="panelhint">“Aplicar en este dispositivo” muestra los cambios solo aquí. Para que lo vean todos, usa “Exportar data.js” y envía ese archivo para publicarlo en el mismo enlace.</p><div class="panelrow"><button class="panelbtn" id="panelSaveDraft">💾 Guardar borrador</button><button class="panelbtn" id="panelLoadDraft">📂 Cargar borrador</button></div><div class="panelrow"><button class="panelbtn primary" id="panelApplyLocal">✅ Aplicar en este dispositivo</button><button class="panelbtn" id="panelExport">⬇️ Exportar data.js</button></div><div class="panelrow"><button class="panelbtn" id="panelWhatsApp">💬 Pedir publicación por WhatsApp</button><button class="panelbtn warn" id="panelClearLocal">🧹 Quitar cambios locales</button></div><div class="panelrow"><button class="panelbtn warn" id="panelDeleteDraft">🗑️ Borrar borrador guardado</button><button class="panelbtn warn" id="panelDeleteWeek">🗑️ Borrar esta semana</button></div><p class="panelstatus" id="panelStatus"></p></div></div>';
 }
 function panelSetVal(id, v){ const el=$(id); if(el) el.value = v==null?"":v; }
 function panelGetVal(id){ const el=$(id); return el ? el.value : ""; }
@@ -2173,6 +2173,11 @@ function panelBind(){
   const ex=$("#panelExport"); if(ex) ex.addEventListener("click",panelExport);
   const wa=$("#panelWhatsApp"); if(wa) wa.addEventListener("click",()=>{ panelSaveWeek(); const w=panelWeek(); const msg="Hola, quiero publicar una semana en Ayudas para las Reuniones. Semana: "+(w.range||"")+". Ya preparé el contenido en el panel y puedo enviar el archivo data.js."; window.open((SUPPORT_WHATSAPP_LINK||"")+"?text="+encodeURIComponent(msg),"_blank"); });
   const cl=$("#panelClearLocal"); if(cl) cl.addEventListener("click",()=>{ localStorage.removeItem("ar1_panel_published"); panelStatus("Cambios locales quitados. Recargando…"); setTimeout(()=>location.reload(),600); });
+  const st=$("#panelSaveTop"); if(st) st.addEventListener("click",()=>{ panelApplyUploadedImages(); panelSaveWeek(); panelSaveDaily(); panelSaveIll(); panelSavePens(); store.set("ar1_panel_draft",{weeks:WEEKS,daily:DATA.daily,illustrations:DATA.illustrations,pensamientos:DATA.pensamientos,when:Date.now()}); panelStatus("Guardado en este dispositivo."); });
+  const at=$("#panelApplyTop"); if(at) at.addEventListener("click",()=>{ panelApplyUploadedImages(); panelSaveWeek(); panelSaveDaily(); panelSaveIll(); panelSavePens(); store.set("ar1_panel_published",{weeks:WEEKS,daily:DATA.daily,illustrations:DATA.illustrations,pensamientos:DATA.pensamientos,when:Date.now()}); panelStatus("Aplicado en este dispositivo. Recargando…"); setTimeout(()=>location.reload(),600); });
+  const dt=$("#panelDeleteTop"); if(dt) dt.addEventListener("click",()=>{ if(!confirm("¿Borrar borrador y cambios locales del panel?")) return; localStorage.removeItem("ar1_panel_draft"); localStorage.removeItem("ar1_panel_published"); panelStatus("Borrado. Recargando…"); setTimeout(()=>location.reload(),600); });
+  const dd=$("#panelDeleteDraft"); if(dd) dd.addEventListener("click",()=>{ localStorage.removeItem("ar1_panel_draft"); panelStatus("Borrador borrado."); });
+  const dw=$("#panelDeleteWeek"); if(dw) dw.addEventListener("click",()=>{ if(WEEKS.length<=1){ panelStatus("No se puede borrar la única semana."); return; } if(!confirm("¿Borrar esta semana del panel?")) return; panelSaveWeek(); panelSaveDaily(); WEEKS.splice(panelWi,1); panelWi=Math.max(0,panelWi-1); render(); });
   const illSel=$("#panelIllSelect"); if(illSel) illSel.addEventListener("change",()=>{ panelSaveIll(); panelIllIdx=parseInt(illSel.value,10)||0; panelLoadIll(); });
   const newIll=$("#panelNewIll"); if(newIll) newIll.addEventListener("click",()=>{ panelSaveIll(); panelSavePens(); const n=(DATA.illustrations||[]).length+1; DATA.illustrations.push({num:n,title:"",bibleText:"",teaching:"",example:"",explanation:"",application:"",images:[]}); panelIllIdx=DATA.illustrations.length-1; render(); });
   const viewIll=$("#panelViewIll"); if(viewIll) viewIll.addEventListener("click",()=>{ panelSaveIll(); location.hash="#/ilustraciones"; });
