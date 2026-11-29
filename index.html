@@ -289,6 +289,31 @@ a.wolmini{color:#3d6f9f}
 a.wol{background:#3d6f9f;border-radius:4px}
 .thought .q{font-size:19px;line-height:1.6}
 .foot{border-top:1px solid #e0e0e0;padding-top:14px}
+/* Cinta horizontal estilo película para lo nuevo */
+.ribbon-wrap{margin:14px 0 18px}
+.ribbon-title{font-size:15px;font-weight:700;color:#222;margin:0 2px 8px;display:flex;align-items:center;gap:6px}
+.ribbon{display:flex;gap:12px;overflow-x:auto;padding:10px 2px 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.ribbon::-webkit-scrollbar{height:6px}
+.ribbon::-webkit-scrollbar-thumb{background:#ccc;border-radius:3px}
+.ribbon-card{flex:0 0 168px;scroll-snap-align:start;background:#fff;border:1px solid #e0e0e0;border-radius:4px;overflow:hidden;cursor:pointer;text-align:left;padding:0;font-family:inherit}
+.ribbon-card .rc-img{height:92px;background:#f2f2f2;display:flex;align-items:center;justify-content:center;font-size:34px;position:relative}
+.ribbon-card .rc-img::before,.ribbon-card .rc-img::after{content:"";position:absolute;left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,#222 0 10px,transparent 10px 20px);opacity:.12}
+.ribbon-card .rc-img::before{top:0}.ribbon-card .rc-img::after{bottom:0}
+.ribbon-card .rc-body{padding:10px}
+.ribbon-card .rc-k{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#3d6f9f;font-weight:700}
+.ribbon-card .rc-t{font-size:14px;font-weight:700;color:#222;line-height:1.3;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ribbon-card .rc-s{font-size:12px;color:#666;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* Acordeón de secciones principales */
+.acc{border:1px solid #e0e0e0;border-radius:4px;background:#fff;margin:10px 0;overflow:hidden}
+.acc-head{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:0;padding:14px;font-size:16px;font-weight:700;color:#222;cursor:pointer;font-family:inherit}
+.acc-head .acc-arr{margin-left:auto;color:#3d6f9f;font-size:18px;transition:transform .2s}
+.acc.open .acc-head .acc-arr{transform:rotate(90deg)}
+.acc-body{display:none;padding:0 14px 14px}
+.acc.open .acc-body{display:block}
+.acc-body .blk{margin:8px 0}
+.acc-sub{border-top:1px solid #f0f0f0;padding:10px 0}
+.acc-sub:first-child{border-top:0}
+.acc-sub h3{font-size:15px;margin:0 0 6px;color:#222}
 
 </style>
 </head>
@@ -1211,24 +1236,51 @@ function homeHTML(){
      fija): enlazan a su ruta y toman de ella títulos y rango. Las semanas
      futuras no aparecen en Inicio. */
   const CW = WEEKS[CUR];
+  function subLinks(section){
+    const w = CW;
+    if(section==="tesoros") return [["Objetivo",wkRoute("tesoros",CUR)],["Desarrollo",wkRoute("tesoros",CUR)]];
+    if(section==="perlas") return (w.perlas||[]).slice(0,20).map((p,i)=>[p.ref||("Perla "+(i+1)),wkRoute("perlas",CUR)]);
+    if(section==="vida") return (w.vida?.sections||[]).map(s=>[s.label||"Sección",wkRoute("vida",CUR)]);
+    if(section==="estudio") return (w.estudio?.items||[]).map(it=>[(it.n?it.n+". ":"")+(it.q||it.group||"Pregunta"),wkRoute("estudio",CUR)]);
+    if(section==="discurso") return [[(w.discurso?.title)||"Discurso",wkRoute("discurso",CUR)]];
+    if(section==="atalaya") return (w.atalaya?.paragraphs||[]).map(p=>["Párrafo "+p.num+(p.q?": "+String(p.q).slice(0,60):""),wkRoute("atalaya",CUR)]);
+    return [];
+  }
+  function accRow(route,icon,title,small,section){
+    const subs=subLinks(section);
+    const subHTML=subs.length?subs.map(s=>'<button class="row" data-go="'+s[1]+'" style="padding:10px 14px;font-size:14px;font-weight:400"><span>'+esc(s[0])+'</span><span class="arr">›</span></button>').join(""):'<div class="empty">Sin contenido todavía.</div>';
+    return '<div class="acc" data-acc><button class="acc-head" data-acc-head><span class="ric" style="width:38px;height:38px;border-radius:4px;background:#f2f2f2;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none">'+icon+'</span><span style="text-align:left">'+esc(title)+'<small style="display:block;font-weight:400;color:#666;font-size:13px;margin-top:2px">'+esc(small)+'</small></span><span class="acc-arr">›</span></button><div class="acc-body"><div class="card" style="margin:0">'+subHTML+'</div><button class="row" data-go="'+route+'" style="margin-top:8px;font-weight:700;color:#3d6f9f"><span>Abrir sección completa</span><span class="arr">›</span></button></div></div>';
+  }
+  const ribbonCards=[
+    [wkRoute("tesoros",CUR),"📖","Tesoros",CW.tesoros?CW.tesoros.title:"",CW.range],
+    [wkRoute("perlas",CUR),"💎","Perlas",(CW.perlas?CW.perlas.length:0)+" perlas",CW.range],
+    [wkRoute("vida",CUR),"👥","Vida cristiana",CW.vida?CW.vida.title:"",CW.range],
+    [wkRoute("estudio",CUR),"🎓","Estudio",CW.estudio?CW.estudio.chapter:"",CW.range],
+    [wkRoute("discurso",CUR),"🎤","Discurso",(CW.discurso&&CW.discurso.title)||"Próximamente",CW.range],
+    [wkRoute("atalaya",CUR),"📚","Atalaya",CW.atalaya?CW.atalaya.title:"",CW.range],
+    ["#/textos","📆","Texto diario","Texto de hoy",CW.range],
+    ["#/ilustraciones","🖼️","Ilustración","Ilustraciones",CW.range],
+    ["#/pensamientos","💭","Pensamiento","Para meditar",CW.range]
+  ].map(c=>'<button class="ribbon-card" data-go="'+c[0]+'"><div class="rc-img">'+c[1]+'</div><div class="rc-body"><div class="rc-k">'+esc(c[2])+'</div><div class="rc-t">'+esc(c[3])+'</div><div class="rc-s">'+esc(c[4])+'</div></div></button>').join("");
+  const ribbonHTML='<div class="ribbon-wrap"><div class="ribbon-title">🎞️ Lo nuevo esta semana</div><div class="ribbon">'+ribbonCards+'</div></div>';
   const wkRows = {
     entre: [
-      [wkRoute("tesoros", CUR), "📖", "Tesoros de la Biblia", CW.tesoros ? CW.tesoros.title : "Sin contenido"],
-      [wkRoute("perlas", CUR), "💎", "Busquemos perlas escondidas", (CW.perlas ? CW.perlas.length : 0) + " perlas · " + CW.range],
-      [wkRoute("vida", CUR), "👥", "Nuestra vida cristiana", CW.vida ? CW.vida.title : "Sin contenido"],
-      [wkRoute("estudio", CUR), "🎓", "Estudio bíblico de la congregación", CW.estudio ? CW.estudio.chapter : "Sin contenido"]
+      accRow(wkRoute("tesoros", CUR), "📖", "Tesoros de la Biblia", CW.tesoros ? CW.tesoros.title : "Sin contenido", "tesoros"),
+      accRow(wkRoute("perlas", CUR), "💎", "Busquemos perlas escondidas", (CW.perlas ? CW.perlas.length : 0) + " perlas · " + CW.range, "perlas"),
+      accRow(wkRoute("vida", CUR), "👥", "Nuestra vida cristiana", CW.vida ? CW.vida.title : "Sin contenido", "vida"),
+      accRow(wkRoute("estudio", CUR), "🎓", "Estudio bíblico de la congregación", CW.estudio ? CW.estudio.chapter : "Sin contenido", "estudio")
     ],
     fin: [
-      [wkRoute("discurso", CUR), "🎤", "Discurso público", (CW.discurso && CW.discurso.title) || "Sin contenido publicado"],
-      [wkRoute("atalaya", CUR), "📚", "Estudio de La Atalaya", CW.atalaya ? CW.atalaya.title : "Sin contenido"]
+      accRow(wkRoute("discurso", CUR), "🎤", "Discurso público", (CW.discurso && CW.discurso.title) || "Sin contenido publicado", "discurso"),
+      accRow(wkRoute("atalaya", CUR), "📚", "Estudio de La Atalaya", CW.atalaya ? CW.atalaya.title : "Sin contenido", "atalaya")
     ]
   };
-  const rows = (homeTab === "mas" ? TABS.mas.rows : wkRows[homeTab]).map(r =>
-    '<button class="row" data-go="' + r[0] + '"><span class="ric">' + r[1] + '</span><span>' + esc(r[2]) + "<small>" + esc(r[3]) + '</small></span><span class="arr">›</span></button>').join("");
+  const rowsHTML = homeTab === "mas" ? '<div class="card">' + TABS.mas.rows.map(r => '<button class="row" data-go="' + r[0] + '"><span class="ric">' + r[1] + '</span><span>' + esc(r[2]) + "<small>" + esc(r[3]) + '</small></span><span class="arr">›</span></button>').join("") + "</div>" : (wkRows[homeTab]||[]).join("");
   return '<div class="hero"><div class="k">✦ Ayudas para las Reuniones</div>' +
     "<p>Prepara y consulta el contenido de las reuniones, el texto diario y las ilustraciones.</p></div>" +
+    ribbonHTML +
     '<div class="tabs">' + tabs + "</div>" +
-    '<div class="card">' + rows + "</div>" +
+    rowsHTML +
     pensCardHTML(pensActivo(), true) +
     newsHTML() +
     '<div class="foot">Fuentes oficiales: JW.ORG y la Biblioteca en Línea Watchtower</div>';
@@ -1395,9 +1447,9 @@ function vidaHTML(wi){
     "<h1 class=\"screen\" style=\"font-size:20px\">" + esc(v.title) + "</h1>";
   if (v.image && v.imageAfterSection == null) h += oneImg(v.image, v.imageCaption, v.imageAlt || v.title);
   h += v.sections.map((s,i) => {
-    let sh = "<h2 class=\"sec\">" + esc(s.label) + "</h2>" + blocks(s.text, p + "vida-" + i);
-    if (v.image && v.imageAfterSection === i) sh += oneImg(v.image, v.imageCaption, v.imageAlt || v.title);
-    return sh;
+    let body = blocks(s.text, p + "vida-" + i);
+    if (v.image && v.imageAfterSection === i) body += oneImg(v.image, v.imageCaption, v.imageAlt || v.title);
+    return '<div class="acc' + (i===0 ? ' open' : '') + '" data-acc-item><button class="acc-head" data-acc-item-head><span>' + esc(s.label) + '</span><span class="acc-arr">›</span></button><div class="acc-body">' + body + '</div></div>';
   }).join("");
   return h + weeksListHTML("vida", wi, "👥", w2 => w2.vida ? w2.vida.title : "Sin contenido") + noteBox(id);
 }
@@ -1407,16 +1459,16 @@ function estudioHTML(wi){
   if (!e0) return sinContenidoHTML("estudio", wi, "🎓", "Estudio bíblico de la congregación", w2 => w2.estudio ? w2.estudio.chapter : "Sin contenido");
   const items = e0.items.map((it, i) => {
     const key = it.n != null ? it.n : "x" + i;
-    let h = "";
-    if (it.group) h += "<h2 class=\"sec\">" + esc(it.group) + "</h2>";
-    if (it.q) h += '<div class="qline">' + (it.n != null ? it.n + ". " : "") + linkify(esc(it.q)) + "</div>";
-    if (it.extra) h += '<p class="blk" style="font-style:italic;color:var(--muted)">Investigue un poco más: ' + linkify(esc(it.extra)) + "</p>";
-    if (it.image && !it.sub) h += imgHTML(it.image, it.q || e0.chapter);
-    if (it.a) h += blocks(it.a, p + "est-" + key + "-a");
-    if (it.sub) h += it.sub.map((s, j) =>
+    let body = "";
+    if (it.group) body += "<h2 class=\"sec\">" + esc(it.group) + "</h2>";
+    if (it.extra) body += '<p class="blk" style="font-style:italic;color:var(--muted)">Investigue un poco más: ' + linkify(esc(it.extra)) + "</p>";
+    if (it.image && !it.sub) body += imgHTML(it.image, it.q || e0.chapter);
+    if (it.a) body += blocks(it.a, p + "est-" + key + "-a");
+    if (it.sub) body += it.sub.map((s, j) =>
       '<div class="qline">' + linkify(esc(s.q)) + "</div>" + blocks(s.a, p + "est-" + key + "-s" + j)).join("");
-    if (it.image && it.sub) h += imgHTML(it.image, it.group || e0.chapter);
-    return h;
+    if (it.image && it.sub) body += imgHTML(it.image, it.group || e0.chapter);
+    const headLabel = (it.n != null ? it.n + ". " : "") + (it.q || it.group || "Pregunta");
+    return '<div class="acc' + (i===0 ? ' open' : '') + '" data-acc-item><button class="acc-head" data-acc-item-head><span>' + linkify(esc(headLabel)) + '</span><span class="acc-arr">›</span></button><div class="acc-body">' + body + '</div></div>';
   }).join("");
   return screenBar(id, "Estudio bíblico de la congregación", wkRoute("estudio", wi)) +
     head("Estudio bíblico de la congregación", chips([wk.range, "Lectura: " + e0.reading])) +
@@ -1464,24 +1516,22 @@ function atalayaHTML(wi){
   wi = resolveWi(wi);
   const wk = WEEKS[wi], a0 = wk.atalaya, bp = wkPrefix(wi), id = "atalaya" + wkSuffix(wi);
   if (!a0) return sinContenidoHTML("atalaya", wi, "📚", "Estudio de La Atalaya", w2 => w2.atalaya ? w2.atalaya.title : "Sin contenido");
-  const ps = a0.paragraphs.map(p => {
-    let h = "";
-    if (p.heading) h += "<h2 class=\"sec\">" + esc(p.heading) + "</h2>";
-    h += '<div class="qline">' + p.num + ". " + linkify(esc(p.q)) + "</div>";
-    if (p.image) h += figHTML(p.image, p.imageCaption, p.imageAsterisk ? (p.q ? p.q + " " + p.imageAsterisk : p.imageAsterisk) : p.q);
-    h += blocks(p.a, bp + "ata-" + String(p.num).replace(/\s/g,"") + "-a");
+  const ps = a0.paragraphs.map((p,pi) => {
+    let body = "";
+    if (p.heading) body += "<h2 class=\"sec\">" + esc(p.heading) + "</h2>";
+    if (p.image) body += figHTML(p.image, p.imageCaption, p.imageAsterisk ? (p.q ? p.q + " " + p.imageAsterisk : p.imageAsterisk) : p.q);
+    body += blocks(p.a, bp + "ata-" + String(p.num).replace(/\s/g,"") + "-a");
     if (p.extraQ){
-      h += '<div class="extrabox"><div class="k">Pregunta adicional</div>' +
+      body += '<div class="extrabox"><div class="k">Pregunta adicional</div>' +
         '<div class="qline" style="margin-top:4px">' + linkify(esc(p.extraQ)) + "</div>" +
         blocks(p.extraA, bp + "ata-" + String(p.num).replace(/\s/g,"") + "-ea") + "</div>";
     }
-    /* Segunda pregunta adicional (solo semanas que la traen en data.js). */
     if (p.extraQ2){
-      h += '<div class="extrabox"><div class="k">Pregunta adicional</div>' +
+      body += '<div class="extrabox"><div class="k">Pregunta adicional</div>' +
         '<div class="qline" style="margin-top:4px">' + linkify(esc(p.extraQ2)) + "</div>" +
         blocks(p.extraA2, bp + "ata-" + String(p.num).replace(/\s/g,"") + "-ea2") + "</div>";
     }
-    return h;
+    return '<div class="acc' + (pi===0 ? ' open' : '') + '" data-acc-item><button class="acc-head" data-acc-item-head><span>' + p.num + ". " + linkify(esc(p.q||"")) + '</span><span class="acc-arr">›</span></button><div class="acc-body">' + body + '</div></div>';
   }).join("");
   return screenBar(id, "Estudio de La Atalaya", wkRoute("atalaya", wi)) +
     head("Estudio de La Atalaya", chips([a0.dateLabel])) +
@@ -2319,6 +2369,8 @@ function render(){
   app.innerHTML = html;
   $("#backBtn").style.display = (r === "") ? "none" : "";
   app.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { location.hash = b.dataset.go; }));
+  app.querySelectorAll("[data-acc-head]").forEach(b => b.addEventListener("click", (e) => { e.preventDefault(); const acc=b.closest("[data-acc]"); if(!acc) return; const wasOpen=acc.classList.contains("open"); app.querySelectorAll("[data-acc].open").forEach(x=>x.classList.remove("open")); if(!wasOpen) acc.classList.add("open"); }));
+  app.querySelectorAll("[data-acc-item-head]").forEach(b => b.addEventListener("click", (e) => { e.preventDefault(); const acc=b.closest("[data-acc-item]"); if(!acc) return; const wasOpen=acc.classList.contains("open"); acc.classList.toggle("open", !wasOpen); }));
   app.querySelectorAll("[data-pubaudio]").forEach(b => b.addEventListener("click", () => {
     const w2 = WEEKS[parseInt(b.dataset.wi, 10)];
     if (!w2) return;
