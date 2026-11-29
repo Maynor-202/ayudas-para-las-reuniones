@@ -1828,7 +1828,7 @@ function panelShowTab(tab){
 }
 function splitParagraphs(txt){
   if(!txt) return [];
-  const t=String(txt).trim();
+  const t=String(txt).replace(/\\([.)])/g,"$1").trim();
   // Separar por párrafos numerados o por líneas en blanco
   if(/\n\s*\d+\s*[.)]/.test(t)){
     const parts=t.split(/\n\s*(?=\d+\s*[.)])/).map(x=>x.trim()).filter(Boolean);
@@ -1839,24 +1839,79 @@ function splitParagraphs(txt){
 function firstLines(txt, n){
   return String(txt||"").split("\n").map(x=>x.trim()).filter(Boolean).slice(0,n||2);
 }
+// Quita encabezados de sección (p. ej. "TESOROS DE LA BIBLIA") al inicio.
+// Si el encabezado viene pegado al título en la misma línea, devuelve el resto.
+function stripSectionHeader(txt, headers){
+  let t=String(txt||"").replace(/\\([.)])/g,"$1").trim();
+  const lines=t.split("\n");
+  const isHeader=(l)=>headers.some(h=>l.trim().toLowerCase()===h.toLowerCase() || l.trim().toLowerCase().startsWith(h.toLowerCase()+" "));
+  if(lines.length && isHeader(lines[0])){
+    const first=lines[0].trim();
+    const h=headers.find(x=>first.toLowerCase().startsWith(x.toLowerCase()));
+    const rest=h?first.slice(h.length).trim():"";
+    if(rest) lines[0]=rest; else lines.shift();
+    t=lines.join("\n").trim();
+  }
+  return t;
+}
 function parseTesorosPaste(txt){
   const w=panelEnsureWeekShape(panelWeek());
-  const lines=firstLines(txt,6);
-  // Título: primera línea corta
-  if(lines[0] && lines[0].length<140 && !/minutos|min\./i.test(lines[0])) w.tesoros.title=lines[0];
-  // Lectura: línea con referencia bíblica o "Lectura:"
-  const lectLine=lines.find(l=>/lectura|jueces|ezequiel|salmo|mateo|lucas|juan|hechos|romanos|1 |2 /i.test(l));
-  if(lectLine) w.tesoros.reading=lectLine.replace(/lectura\s*:\s*/i,"");
-  const durLine=lines.find(l=>/minutos|min\./i.test(l));
-  if(durLine) w.tesoros.duration=durLine.match(/\d+\s*minutos?/i)?.[0]||durLine;
-  // Desarrollo: todo el texto, dividido por párrafos, quitando título/lectura/duración iniciales si se detectan
-  let body=txt;
-  // Objetivo: buscar sección "Objetivo"
-  const objMatch=txt.match(/objetivo\s*:\s*([\s\S]*?)(?:\n\s*\n|desarrollo\s*:|$)/i);
-  if(objMatch) w.tesoros.objective=objMatch[1].trim();
+  // 1) Quitar encabezado de sección y escapes "\." que vienen de Dola/ChatGPT
+  let clean=stripSectionHeader(txt,["TESOROS DE LA BIBLIA","Tesoros de la Biblia"]);
+  // 2) Campos etiquetados, si vienen
+  const labeled=(label)=>{ const m=clean.match(new RegExp(label+"\\s*:\\s*([^\\n]+)","i")); return m?m[1].trim():""; };
+  const objMatch=clean.match(/objetivo\s*:\s*([\s\S]*?)(?:\n\s*(?:desarrollo|lectura|duración|duracion)\s*:|$)/i);
+  const devMatch=clean.match(/desarrollo\s*:\s*([\s\S]*)$/i);
+  // 3) Lectura: SOLO etiqueta "Lectura:" o una línea que sea únicamente la referencia.
+  //    Nunca una línea de prosa que mencione un libro (eso repetía el título).
+  let reading=labeled("Lectura");
+  if(!reading){
+    const refOnly=clean.split("\n").map(x=>x.trim()).find(l=>/^(?:1 |2 |3 )?(?:Génesis|Éxodo|Levítico|Números|Deuteronomio|Josué|Jueces|Rut|1 Samuel|2 Samuel|1 Reyes|2 Reyes|1 Crónicas|2 Crónicas|Esdras|Nehemías|Ester|Job|Salmo|Salmos|Proverbios|Eclesiastés|Cantares|Isaías|Jeremías|Lamentaciones|Ezequiel|Daniel|Oseas|Joel|Amós|Abdías|Jonás|Miqueas|Nahúm|Habacuc|Sofonías|Hageo|Zacarías|Malaquías|Mateo|Marcos|Lucas|Juan|Hechos|Romanos|1 Corintios|2 Corintios|Gálatas|Efesios|Filipenses|Colosenses|1 Tesalonicenses|2 Tesalonicenses|1 Timoteo|2 Timoteo|Tito|Filemón|Hebreos|Santiago|1 Pedro|2 Pedro|1 Juan|2 Juan|3 Juan|Judas|Apocalipsis)\s+\d+(?:\s*[-–:]\s*\d+(?::\d+)?)?$/.test(l));
+    if(refOnly) reading=refOnly;
+  }
+  // 4) Duración: etiqueta, "(10 mins.)" o línea con minutos
+  let duration=labeled("Duración")||labeled("Duracion");
+  if(!duration){
+    const dm=clean.match(/\(\s*(\d+)\s*mins?\.?\s*\)/i) || clean.match(/(\d+)\s*minutos?/i);
+    if(dm) duration=dm[1]+" minutos";
+  }
+  // 5) Título: etiqueta "Título:" o primera línea útil (no encabezado, no referencia, no duración, no numerada)
+  let title=labeled("Título")||labeled("Titulo");
+  const consumed=new Set();
+  if(reading) consumed.add(reading);
+  if(duration) consumed.add(duration);
+  const titleLine=clean.split("\n").map(x=>x.trim()).filter(Boolean).find(l=>!consumed.has(l) && !/^(lectura|duración|duracion|objetivo|desarrollo)\s*:/i.test(l) && !/^\d+\s*[.)]/.test(l) && l.length<160 && !/minutos?|mins?\.?/i.test(l) && !/^(?:1 |2 )?(?:Ezequiel|Jueces|Salmo|Mateo|Lucas|Juan|Hechos|Romanos)\s+\d/.test(l));
+  if(!title && titleLine) title=titleLine.replace(/^\*\*|\*\*$/g,"").trim();
+  // 6) Desarrollo: contenido tras "Desarrollo:" si existe; si no, el texto sin
+  //    encabezado/título/lectura/duración/objetivo. Nunca el texto crudo completo.
+  let body;
+  if(devMatch) body=devMatch[1].trim();
+  else {
+    const skip=new Set(consumed);
+    if(titleLine) skip.add(titleLine);
+    body=clean.split("\n").filter(l=>{
+      const t=l.trim();
+      if(!t) return true;
+      if(skip.has(t)) return false;
+      if(/^(lectura|duración|duracion|objetivo|desarrollo|título|titulo)\s*:/i.test(t)) return false;
+      return true;
+    }).join("\n").trim();
+    if(objMatch && body.includes(objMatch[1].trim())) body=body.replace(objMatch[1].trim(),"").trim();
+    // Si la primera línea restante es el título pegado sin salto, quitarlo
+    if(title && body.startsWith(title)) body=body.slice(title.length).trim();
+  }
+  // 7) Asignar limpiando datos de la semana anterior cuando el pegado no trae el campo
+  w.tesoros.title=title||"";
+  w.tesoros.reading=reading||"";
+  w.tesoros.duration=duration||"";
+  w.tesoros.objective=objMatch?objMatch[1].trim():"";
   w.tesoros.development=splitParagraphs(body).join("\n\n");
   panelLoadWeek();
-  panelStatus("Tesoros separado por párrafos. Revisa y corrige.");
+  const falta=[];
+  if(!w.tesoros.title) falta.push("título");
+  if(!w.tesoros.reading) falta.push("lectura");
+  if(!w.tesoros.objective) falta.push("objetivo");
+  panelStatus(falta.length?("Tesoros separado. Revisa: falta "+falta.join(", ")+" (no se dejó texto de otra semana)."):"Tesoros separado por párrafos. Revisa y corrige.");
 }
 function parsePerlasPaste(txt){
   const w=panelEnsureWeekShape(panelWeek());
