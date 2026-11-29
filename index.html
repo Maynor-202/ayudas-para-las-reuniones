@@ -2013,25 +2013,58 @@ function parseAtalayaPaste(txt){
   panelStatus("Atalaya separada en "+paras.length+" párrafo(s) con pregunta/respuesta. Revisa adicionales.");
 }
 function parseDiarioPaste(txt){
-  const d=(DATA.daily||[])[panelDailyIdx]||{};
-  const lines=firstLines(txt,8);
-  // Fecha
-  const dateMatch=txt.match(/(\d{4})-(\d{2})-(\d{2})/);
-  if(dateMatch) d.date=dateMatch[0];
+  txt = txt.replace(/ENLACE A JW\.ORG\s*/gi,"").replace(/TEMA O CATEGORÍA\s*/gi,"Tema: ").replace(/TEMA O CATEGORIA\s*/gi,"Tema: ");
+  // Fecha: YYYY-MM-DD o desde URL /YYYY/MM/DD
+  let dateStr="";
+  const dm1=txt.match(/(\d{4})-(\d{2})-(\d{2})/);
+  const dm2=txt.match(/\/(\d{4})\/(\d{1,2})\/(\d{1,2})(?:\s|$|\?)/);
+  if(dm1) dateStr=dm1[0];
+  else if(dm2) dateStr=dm2[1]+"-"+String(dm2[2]).padStart(2,"0")+"-"+String(dm2[3]).padStart(2,"0");
+  // Enlace
+  const linkMatch=txt.match(/https?:\/\/[^\s]+/);
+  const link=linkMatch?linkMatch[0].trim():"";
+  // Buscar entrada por fecha si existe
+  let idx=panelDailyIdx;
+  if(dateStr){
+    const found=(DATA.daily||[]).findIndex(x=>x.date===dateStr);
+    if(found>=0){ idx=found; panelDailyIdx=found; }
+  }
+  const d=(DATA.daily||[])[idx]||{date:dateStr,label:"",weekday:"",ref:"",verse:"",comment:"",example:"",lessons:"",link:""};
+  if(dateStr) d.date=dateStr;
+  if(link) d.link=link;
   const refMatch=txt.match(/((?:1 |2 |3 )?(?:Génesis|Éxodo|Salmo|Proverbios|Isaías|Mateo|Marcos|Lucas|Juan|Hechos|Romanos|1 Corintios|2 Corintios|Gálatas|Efesios|Filipenses|Colosenses|1 Tesalonicenses|2 Tesalonicenses|1 Timoteo|2 Timoteo|Tito|Hebreos|Santiago|1 Pedro|2 Pedro|1 Juan|Judas|Apocalipsis|Josué|Jueces|Rut|Job|Ezequiel|Daniel|Oseas|Joel|Amós|Jonás|Miqueas|Nahúm|Habacuc|Sofonías|Hageo|Zacarías|Malaquías|Levítico|Números|Deuteronomio|1 Samuel|2 Samuel|1 Reyes|2 Reyes|1 Crónicas|2 Crónicas|Esdras|Nehemías|Ester|Eclesiastés|Cantares|Jeremías|Lamentaciones|Abdías)\s+\d+:\d+(?:[-–]\d+)?)/);
   if(refMatch) d.ref=refMatch[1];
-  // Campos por etiquetas
-  function after(label){ const m=txt.match(new RegExp(label+"\\s*:\\s*([\\s\\S]*?)(?:\\n\\s*(?:Versículo|Comentario|Ejemplo|Lecciones|Referencia|Fecha|Enlace)\\s*:|$)","i")); return m?m[1].trim():""; }
+  function after(label){
+    const re=new RegExp(label+"\\s*:\\s*([\\s\\S]*?)(?=\\n\\s*(?:Versículo|Texto|Comentario|Ejemplo|Lecciones|Referencia|Fecha|Enlace|Tema|TEMA O CATEGORÍA)\\s*:|$)", "i");
+    const m=txt.match(re); return m?m[1].trim():"";
+  }
   const verse=after("Versículo")||after("Texto");
   if(verse) d.verse=verse;
-  const com=after("Comentario"); if(com) d.comment=com;
+  let temaRaw=after("Tema");
+  if(temaRaw && refMatch){
+    const ri=temaRaw.indexOf(refMatch[0]);
+    if(ri>0) temaRaw=temaRaw.slice(0,ri).trim();
+  }
+  const tema=temaRaw ? temaRaw.split(/\n\s*\n/)[0].trim() : "";
+  const com=after("Comentario");
+  if(com) d.comment=com;
+  else if(tema) d.comment=tema;
   const ex=after("Ejemplo"); if(ex) d.example=ex;
   const les=after("Lecciones"); if(les) d.lessons=les;
-  if(!d.verse && lines.length>1) d.verse=lines[1];
-  if(!d.comment && lines.length>2) d.comment=lines.slice(2).join("\n\n");
-  if(!DATA.daily[panelDailyIdx]) DATA.daily[panelDailyIdx]=d;
+  // Fallback: si no hay etiquetas, usar bloques por encabezados en mayúsculas
+  if(!d.verse || !d.comment){
+    const clean=txt.replace(link,"").trim();
+    const parts=clean.split(/\n\s*(?=[A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑ\s]{3,}\n)/);
+    // Heurística simple: primer bloque con referencia es versículo, resto comentario
+    if(!d.verse && refMatch){
+      const afterRef=clean.slice(clean.indexOf(refMatch[0])+refMatch[0].length).trim();
+      if(afterRef) d.verse=afterRef.split(/\n\s*\n/)[0].trim();
+    }
+    if(!d.comment && tema) d.comment=tema;
+  }
+  if(!DATA.daily[idx]) DATA.daily[idx]=d;
   panelLoadDaily();
-  panelStatus("Texto diario separado. Revisa fecha y referencia.");
+  panelStatus("Texto diario separado. Fecha: "+(d.date||"sin fecha")+" · Ref: "+(d.ref||"sin referencia")+". Revisa los campos.");
 }
 function parseIlustracionPaste(txt){
   const x=(DATA.illustrations||[])[panelIllIdx]; if(!x) return;
