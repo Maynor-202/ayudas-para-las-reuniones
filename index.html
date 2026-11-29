@@ -1682,7 +1682,7 @@ function panelLoadWeek(){
   panelSetVal("#pe_book", w.estudio.book); panelSetVal("#pe_chapter", w.estudio.chapter); panelSetVal("#pe_reading", w.estudio.reading);
   panelSetVal("#pd_title", w.discurso.title); panelSetVal("#pd_number", w.discurso.number); panelSetVal("#pd_duration", w.discurso.duration); panelSetVal("#pd_textRef", w.discurso.textRef); panelSetVal("#pd_note", w.discurso.note);
   panelSetVal("#pa_dateLabel", w.atalaya.dateLabel); panelSetVal("#pa_title", w.atalaya.title); panelSetVal("#pa_themeText", w.atalaya.themeText);
-  panelRenderPerlas(); panelRenderVida(); panelRenderEstudio(); panelRenderAtalaya();
+  panelRenderPerlas(); panelRenderVida(); panelRenderEstudio(); panelRenderAtalaya(); panelUpdateDateBadges();
 }
 function panelSaveWeek(){
   const w = panelEnsureWeekShape(panelWeek());
@@ -2157,7 +2157,7 @@ function panelBind(){
   ["tesoros","vida","estudio","atalaya","ilustracion"].forEach(prefix=>{
     const f=$("#pimg_file_"+prefix); if(f) f.addEventListener("change",()=>panelHandleImage(prefix));
   });
-  const ws=$("#panelWeekSelect"); if(ws) ws.addEventListener("change",()=>{ panelSaveWeek(); panelSaveDaily(); panelWi=parseInt(ws.value,10)||0; panelLoadWeek(); panelStatus("Semana cargada."); });
+  const ws=$("#panelWeekSelect"); if(ws) ws.addEventListener("change",()=>{ panelSaveWeek(); panelSaveDaily(); panelWi=parseInt(ws.value,10)||0; panelLoadWeek(); panelUpdateDateBadges(); panelStatus("Semana cargada."); });
   const nw=$("#panelNewWeek"); if(nw) nw.addEventListener("click",()=>{ panelSaveWeek(); panelSaveDaily(); const tpl=JSON.parse(JSON.stringify(panelEnsureWeekShape(panelWeek()))); tpl.range=""; tpl.startDate=""; tpl.endDate=""; tpl.perlas=[]; tpl.tesoros={title:"",reading:"",duration:"",objective:"",development:"",image:"",imageCaption:""}; tpl.vida={title:"",subtitle:"",duration:"",sections:[],image:""}; tpl.estudio={book:"",chapter:"",reading:"",items:[],image:""}; tpl.discurso={title:"",number:"",duration:"",textRef:"",note:""}; tpl.atalaya={dateLabel:"",title:"",themeText:"",paragraphs:[]}; WEEKS.push(tpl); panelWi=WEEKS.length-1; render(); });
   const pv=$("#panelPreviewWeek"); if(pv) pv.addEventListener("click",()=>{ panelSaveWeek(); panelSaveDaily(); location.hash="#/"; });
   const af=$("#panelAutoFill"); if(af) af.addEventListener("click",panelAutoFill);
