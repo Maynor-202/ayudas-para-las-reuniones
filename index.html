@@ -6,7 +6,7 @@
 <title>Ayudas para las Reuniones</title>
 <meta name="description" content="Prepara y consulta el contenido de las reuniones, el texto diario y las ilustraciones.">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#7b2d8b">
+<meta name="theme-color" content="#333333">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -210,6 +210,85 @@ body.pubopen main{padding-bottom:180px}
 .ttsbtn{background:var(--accent);color:#fff;border:0;border-radius:999px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
 .ttsbtn.sec{background:#eef0f5;color:var(--ink)}
 body.ttsopen main{padding-bottom:170px}
+
+
+/* ===== Diseño estilo jw.org / Biblioteca en Línea (modificación, sin rehacer la app) ===== */
+:root{
+  --accent:#3d6f9f; --accent-dark:#2c5a85;
+  --navy:#333333; --navy2:#444444;
+  --bg:#ececec; --card:#ffffff; --ink:#222222;
+  --muted:#666666; --line:#e0e0e0;
+}
+body{font-family:"Noto Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#ececec;color:#222;font-size:16px;line-height:1.65}
+header{background:#fff;color:#222;border-bottom:1px solid #e0e0e0;box-shadow:none;padding:10px 14px}
+header .ttl{color:#3d6f9f;font-size:17px}
+header .ttl .home-ic{color:#3d6f9f}
+header button.icobtn{color:#333}
+header button.icobtn:active{background:#f2f2f2}
+main{max-width:680px;margin:0 auto;padding:20px 20px 90px;background:#fff;min-height:100vh}
+.hero{background:#f2f2f2;color:#222;border:1px solid #e0e0e0;border-radius:4px;box-shadow:none;padding:20px}
+.hero .k{color:#3d6f9f;font-size:13px;letter-spacing:.08em}
+.hero p{color:#333;font-size:16px}
+.tabs button{border-radius:4px;background:#fff;border:1px solid #e0e0e0}
+.tabs button.on{background:#f2f2f2;border-color:#3d6f9f;color:#222}
+.card{border-radius:4px;box-shadow:none;border:1px solid #e0e0e0}
+.row .ric{background:#f2f2f2;border-radius:4px;color:#3d6f9f}
+h1.screen{font-size:28px;font-weight:700;color:#222;line-height:1.25;margin:6px 0 10px}
+h2.sec{font-size:18px;color:#222;text-transform:none;letter-spacing:0;font-weight:700;border-bottom:1px solid #e0e0e0;padding-bottom:6px;margin:24px 0 8px}
+h4.subh{color:#333;text-transform:none;letter-spacing:0;font-size:17px;font-weight:700}
+.chip{background:#f2f2f2;color:#444;border:1px solid #e0e0e0;border-radius:4px}
+.blk{margin:10px 0;line-height:1.65}
+.qline{font-size:17px;line-height:1.5}
+.extrabox{background:#f7f7f7;border:1px solid #e0e0e0;border-radius:4px}
+a.ref{color:#2c6aae;border-bottom:1px solid #2c6aae}
+a.ref:hover{text-decoration:underline}
+button.bmk{border-radius:4px}
+button.bmk.on{background:#f2f2f2;border-color:#3d6f9f;color:#3d6f9f}
+.notebox{border-radius:4px;box-shadow:none;border:1px solid #e0e0e0}
+button.primary{background:#3d6f9f;border-radius:4px}
+button.primary:active{background:#2c5a85}
+.kv{border-radius:4px;box-shadow:none;border:1px solid #e0e0e0}
+.jwlink{border-radius:4px;color:#3d6f9f;border-color:#3d6f9f}
+.jwlink:active{background:#f2f2f2}
+img.cimg{border-radius:4px}
+.listenbtn{background:#333;border-radius:4px}
+.listenbtn:active{background:#444}
+#pubbar{border-top:1px solid #e0e0e0;box-shadow:none}
+#pbPlay{background:#3d6f9f}
+.pbskip{border-radius:4px;background:#f2f2f2}
+.searchbox input{border-radius:4px}
+.sres .k{color:#3d6f9f}
+.fontbtns button{border-radius:4px}
+.fontbtns button.on{background:#f2f2f2;border-color:#3d6f9f;color:#2c5a85}
+.panelbox{border-radius:4px;box-shadow:none;border:1px solid #e0e0e0}
+.panelbox h3{color:#222}
+.panelinput,.paneltextarea,.panelselect{border-radius:4px}
+.panelbtn{border-radius:4px}
+.panelbtn.primary{background:#3d6f9f;border-color:#3d6f9f}
+.panelitem{border-radius:4px;background:#f7f7f7}
+.paneltabs button{border-radius:4px}
+.paneltabs button.on{background:#f2f2f2;border-color:#3d6f9f;color:#2c5a85}
+.pastebox{background:#f2f2f2;border:1.5px dashed #3d6f9f;border-radius:4px}
+.pearl .pref{font-size:18px;color:#222}
+.tag{background:#eef3f8;color:#2c5a85;border-radius:4px}
+.tag.penswk{background:#eef3f8;color:#2c5a85}
+.newscat{color:#3d6f9f}
+.penssoft{background:#f7f7f7}
+.wabtn{border-radius:4px;background:#3d6f9f}
+.wabtn:active{background:#2c5a85}
+.swatch{border-radius:4px}
+.swatch.on{border-color:#3d6f9f}
+#vcard{border-radius:4px}
+#vcardHead{background:#333}
+#sheetClose{background:#222}
+#sheetRef{color:#2c6aae}
+#sheetText .vn{color:#2c6aae}
+#vcardBody a.wolmini{color:#2c6aae}
+#vcardBody a.wol{background:#2c6aae;border-radius:4px}
+a.wolmini{color:#3d6f9f}
+a.wol{background:#3d6f9f;border-radius:4px}
+.thought .q{font-size:19px;line-height:1.6}
+.foot{border-top:1px solid #e0e0e0;padding-top:14px}
 
 </style>
 </head>
@@ -522,9 +601,9 @@ function playPubAudio(ref, fallbackTitle){
     document.body.classList.add("pubopen");
     pubReady = false; pubControls(false); pubShowMsg("");
     pbTitle.textContent = ref.title || fallbackTitle || "Audio";
-    pbCur.textContent = "0:00"; pbDur.textContent = ref.duration ? fmtTime(ref.duration) : "0:00";
+    pbCur.textContent = "0:00"; pbDur.textContent = ref.duration ? fmtT(ref.duration) : "0:00";
     pbSeek.max = ref.duration || 0; pbSeek.value = 0; pubIcon();
-    paud.src = ref.url; paud.play().catch(()=>{});
+    pubAudio.src = ref.url; pubAudio.play().catch(()=>{});
     return;
   }
   stopVerseAudio();            // coordinación: un solo audio a la vez
