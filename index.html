@@ -329,6 +329,14 @@ a.wol{background:#3d6f9f;border-radius:4px}
 .panel-check span.warn{background:#fff4e0;border-color:#ffd28a}
 .panel-check span.empty{background:#fde8e8;border-color:#f5b5b5}
 .panel-img-prev{max-width:100%;border-radius:4px;margin-top:8px}
+/* ===== Vista previa de administrador ===== */
+.admin-preview-bar{background:#3d6f9f;color:#fff;border-radius:4px;padding:12px;margin:10px 0;display:flex;flex-direction:column;gap:8px}
+.admin-preview-bar strong{font-size:15px;display:block}
+.admin-preview-bar span{font-size:13px;opacity:.92}
+.admin-preview-back{background:#fff;color:#3d6f9f;border:0;border-radius:4px;padding:10px 12px;font-weight:700;font-size:14px;cursor:pointer;width:100%}
+.admin-preview-nav{display:flex;gap:6px;flex-wrap:wrap}
+.admin-preview-nav button{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 10px;font-size:12px;cursor:pointer}
+.admin-preview-nav button.on{background:#fff;color:#3d6f9f;font-weight:700}
 
 </style>
 </head>
@@ -1491,12 +1499,49 @@ else { /* El dispositivo marca una fecha anterior a todas las semanas. */
   WEEKS.forEach((w, i) => { if ((w.startDate || "") < (WEEKS[CUR].startDate || "")) CUR = i; });
   VISIBLE.push(CUR);
 }
+/* ===== Vista previa de administrador (solo sesión) =====
+   Permite al dueño/administrador ver una semana futura como lector.
+   Se guarda en sessionStorage: al cerrar la pestaña o volver a la
+   semana actual se borra. Sin vista previa activa, las semanas
+   futuras siguen ocultas para todos. */
+function adminPreviewGet(){
+  try{ const v = sessionStorage.getItem("ar1_admin_preview"); return v ? JSON.parse(v) : null; }catch(e){ return null; }
+}
+function adminPreviewActive(){ const p = adminPreviewGet(); return !!(p && typeof p.wi === "number" && p.wi >= 0 && p.wi < WEEKS.length); }
+function adminPreviewSet(wi, section){ try{ sessionStorage.setItem("ar1_admin_preview", JSON.stringify({wi: wi, section: section || "perlas", at: Date.now()})); }catch(e){} }
+function adminPreviewClear(){ try{ sessionStorage.removeItem("ar1_admin_preview"); }catch(e){} }
+function exitAdminPreview(){ adminPreviewClear(); location.hash = "#/"; }
+function adminPreviewBannerHTML(){
+  const p = adminPreviewGet(); if(!p || typeof p.wi !== "number") return "";
+  const wk = WEEKS[p.wi]; const range = wk ? (wk.range || "") : "";
+  const sec = p.section || "perlas";
+  const nav = [["perlas","Perlas"],["tesoros","Tesoros"],["vida","Vida"],["estudio","Estudio"],["discurso","Discurso"],["atalaya","Atalaya"]]
+    .map(x => '<button type="button" class="' + (sec===x[0] ? "on" : "") + '" data-admin-preview-go="' + x[0] + '">' + x[1] + '</button>').join("");
+  return '<div class="admin-preview-bar" role="region" aria-label="Vista previa de administrador">' +
+    '<div><strong>\u{1F441}️ Vista previa de administrador</strong><span>Semana del ' + esc(range) + '</span></div>' +
+    '<div class="admin-preview-nav">' + nav + '</div>' +
+    '<button type="button" class="admin-preview-back" data-admin-preview-exit="1">\u2190 Volver a semana actual</button></div>';
+}
+function startAdminPreview(section){
+  section = section || "perlas";
+  try{ panelSaveWeek(); }catch(e){}
+  try{ panelSaveDaily(); }catch(e){}
+  try{ panelSaveIll(); }catch(e){}
+  try{ panelSavePens(); }catch(e){}
+  // Aplicar en este dispositivo para que la vista previa sobreviva a una recarga
+  try{ store.set("ar1_panel_published", {weeks:WEEKS, daily:DATA.daily, illustrations:DATA.illustrations, pensamientos:DATA.pensamientos, when:Date.now()}); }catch(e){}
+  adminPreviewSet(panelWi, section);
+  location.hash = "#/" + section + "/" + panelWi;
+}
 /* Índice pedido por la ruta → índice mostrable: fuera de rango o semana
-   futura ⇒ la semana actual. Los índices visibles se respetan tal cual,
-   así los enlaces internos por índice siguen funcionando. */
+   futura ⇒ la semana actual, salvo que la vista previa de administrador
+   esté activa para esa semana exacta. */
 function resolveWi(wi){
   if (wi == null || isNaN(wi) || wi < 0 || wi >= WEEKS.length) return CUR;
-  return wkVisible(WEEKS[wi]) ? wi : CUR;
+  if (wkVisible(WEEKS[wi])) return wi;
+  const p = adminPreviewGet();
+  if (p && p.wi === wi) return wi;
+  return CUR;
 }
 function perlasHTML(wi){
   wi = resolveWi(wi);
@@ -1846,7 +1891,7 @@ function panelHTML(){
   return head("Panel para publicar") +
   '<div class="wizard-progress"><div class="wizard-bar"><div class="wizard-fill" style="width:'+pct+'%"></div></div><div class="wizard-label" id="wizLabel">Paso '+(panelStep+1)+' de '+PANEL_STEPS.length+' · '+esc(PANEL_STEPS[panelStep].label)+'</div></div>' +
   '<div style="font-size:13px;color:#555;margin:6px 2px"><span class="panel-date-badge">📅 Semana: </span> <a href="#" id="panelWeekToggle" style="color:#3d6f9f">Cambiar</a></div>' +
-  '<div id="panelWeekBox" style="display:none"><div class="panel-easy-card"><h3>Semana a editar</h3><label class="panellabel">Elige una semana</label><select class="panelselect" id="panelWeekSelect">'+opts+'</select><div class="panelrow"><button class="panelbtn" id="panelNewWeek">➕ Nueva semana</button><button class="panelbtn" id="panelPreviewWeek">👁️ Ver semana</button></div><label class="panellabel">Rango</label><input class="panelinput" id="pw_range" placeholder="30 de noviembre al 6 de diciembre de 2026"><div class="panelrow"><div style="flex:1;min-width:130px"><label class="panellabel">Fecha inicio</label><input class="panelinput" id="pw_start" type="date"></div><div style="flex:1;min-width:130px"><label class="panellabel">Fecha fin</label><input class="panelinput" id="pw_end" type="date"></div></div></div></div>' +
+  '<div id="panelWeekBox" style="display:none"><div class="panel-easy-card"><h3>Semana a editar</h3><label class="panellabel">Elige una semana</label><select class="panelselect" id="panelWeekSelect">'+opts+'</select><div class="panelrow"><button class="panelbtn" id="panelNewWeek">➕ Nueva semana</button><button class="panelbtn" id="panelPreviewWeek">👁️ Vista previa como lector</button></div><label class="panellabel">Rango</label><input class="panelinput" id="pw_range" placeholder="30 de noviembre al 6 de diciembre de 2026"><div class="panelrow"><div style="flex:1;min-width:130px"><label class="panellabel">Fecha inicio</label><input class="panelinput" id="pw_start" type="date"></div><div style="flex:1;min-width:130px"><label class="panellabel">Fecha fin</label><input class="panelinput" id="pw_end" type="date"></div></div></div></div>' +
   // PASO 0 INICIO - solo pegar
   '<div class="wizard-step'+(panelStep===0?' on':'')+'" data-wstep="0"><div class="panel-easy-card panel-master"><h3>📋 Pegar toda la semana</h3><p class="panelhint">Pega aquí todo lo que preparaste con Dola IA o ChatGPT y toca Separar. El panel lo separa solo.</p><textarea class="paneltextarea big" id="paste_master" placeholder="Pega aquí todo el material de la semana…"></textarea><div class="panelrow"><button class="panelbtn primary" id="panelMasterBtn">✨ Separar automáticamente</button></div><div id="panelChecklist" class="panel-check" style="display:none"></div><p class="panelstatus" id="panelStatus"></p></div></div>' +
   // PASO TESOROS
@@ -1868,7 +1913,7 @@ function panelHTML(){
   // PENSAMIENTO
   '<div class="wizard-step'+(panelStep===9?' on':'')+'" data-wstep="9"><div class="panel-easy-card"><h3>💭 Pensamiento para meditar</h3><label class="panellabel">Elige un pensamiento</label><select class="panelselect" id="panelPensSelect">'+pensOpts+'</select><div class="panelrow"><button class="panelbtn" id="panelNewPens">➕ Nuevo pensamiento</button><button class="panelbtn" id="panelViewPens">👁️ Ver pensamientos</button></div><label class="panellabel">Orden</label><input class="panelinput" id="ppens_orden" type="number"><label class="panellabel">Tipo</label><input class="panelinput" id="ppens_tipo"><label class="panellabel">Referencia</label><input class="panelinput" id="ppens_referencia"><label class="panellabel">Texto</label><textarea class="paneltextarea big" id="ppens_texto"></textarea><label class="panellabel">Descripción</label><textarea class="paneltextarea" id="ppens_descripcion"></textarea><label class="panellabel">Imagen (ruta, opcional)</label><input class="panelinput" id="ppens_image"></div></div>' +
   // FINAL
-  '<div class="wizard-step'+(panelStep===10?' on':'')+'" data-wstep="10"><div class="panel-easy-card"><h3>✅ Todo listo para publicar</h3><p class="panelhint">Revisa la lista. Cuando todo esté en verde, guarda y publica en el mismo enlace.</p><div id="panelChecklistFinal" class="panel-check"></div><div class="panelrow"><button class="panelbtn" id="panelSaveDraft">💾 Guardar borrador</button><button class="panelbtn" id="panelLoadDraft">📂 Cargar borrador</button></div><div class="panelrow"><button class="panelbtn primary" id="panelApplyLocal">✅ Aplicar en este dispositivo</button><button class="panelbtn" id="panelExport">⬇️ Publicar en el mismo enlace (Exportar data.js)</button></div><div class="panelrow"><button class="panelbtn" id="panelWhatsApp">💬 Pedir publicación por WhatsApp</button><button class="panelbtn warn" id="panelClearLocal">🧹 Quitar cambios locales</button></div><div class="panelrow"><button class="panelbtn warn" id="panelDeleteDraft">🗑️ Borrar borrador guardado</button><button class="panelbtn warn" id="panelDeleteWeek">🗑️ Borrar esta semana</button></div></div></div>' +
+  '<div class="wizard-step'+(panelStep===10?' on':'')+'" data-wstep="10"><div class="panel-easy-card"><h3>✅ Todo listo para publicar</h3><p class="panelhint">Revisa la lista. Cuando todo esté en verde, guarda y publica en el mismo enlace.</p><div id="panelChecklistFinal" class="panel-check"></div><div class="panelrow"><button class="panelbtn" id="panelSaveDraft">💾 Guardar borrador</button><button class="panelbtn" id="panelLoadDraft">📂 Cargar borrador</button></div><div class="panelrow"><button class="panelbtn primary" id="panelApplyLocal">✅ Aplicar en este dispositivo</button><button class="panelbtn" id="panelExport">⬇️ Publicar en el mismo enlace (Exportar data.js)</button></div><div class="panelrow"><button class="panelbtn primary" id="panelAdminPreview">👁️ Vista previa como lector</button></div><p class="panelhint">Abre la semana seleccionada como la verán los lectores. Al tocar “Volver a semana actual” regresas automáticamente a la semana de hoy.</p><div class="panelrow"><button class="panelbtn" id="panelWhatsApp">💬 Pedir publicación por WhatsApp</button><button class="panelbtn warn" id="panelClearLocal">🧹 Quitar cambios locales</button></div><div class="panelrow"><button class="panelbtn warn" id="panelDeleteDraft">🗑️ Borrar borrador guardado</button><button class="panelbtn warn" id="panelDeleteWeek">🗑️ Borrar esta semana</button></div></div></div>' +
   '<div class="wizard-nav"><button class="panelbtn" id="wizPrev">← Anterior</button><button class="panelbtn primary" id="wizNext">Siguiente →</button></div>';
 }
 function panelWizardGo(step){
@@ -2568,7 +2613,8 @@ function panelBind(){
   app.querySelectorAll("[data-remove-img]").forEach(b=>b.addEventListener("click",()=>panelRemoveImage(b.dataset.removeImg)));
   const ws=$("#panelWeekSelect"); if(ws) ws.addEventListener("change",()=>{ panelSaveWeek(); panelSaveDaily(); panelWi=parseInt(ws.value,10)||0; panelLoadWeek(); panelUpdateDateBadges(); panelRefreshChecklist(); panelStatus("Semana cargada."); });
   const nw=$("#panelNewWeek"); if(nw) nw.addEventListener("click",()=>{ panelSaveWeek(); panelSaveDaily(); const tpl=JSON.parse(JSON.stringify(panelEnsureWeekShape(panelWeek()))); tpl.range=""; tpl.startDate=""; tpl.endDate=""; tpl.perlas=[]; tpl.tesoros={title:"",reading:"",duration:"",objective:"",development:"",image:"",imageCaption:""}; tpl.vida={title:"",subtitle:"",duration:"",sections:[],image:""}; tpl.estudio={book:"",chapter:"",reading:"",intro:"",items:[],image:""}; tpl.discurso={title:"",number:"",duration:"",textRef:"",note:""}; tpl.atalaya={dateLabel:"",title:"",themeText:"",paragraphs:[]}; WEEKS.push(tpl); panelWi=WEEKS.length-1; render(); });
-  const pv=$("#panelPreviewWeek"); if(pv) pv.addEventListener("click",()=>{ panelSaveWeek(); panelSaveDaily(); location.hash="#/"; });
+  const pv=$("#panelPreviewWeek"); if(pv) pv.addEventListener("click",()=>{ startAdminPreview("perlas"); });
+  const aprev=$("#panelAdminPreview"); if(aprev) aprev.addEventListener("click",()=>{ startAdminPreview("perlas"); });
   const af=$("#panelAutoFill"); if(af) af.addEventListener("click",panelAutoFill);
   const ap=$("#panelAddPerla"); if(ap) ap.addEventListener("click",()=>{ panelSaveWeek(); panelWeek().perlas.push({ref:"",comment:"",summary:false}); panelRenderPerlas(); panelRefreshChecklist(); });
   const av=$("#panelAddVida"); if(av) av.addEventListener("click",()=>{ panelSaveWeek(); panelWeek().vida.sections.push({label:"",text:""}); panelRenderVida(); panelRefreshChecklist(); });
@@ -2649,6 +2695,9 @@ function render(){
   const h = location.hash || "#/";
   const parts = h.replace(/^#\/?/, "").split("/");
   const r = parts[0] || "";
+  // Vista previa: solo se mantiene en secciones de lectura; al salir, vuelve a la semana actual
+  const _readerSections = ["tesoros","perlas","vida","estudio","discurso","atalaya"];
+  if (adminPreviewActive() && _readerSections.indexOf(r) === -1) adminPreviewClear();
   let html = "", bind = null;
   if (r === "" ) { html = homeHTML(); }
   else if (r === "tesoros"){ const wi = parts[1] === undefined ? CUR : resolveWi(parseInt(parts[1], 10)); html = tesorosHTML(wi); bind = () => bindScreen("tesoros" + wkSuffix(wi),"Tesoros de la Biblia",wkRoute("tesoros", wi)); }
@@ -2724,9 +2773,11 @@ function render(){
       }
     }; }
   else { html = homeHTML(); }
-  app.innerHTML = html;
+  app.innerHTML = (adminPreviewActive() && _readerSections.indexOf(r) !== -1 ? adminPreviewBannerHTML() : "") + html;
   $("#backBtn").style.display = (r === "") ? "none" : "";
-  app.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { location.hash = b.dataset.go; }));
+  app.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { if (adminPreviewActive()) { const m = String(b.dataset.go||"").match(/^#\/(tesoros|perlas|vida|estudio|discurso|atalaya)(?:\/(\d+))?/); const p = adminPreviewGet(); if (m) { const tWi = m[2] === undefined ? CUR : parseInt(m[2], 10); if (tWi !== p.wi) adminPreviewClear(); } } location.hash = b.dataset.go; }));
+  app.querySelectorAll("[data-admin-preview-exit]").forEach(b => b.addEventListener("click", () => { exitAdminPreview(); }));
+  app.querySelectorAll("[data-admin-preview-go]").forEach(b => b.addEventListener("click", () => { const p = adminPreviewGet(); if(!p) return; adminPreviewSet(p.wi, b.dataset.adminPreviewGo); location.hash = "#/" + b.dataset.adminPreviewGo + "/" + p.wi; }));
   app.querySelectorAll("[data-pubaudio]").forEach(b => b.addEventListener("click", () => {
     const w2 = WEEKS[parseInt(b.dataset.wi, 10)];
     if (!w2) return;
@@ -2745,8 +2796,8 @@ function render(){
   paintAllBlocks(app);
   window.scrollTo(0, 0);
 }
-$("#backBtn").addEventListener("click", () => { if (history.length > 1) history.back(); else location.hash = "#/"; });
-$("#ttlHome").addEventListener("click", () => { location.hash = "#/"; });
+$("#backBtn").addEventListener("click", () => { if (adminPreviewActive()) { exitAdminPreview(); return; } if (history.length > 1) history.back(); else location.hash = "#/"; });
+$("#ttlHome").addEventListener("click", () => { if (adminPreviewActive()) { exitAdminPreview(); return; } location.hash = "#/"; });
 $("#favBtn").addEventListener("click", () => { location.hash = "#/favoritos"; });
 $("#setBtn").addEventListener("click", () => { location.hash = "#/ajustes"; });
 window.addEventListener("hashchange", render);
