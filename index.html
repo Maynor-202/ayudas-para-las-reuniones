@@ -1842,15 +1842,13 @@ function panelHTML(){
       '<div class="panelrow"><button class="panelbtn" data-remove-img="'+prefix+'">🗑️ Quitar imagen</button></div>'+
       '</div>';
   }
-  const stepDots = PANEL_STEPS.map((s,i)=>'<button data-goto="'+i+'" class="'+(i===panelStep?'on':'')+'">'+(i+1)+'. '+esc(s.label)+'</button>').join("");
   const pct = Math.round(((panelStep+1)/PANEL_STEPS.length)*100);
   return head("Panel para publicar") +
-  '<div class="wizard-progress"><div class="wizard-bar"><div class="wizard-fill" style="width:'+pct+'%"></div></div><div class="wizard-label" id="wizLabel">Paso '+(panelStep+1)+' de '+PANEL_STEPS.length+' · '+esc(PANEL_STEPS[panelStep].label)+'</div><div class="wizard-dots" id="wizDots">'+stepDots+'</div></div>' +
-  '<div class="panel-date-badge" style="font-size:13px;color:#555;margin:6px 2px">📅 Semana: </div>' +
-  '<div class="panelrow" style="margin:8px 2px"><button class="panelbtn primary" id="panelSaveTop">💾 Guardar</button><button class="panelbtn" id="panelApplyTop">✅ Aplicar</button><button class="panelbtn warn" id="panelDeleteTop">🗑️ Borrar cambios</button></div>' +
-  // PASO 0 INICIO
-  '<div class="wizard-step'+(panelStep===0?' on':'')+'" data-wstep="0"><div class="panel-easy-card"><h3>Semana a editar</h3><label class="panellabel">Elige una semana</label><select class="panelselect" id="panelWeekSelect">'+opts+'</select><div class="panelrow"><button class="panelbtn" id="panelNewWeek">➕ Nueva semana</button><button class="panelbtn" id="panelPreviewWeek">👁️ Ver semana</button></div><label class="panellabel">Rango</label><input class="panelinput" id="pw_range" placeholder="30 de noviembre al 6 de diciembre de 2026"><div class="panelrow"><div style="flex:1;min-width:130px"><label class="panellabel">Fecha inicio</label><input class="panelinput" id="pw_start" type="date"></div><div style="flex:1;min-width:130px"><label class="panellabel">Fecha fin</label><input class="panelinput" id="pw_end" type="date"></div></div></div>' +
-  '<div class="panel-easy-card panel-master"><h3>📋 Pegar toda la semana</h3><p class="panelhint">Pega aquí todo lo que preparaste con Dola IA o ChatGPT. Incluye los títulos de cada parte (TESOROS, PERLAS, VIDA, ESTUDIO, ATALAYA, TEXTO DIARIO...), los enlaces y las referencias como (it “Jefté” párr. 2) o (w16.04 5-9). El panel los va a separar solo.</p><textarea class="paneltextarea big" id="paste_master" placeholder="Pega aquí todo el material de la semana…"></textarea><div class="panelrow"><button class="panelbtn primary" id="panelMasterBtn">✨ Separar automáticamente</button></div><div id="panelChecklist" class="panel-check"></div><p class="panelstatus" id="panelStatus"></p></div></div>' +
+  '<div class="wizard-progress"><div class="wizard-bar"><div class="wizard-fill" style="width:'+pct+'%"></div></div><div class="wizard-label" id="wizLabel">Paso '+(panelStep+1)+' de '+PANEL_STEPS.length+' · '+esc(PANEL_STEPS[panelStep].label)+'</div></div>' +
+  '<div style="font-size:13px;color:#555;margin:6px 2px"><span class="panel-date-badge">📅 Semana: </span> <a href="#" id="panelWeekToggle" style="color:#3d6f9f">Cambiar</a></div>' +
+  '<div id="panelWeekBox" style="display:none"><div class="panel-easy-card"><h3>Semana a editar</h3><label class="panellabel">Elige una semana</label><select class="panelselect" id="panelWeekSelect">'+opts+'</select><div class="panelrow"><button class="panelbtn" id="panelNewWeek">➕ Nueva semana</button><button class="panelbtn" id="panelPreviewWeek">👁️ Ver semana</button></div><label class="panellabel">Rango</label><input class="panelinput" id="pw_range" placeholder="30 de noviembre al 6 de diciembre de 2026"><div class="panelrow"><div style="flex:1;min-width:130px"><label class="panellabel">Fecha inicio</label><input class="panelinput" id="pw_start" type="date"></div><div style="flex:1;min-width:130px"><label class="panellabel">Fecha fin</label><input class="panelinput" id="pw_end" type="date"></div></div></div></div>' +
+  // PASO 0 INICIO - solo pegar
+  '<div class="wizard-step'+(panelStep===0?' on':'')+'" data-wstep="0"><div class="panel-easy-card panel-master"><h3>📋 Pegar toda la semana</h3><p class="panelhint">Pega aquí todo lo que preparaste con Dola IA o ChatGPT y toca Separar. El panel lo separa solo.</p><textarea class="paneltextarea big" id="paste_master" placeholder="Pega aquí todo el material de la semana…"></textarea><div class="panelrow"><button class="panelbtn primary" id="panelMasterBtn">✨ Separar automáticamente</button></div><div id="panelChecklist" class="panel-check" style="display:none"></div><p class="panelstatus" id="panelStatus"></p></div></div>' +
   // PASO TESOROS
   '<div class="wizard-step'+(panelStep===1?' on':'')+'" data-wstep="1"><div class="panel-easy-card"><h3>📖 Tesoros de la Biblia</h3><label class="panellabel">Título</label><input class="panelinput" id="pt_title"><label class="panellabel">Lectura</label><input class="panelinput" id="pt_reading"><label class="panellabel">Duración</label><input class="panelinput" id="pt_duration"><label class="panellabel">Desarrollo (por párrafos)</label><textarea class="paneltextarea big" id="pt_development"></textarea><div id="pt_links"></div><div id="pt_refs"></div></div>' + imgCard("tesoros","Imagen de Tesoros", 5) + '</div>' +
   // PERLAS
@@ -1879,10 +1877,18 @@ function panelWizardGo(step){
   app.querySelectorAll("[data-wstep]").forEach(d=>d.classList.toggle("on", parseInt(d.dataset.wstep,10)===panelStep));
   const label=$("#wizLabel"); if(label) label.textContent="Paso "+(panelStep+1)+" de "+PANEL_STEPS.length+" · "+PANEL_STEPS[panelStep].label;
   const fill=document.querySelector(".wizard-fill"); if(fill) fill.style.width=Math.round(((panelStep+1)/PANEL_STEPS.length)*100)+"%";
-  const dots=$("#wizDots"); if(dots) dots.querySelectorAll("button").forEach(b=>b.classList.toggle("on", parseInt(b.dataset.goto,10)===panelStep));
   const prev=$("#wizPrev"), next=$("#wizNext");
   if(prev) prev.style.display = panelStep===0 ? "none" : "";
-  if(next) next.textContent = panelStep===PANEL_STEPS.length-1 ? "✓ Terminar" : "Siguiente →";
+  if(next){
+    if(panelStep===0){
+      // En Paso 1, Siguiente solo aparece despues de separar
+      const box=$("#panelChecklist");
+      next.style.display = (box && box.style.display!=="none" && box.innerHTML.trim()) ? "" : "none";
+    } else {
+      next.style.display="";
+      next.textContent = panelStep===PANEL_STEPS.length-1 ? "✓ Terminar" : "Siguiente →";
+    }
+  }
   if(typeof panelRefreshChecklist==='function') panelRefreshChecklist();
   window.scrollTo(0,0);
 }
@@ -2442,9 +2448,14 @@ function panelChecklistItems(){
   st("Texto diario", inWeek.length>=3, inWeek.length>0);
   return items;
 }
+let panelSeparated=false;
 function panelRefreshChecklist(){
   const items=panelChecklistItems();
-  const box=$("#panelChecklist"); if(box) box.innerHTML=items.map(i=>'<span class="'+i.cls+'">'+i.icon+' '+esc(i.txt)+'</span>').join("");
+  const box=$("#panelChecklist");
+  if(box){
+    if(!panelSeparated){ box.innerHTML=""; box.style.display="none"; }
+    else { box.innerHTML=items.map(i=>'<span class="'+i.cls+'">'+i.icon+' '+esc(i.txt)+'</span>').join(""); box.style.display=""; }
+  }
   const boxF=$("#panelChecklistFinal"); if(boxF) boxF.innerHTML=items.map(i=>'<span class="'+i.cls+'">'+i.icon+' '+esc(i.txt)+'</span>').join("");
   // Mostrar enlaces/referencias por asignación
   const w=panelEnsureWeekShape(panelWeek());
@@ -2540,11 +2551,13 @@ function panelMasterParse(txt){
     if(sections.pensamiento){ parsePensamientoPaste(sections.pensamiento); done.push("Pensamiento"); }
   }
   panelLoadWeek(); panelLoadDaily(); panelLoadIll(); panelLoadPens();
+  if(done.length) panelSeparated=true;
   panelRefreshChecklist(); panelUpdateDateBadges();
-  panelStatus(done.length?("Separado: "+done.join(", ")+". Revisa la lista y las tarjetas."):"No reconocí secciones. Revisa que los títulos vengan en mayúsculas (TESOROS, PERLAS, VIDA, ESTUDIO, ATALAYA...).");
+  const _n=$("#wizNext"); if(_n && panelStep===0) _n.style.display = panelSeparated ? "" : "none";
+  panelStatus(done.length?("Separado: "+done.join(", ")+". Revisa la lista y toca Siguiente."):"No reconocí secciones. Revisa que los títulos vengan en mayúsculas (TESOROS, PERLAS, VIDA, ESTUDIO, ATALAYA...).");
 }
 function panelBind(){
-  panelLoadWeek(); panelLoadDaily(); panelLoadIll(); panelLoadPens(); panelUpdateDateBadges(); panelRefreshChecklist(); panelWizardGo(panelStep); const _wp=$("#wizPrev"); if(_wp) _wp.addEventListener("click",()=>panelWizardGo(panelStep-1)); const _wn=$("#wizNext"); if(_wn) _wn.addEventListener("click",()=>{ if(panelStep>=PANEL_STEPS.length-1){ panelWizardGo(panelStep); } else panelWizardGo(panelStep+1); }); const _wd=$("#wizDots"); if(_wd) _wd.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>panelWizardGo(parseInt(b.dataset.goto,10))));
+  panelLoadWeek(); panelLoadDaily(); panelLoadIll(); panelLoadPens(); panelUpdateDateBadges(); panelRefreshChecklist(); panelWizardGo(panelStep); const _wp=$("#wizPrev"); if(_wp) _wp.addEventListener("click",()=>panelWizardGo(panelStep-1)); const _wn=$("#wizNext"); if(_wn) _wn.addEventListener("click",()=>{ if(panelStep>=PANEL_STEPS.length-1){ panelWizardGo(panelStep); } else panelWizardGo(panelStep+1); }); const _wt=$("#panelWeekToggle"); if(_wt) _wt.addEventListener("click",(e)=>{e.preventDefault(); const bx=$("#panelWeekBox"); if(bx) bx.style.display = bx.style.display==="none" ? "" : "none";});
   const masterBtn=$("#panelMasterBtn");
   if(masterBtn) masterBtn.addEventListener("click",()=>{ const el=$("#paste_master"); panelMasterParse(el?el.value:""); });
   app.querySelectorAll("[data-autofill]").forEach(b=>b.addEventListener("click",()=>panelAutoFillFor(b.dataset.autofill)));
