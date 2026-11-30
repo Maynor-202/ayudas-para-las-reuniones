@@ -499,20 +499,25 @@ function canonRef(bookRaw, ch, v1, rngCh, rngV, listV){
 
 /* ===== Enlaces y referencias de publicaciones ===== */
 function pubRefWolUrl(refText){
-  const q = encodeURIComponent(String(refText||"").replace(/[()]/g,"").trim());
+  const clean = String(refText||"").replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/[()]/g,"").trim();
+  const q = encodeURIComponent(clean);
   return "https://wol.jw.org/es/wol/s/r4/lp-s?q=" + q;
 }
 function linkifyPub(escapedText){
   // (it “Jefté” párr. 2) , (w16.04 5-9), (w00 1/8 16-18 párrs. 11-15), (ijwis artículo 13), (w17.04 4 párr. 6)
+  // IMPORTANTE: primero URLs sueltas (texto plano, sin etiquetas), luego referencias.
+  // Si se hiciera al revés, el regex de URLs re-procesaría el href generado para la referencia
+  // y rompería el HTML mostrando target="_blank" rel="noopener"> como texto.
   let s = String(escapedText||"");
-  s = s.replace(/\((?:it|w\d{2}|g\d{2}|ijw\w*|km|od|cf|bh|rr|lv|cl|yp|fy|sr|th|wp|wp18|wp19|wp20|wp21|wp22|wp23|wp24|wp25|wp26)[^)]{0,80}\)/gi, function(m){
-    return '<a class="ref pubref" href="' + esc(pubRefWolUrl(m)) + '" target="_blank" rel="noopener">' + m + '</a>';
-  });
-  // URLs sueltas
+  // URLs sueltas primero
   s = s.replace(/https?:\/\/[^\s<"]+/g, function(u){
     const clean = u.replace(/[.,;:!?)]+$/,"");
     const trail = u.slice(clean.length);
     return '<a class="ref pubref" href="' + clean + '" target="_blank" rel="noopener">' + clean + '</a>' + trail;
+  });
+  // Referencias de publicaciones después (no hay URLs dentro de ellas en esta etapa)
+  s = s.replace(/\((?:it|w\d{2}|g\d{2}|ijw\w*|km|od|cf|bh|rr|lv|cl|yp|fy|sr|th|wp\w*)[^)]{0,120}\)/gi, function(m){
+    return '<a class="ref pubref" href="' + esc(pubRefWolUrl(m)) + '" target="_blank" rel="noopener">' + m + '</a>';
   });
   return s;
 }
