@@ -195,6 +195,24 @@ body.pubopen main{padding-bottom:180px}
 .panelstatus{font-weight:700;color:var(--accent-dark);font-size:14.5px;min-height:20px;margin-top:8px}
 
 
+
+/* Panel fácil v16 */
+.panel-easy-card{background:#fff;border:1px solid #e0e0e0;border-radius:4px;padding:14px;margin:12px 0}
+.panel-easy-card h3{margin:0 0 8px;font-size:17px;color:#222}
+.panel-check{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.panel-check span{font-size:13px;padding:6px 10px;border:1px solid #e0e0e0;border-radius:999px;background:#f7f7f7}
+.panel-check .ok{background:#eef6ee;border-color:#b8d8b8;color:#245c24}
+.panel-check .warn{background:#fff7e6;border-color:#e8d5a8;color:#7a5a12}
+.panel-check .empty{background:#fdecea;border-color:#e8b4ae;color:#8a2f24}
+.refchip{display:inline-block;font-size:13px;padding:4px 10px;border:1px solid #3d6f9f;color:#3d6f9f;border-radius:999px;margin:3px 4px 3px 0;text-decoration:none;background:#fff}
+.refchip:active{background:#f2f2f2}
+.linkchip{display:inline-block;font-size:13.5px;padding:7px 12px;border:1.5px solid #3d6f9f;color:#3d6f9f;border-radius:4px;margin:4px 6px 4px 0;text-decoration:none;font-weight:600;background:#fff}
+.linkchip:active{background:#f2f2f2}
+.panel-img-prev{max-width:100%;border-radius:4px;margin-top:8px;border:1px solid #e0e0e0}
+.panel-master textarea{min-height:260px}
+.panel-details summary{cursor:pointer;font-weight:700;padding:8px 0;color:#222}
+.panel-details[open] summary{margin-bottom:8px}
+
 /* Panel v2 tabs + TTS */
 .paneltabs{display:flex;gap:6px;flex-wrap:nowrap;margin:10px 0;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
 .paneltabs button{flex:0 0 auto;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 6px;font-weight:700;cursor:pointer;color:var(--muted);font-size:13.5px}
@@ -448,7 +466,108 @@ function canonRef(bookRaw, ch, v1, rngCh, rngV, listV){
   else if (listV) r += "," + listV;
   return r;
 }
+
+/* ===== Enlaces y referencias de publicaciones ===== */
+function pubRefWolUrl(refText){
+  const q = encodeURIComponent(String(refText||"").replace(/[()]/g,"").trim());
+  return "https://wol.jw.org/es/wol/s/r4/lp-s?q=" + q;
+}
+function linkifyPub(escapedText){
+  // (it “Jefté” párr. 2) , (w16.04 5-9), (w00 1/8 16-18 párrs. 11-15), (ijwis artículo 13), (w17.04 4 párr. 6)
+  let s = String(escapedText||"");
+  s = s.replace(/\((?:it|w\d{2}|g\d{2}|ijw\w*|km|od|cf|bh|rr|lv|cl|yp|fy|sr|th|wp|wp18|wp19|wp20|wp21|wp22|wp23|wp24|wp25|wp26)[^)]{0,80}\)/gi, function(m){
+    return '<a class="ref pubref" href="' + esc(pubRefWolUrl(m)) + '" target="_blank" rel="noopener">' + m + '</a>';
+  });
+  // URLs sueltas
+  s = s.replace(/https?:\/\/[^\s<"]+/g, function(u){
+    const clean = u.replace(/[.,;:!?)]+$/,"");
+    const trail = u.slice(clean.length);
+    return '<a class="ref pubref" href="' + clean + '" target="_blank" rel="noopener">' + clean + '</a>' + trail;
+  });
+  return s;
+}
+function extractLinks(txt){
+  const out=[]; const seen={};
+  const re=/https?:\/\/[^\s\)\]]+/g; let m;
+  const s=String(txt||"");
+  while((m=re.exec(s))){
+    let url=m[0].replace(/[.,;:!?]+$/,"");
+    if(seen[url]) continue; seen[url]=1;
+    // Buscar título entre comillas justo antes del enlace
+    const before=s.slice(Math.max(0,m.index-220), m.index);
+    let title="";
+    const qm=before.match(/[“"]([^”"]{3,120})[”"]\s*$/);
+    if(qm) title=qm[1].trim();
+    else {
+      const lm=before.match(/([A-ZÁÉÍÓÚÑ][^\n]{3,80})\s*$/);
+      if(lm) title=lm[1].trim();
+    }
+    if(!title){ try{ title=new URL(url).hostname.replace(/^www\./,""); }catch(e){ title="Abrir enlace"; } }
+    out.push({title:title, url:url});
+  }
+  return out;
+}
+function extractRefs(txt){
+  const out=[]; const seen={};
+  const s=String(txt||"");
+  const patterns=[
+    /\(it\s+[“"][^”"]+[”"]\s+párrs?\.?\s*[\d,\s\-–]+\)/gi,
+    /\(w\d{2}\.\d{2}\s+[\d,\s\-–]+(?:\s+párrs?\.?\s*[\d,\s\-–]+)?\)/gi,
+    /\(w\d{2}\s+\d{1,2}\/\d{1,2}\s+[\d,\s\-–]+(?:\s+párrs?\.?\s*[\d,\s\-–]+)?\)/gi,
+    /\(ijw\w*\s+artículo\s+\d+\)/gi,
+    /\(w\d{2}\.\d{2}\s+\d+\s+párrs?\.?\s*\d+\)/gi,
+    /\((?:it|w\d{2}|g\d{2}|km|od|cf|bh|rr|lv|cl|yp|fy|sr|th)\s+[^)]{0,60}\)/gi
+  ];
+  patterns.forEach(re=>{ let m; while((m=re.exec(s))){ const v=m[0].trim(); if(!seen[v]){ seen[v]=1; out.push(v); } } });
+  return out;
+}
+function linksHTML(links){
+  if(!links||!links.length) return "";
+  return '<div style="margin:10px 0">' + links.map(l=>'<a class="linkchip" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.title||"Abrir publicación")+'</a>').join("") + '</div>';
+}
+function refsHTML(refs){
+  if(!refs||!refs.length) return "";
+  return '<div style="margin:8px 0">' + refs.map(r=>'<a class="refchip" href="'+esc(pubRefWolUrl(r))+'" target="_blank" rel="noopener">'+esc(r)+'</a>').join("") + '</div>';
+}
+/* ===== Posición de imagen: antes-N / despues-N / arriba / abajo ===== */
+function parseImagePos(pos){
+  if(!pos) return {type:"arriba", n:0};
+  const s=String(pos).trim().toLowerCase();
+  if(s==="arriba") return {type:"arriba", n:0};
+  if(s==="abajo") return {type:"abajo", n:0};
+  let m=s.match(/^(antes|despues|después)-(\d+)$/);
+  if(m) return {type:m[1].startsWith("antes")?"antes":"despues", n:parseInt(m[2],10)};
+  m=s.match(/^despues(\d+)$/);
+  if(m) return {type:"despues", n:parseInt(m[1],10)};
+  return {type:"arriba", n:0};
+}
+function insertImageAtPos(parts, imgHtml, pos){
+  // parts: array de strings HTML (cada párrafo/sección)
+  if(!imgHtml) return parts.join("");
+  const p=parseImagePos(pos);
+  if(p.type==="arriba") return imgHtml + parts.join("");
+  if(p.type==="abajo") return parts.join("") + imgHtml;
+  const idx = p.type==="antes" ? Math.max(0, Math.min(parts.length, p.n-1)) : Math.max(0, Math.min(parts.length, p.n));
+  const out=parts.slice();
+  out.splice(idx,0,imgHtml);
+  return out.join("");
+}
+function imagePosOptionsHTML(count, current){
+  count = Math.max(1, count||1);
+  const cur = current||"arriba";
+  let opts='<option value="arriba"'+(cur==="arriba"?' selected':'')+'>Arriba del texto</option>';
+  opts+='<option value="abajo"'+(cur==="abajo"?' selected':'')+'>Abajo del texto</option>';
+  for(let i=1;i<=count;i++){
+    opts+='<option value="antes-'+i+'"'+(cur==="antes-"+i?' selected':'')+'>Antes del párrafo '+i+'</option>';
+  }
+  for(let i=1;i<=count;i++){
+    opts+='<option value="despues-'+i+'"'+(cur==="despues-"+i||cur==="despues"+i?' selected':'')+'>Después del párrafo '+i+'</option>';
+  }
+  return opts;
+}
+
 function linkify(escapedText){
+  escapedText = linkifyPub(escapedText);
   return escapedText.replace(REF_RE, (m, book, ch, v1, rngCh, rngV, listV) => {
     const canon = canonRef(book, ch, v1, rngCh, rngV, listV);
     return '<a class="ref" data-ref="' + esc(canon) + '" data-disp="' + esc(m) + '">' + m + "</a>";
@@ -1310,13 +1429,16 @@ function tesorosHTML(wi){
   wi = resolveWi(wi);
   const wk = WEEKS[wi], t = wk.tesoros, p = wkPrefix(wi), id = "tesoros" + wkSuffix(wi);
   if (!t) return sinContenidoHTML("tesoros", wi, "📖", "Tesoros de la Biblia", w2 => w2.tesoros ? w2.tesoros.title : "Sin contenido");
+  const imgHtml = t.image ? oneImg(t.image, t.imageCaption, t.title) : "";
+  const devParts = String(t.development||"").split(/\n\n+/).filter(x=>x.trim()).map((chunk,i)=>blocks(chunk, p+"tesoros-dev"+i));
+  const devHtml = imgHtml ? insertImageAtPos(devParts, imgHtml, t.imagePos||"arriba") : devParts.join("");
   return screenBar(id, "Tesoros de la Biblia", wkRoute("tesoros", wi)) +
     head("Tesoros de la Biblia", chips([wk.range, "Lectura: " + t.reading, t.duration])) +
     guiaBtnHTML(wk, wi, "Escuchar Tesoros (voz jw.org)") +
     "<h1 class=\"screen\" style=\"font-size:20px\">" + esc(t.title) + "</h1>" +
-    (t.image ? oneImg(t.image, t.imageCaption, t.title) : "") +
     (t.objective ? "<h2 class=\"sec\">Objetivo</h2>" + blocks(t.objective, p + "tesoros-obj") : "") +
-    "<h2 class=\"sec\">Desarrollo</h2>" + blocks(t.development, p + "tesoros-dev") +
+    "<h2 class=\"sec\">Desarrollo</h2>" + devHtml +
+    linksHTML(t.links) + refsHTML(t.refs) +
     weeksListHTML("tesoros", wi, "📖", w2 => w2.tesoros ? w2.tesoros.title : "Sin contenido") +
     noteBox(id);
 }
@@ -1389,23 +1511,31 @@ function vidaHTML(wi){
   wi = resolveWi(wi);
   const wk = WEEKS[wi], v = wk.vida, p = wkPrefix(wi), id = "vida" + wkSuffix(wi);
   if (!v) return sinContenidoHTML("vida", wi, "👥", "Nuestra vida cristiana", w2 => w2.vida ? w2.vida.title : "Sin contenido");
-  let h = screenBar(id, "Nuestra vida cristiana", wkRoute("vida", wi)) +
+  const sections = v.sections||[];
+  const imgHtml = v.image ? oneImg(v.image, v.imageCaption, v.imageAlt || v.title) : "";
+  let pos = v.imagePos || null;
+  if(!pos && v.imageAfterSection!=null) pos = "despues-" + (v.imageAfterSection+1);
+  const parts = sections.map((s,i)=>"<h2 class=\"sec\">" + esc(s.label) + "</h2>" + blocks(s.text, p + "vida-" + i));
+  let body = "";
+  if(imgHtml && pos){
+    body = insertImageAtPos(parts, imgHtml, pos);
+  } else {
+    body = parts.join("");
+    if(imgHtml) body = imgHtml + body;
+  }
+  return screenBar(id, "Nuestra vida cristiana", wkRoute("vida", wi)) +
     head("Nuestra vida cristiana", chips([wk.range, v.subtitle, v.duration])) +
     guiaBtnHTML(wk, wi, "Escuchar Vida cristiana (voz jw.org)") +
-    "<h1 class=\"screen\" style=\"font-size:20px\">" + esc(v.title) + "</h1>";
-  if (v.image && v.imageAfterSection == null) h += oneImg(v.image, v.imageCaption, v.imageAlt || v.title);
-  h += v.sections.map((s,i) => {
-    let sh = "<h2 class=\"sec\">" + esc(s.label) + "</h2>" + blocks(s.text, p + "vida-" + i);
-    if (v.image && v.imageAfterSection === i) sh += oneImg(v.image, v.imageCaption, v.imageAlt || v.title);
-    return sh;
-  }).join("");
-  return h + weeksListHTML("vida", wi, "👥", w2 => w2.vida ? w2.vida.title : "Sin contenido") + noteBox(id);
+    "<h1 class=\"screen\" style=\"font-size:20px\">" + esc(v.title) + "</h1>" +
+    body +
+    linksHTML(v.links) + refsHTML(v.refs) +
+    weeksListHTML("vida", wi, "👥", w2 => w2.vida ? w2.vida.title : "Sin contenido") + noteBox(id);
 }
 function estudioHTML(wi){
   wi = resolveWi(wi);
   const wk = WEEKS[wi], e0 = wk.estudio, p = wkPrefix(wi), id = "estudio" + wkSuffix(wi);
   if (!e0) return sinContenidoHTML("estudio", wi, "🎓", "Estudio bíblico de la congregación", w2 => w2.estudio ? w2.estudio.chapter : "Sin contenido");
-  const items = e0.items.map((it, i) => {
+  const items = (e0.items||[]).map((it, i) => {
     const key = it.n != null ? it.n : "x" + i;
     let h = "";
     if (it.group) h += "<h2 class=\"sec\">" + esc(it.group) + "</h2>";
@@ -1417,13 +1547,30 @@ function estudioHTML(wi){
       '<div class="qline">' + linkify(esc(s.q)) + "</div>" + blocks(s.a, p + "est-" + key + "-s" + j)).join("");
     if (it.image && it.sub) h += imgHTML(it.image, it.group || e0.chapter);
     return h;
-  }).join("");
+  });
+  const imgHtml = e0.image ? imgHTML(e0.image, e0.chapter) : "";
+  const pos = e0.imagePos || "arriba";
+  let itemsHtml = "";
+  if(imgHtml){
+    const pp = parseImagePos(pos);
+    if(pp.type==="arriba"){
+      itemsHtml = imgHtml + (e0.intro ? blocks(e0.intro, p + "est-intro") : "") + items.join("");
+    } else if(pp.type==="abajo"){
+      itemsHtml = (e0.intro ? blocks(e0.intro, p + "est-intro") : "") + items.join("") + imgHtml;
+    } else {
+      const idx = pp.type==="antes" ? Math.max(0, Math.min(items.length, pp.n-1)) : Math.max(0, Math.min(items.length, pp.n));
+      const arr = items.slice(); arr.splice(idx,0,imgHtml);
+      itemsHtml = (e0.intro ? blocks(e0.intro, p + "est-intro") : "") + arr.join("");
+    }
+  } else {
+    itemsHtml = (e0.intro ? blocks(e0.intro, p + "est-intro") : "") + items.join("");
+  }
   return screenBar(id, "Estudio bíblico de la congregación", wkRoute("estudio", wi)) +
     head("Estudio bíblico de la congregación", chips([wk.range, "Lectura: " + e0.reading])) +
     libroBtnHTML(wk, wi) +
     "<h1 class=\"screen\" style=\"font-size:20px\">" + esc(e0.book) + " — " + esc(e0.chapter) + "</h1>" +
-    (e0.intro ? blocks(e0.intro, p + "est-intro") : "") +
-    (e0.image ? imgHTML(e0.image, e0.chapter) : "") + items +
+    itemsHtml +
+    linksHTML(e0.links) + refsHTML(e0.refs) +
     weeksListHTML("estudio", wi, "🎓", w2 => w2.estudio ? w2.estudio.chapter : "Sin contenido") +
     noteBox(id);
 }
@@ -1486,7 +1633,8 @@ function atalayaHTML(wi){
     head("Estudio de La Atalaya", chips([a0.dateLabel])) +
     "<h1 class=\"screen\" style=\"font-size:20px\">" + esc(a0.title) + "</h1>" +
     atalayaBtnHTML(wk, wi) +
-    blocks(a0.themeText, bp + "ata-tema") + ps +
+    blocks(a0.themeText, bp + "ata-tema") + (a0.image ? insertImageAtPos(a0.paragraphs.map(pp=>{let h="";if(pp.heading)h+="<h2 class=\"sec\">"+esc(pp.heading)+"</h2>";h+='<div class="qline">'+pp.num+". "+linkify(esc(pp.q))+"</div>";if(pp.image)h+=figHTML(pp.image,pp.imageCaption,pp.q);h+=blocks(pp.a,bp+"ata-"+String(pp.num).replace(/\s/g,"")+"-a");if(pp.extraQ)h+='<div class="extrabox"><div class="k">Pregunta adicional</div><div class="qline" style="margin-top:4px">'+linkify(esc(pp.extraQ))+"</div>"+blocks(pp.extraA,bp+"ata-"+String(pp.num).replace(/\s/g,"")+"-ea")+"</div>";return h;}), oneImg(a0.image,a0.imageCaption,a0.title), a0.imagePos||"arriba") : ps) +
+    linksHTML(a0.links) + refsHTML(a0.refs) +
     weeksListHTML("atalaya", wi, "📚", w2 => w2.atalaya ? w2.atalaya.title : "Sin contenido") +
     noteBox(id);
 }
@@ -1623,7 +1771,7 @@ function panelEnsureWeekShape(w){
   w.perlas = Array.isArray(w.perlas) ? w.perlas : [];
   w.vida = w.vida || {title:"",subtitle:"",duration:"",sections:[],image:""};
   w.vida.sections = Array.isArray(w.vida.sections) ? w.vida.sections : [];
-  w.estudio = w.estudio || {book:"",chapter:"",reading:"",items:[],image:""};
+  w.estudio = w.estudio || {book:"",chapter:"",reading:"",intro:"",items:[],image:""};
   w.estudio.items = Array.isArray(w.estudio.items) ? w.estudio.items : [];
   w.discurso = w.discurso || {title:"",number:"",duration:"",textRef:"",note:""};
   w.atalaya = w.atalaya || {dateLabel:"",title:"",themeText:"",paragraphs:[]};
@@ -1637,39 +1785,58 @@ function panelHTML(){
   const dailyOpts = (DATA.daily||[]).map((d,i)=>'<option value="'+i+'"'+(i===panelDailyIdx?' selected':'')+'>'+esc((d.date||'')+' · '+(d.ref||''))+'</option>').join("");
   const illOpts = (DATA.illustrations||[]).map((x,i)=>'<option value="'+i+'">'+esc((x.num!=null?x.num:(i+1))+' — '+(x.title||'Sin título'))+'</option>').join("");
   const pensOpts = (DATA.pensamientos||[]).slice().sort((a,b)=>(a.orden||0)-(b.orden||0)).map(p=>{ const idx=(DATA.pensamientos||[]).findIndex(x=>x.orden===p.orden); return '<option value="'+idx+'">'+esc((p.orden||'')+' — '+(p.tipo||'Pensamiento'))+'</option>'; }).join("");
-  const tabs = [["semana","📅 Semana"],["tesoros","📖 Tesoros"],["perlas","💎 Perlas"],["vida","👥 Vida"],["estudio","🎓 Estudio"],["discurso","🎤 Discurso"],["atalaya","📚 Atalaya"],["diario","📆 Texto diario"],["ilustracion","🖼️ Ilustración"],["pensamiento","💭 Pensamiento"],["publicar","✅ Publicar"]];
-  const tabBtns = tabs.map(t=>'<button data-paneltab="'+t[0]+'" class="'+(panelTab===t[0]?'on':'')+'">'+t[1]+'</button>').join("");
-  function pasteBox(id, label, hint){
-    return '<div class="pastebox"><h3>'+label+'</h3><p class="panelhint">'+hint+'</p><textarea class="paneltextarea big" id="'+id+'" placeholder="Pega aquí todo el texto de esta asignación…"></textarea><div class="panelrow"><button class="panelbtn primary" data-autofill="'+id+'">✨ Separar automáticamente</button></div></div>';
-  }
-  function imgBox(prefix, label){
-    return '<div class="panelbox"><h3>'+label+'</h3><label class="panellabel">Subir imagen</label><input type="file" accept="image/*" class="panelinput" id="pimg_file_'+prefix+'"><label class="panellabel">Dónde ponerla</label><select class="panelselect" id="pimg_pos_'+prefix+'"><option value="arriba">Arriba del texto</option><option value="abajo">Abajo del texto</option><option value="despues-1">Después del párrafo 1</option><option value="despues-2">Después del párrafo 2</option><option value="despues-3">Después del párrafo 3</option></select><p class="panelhint" id="pimg_status_'+prefix+'"></p><img id="pimg_preview_'+prefix+'" style="display:none;max-width:100%;border-radius:12px;margin-top:8px"></div>';
+  function imgCard(prefix, label, count){
+    count = count || 3;
+    const w = panelWeek();
+    let curImg="", curPos="arriba";
+    try{
+      if(prefix==="tesoros"){ curImg=w.tesoros.image||""; curPos=w.tesoros.imagePos||"arriba"; }
+      else if(prefix==="vida"){ curImg=w.vida.image||""; curPos=w.vida.imagePos||(w.vida.imageAfterSection!=null?("despues-"+(w.vida.imageAfterSection+1)):"arriba"); }
+      else if(prefix==="estudio"){ curImg=w.estudio.image||""; curPos=w.estudio.imagePos||"arriba"; }
+      else if(prefix==="atalaya"){ curImg=w.atalaya.image||""; curPos=w.atalaya.imagePos||"arriba"; }
+    }catch(e){}
+    const prev = curImg ? '<img class="panel-img-prev" src="'+esc(curImg)+'" alt="">' : '<img class="panel-img-prev" id="pimg_preview_'+prefix+'" style="display:none" alt="">';
+    const prevId = curImg ? ' id="pimg_preview_'+prefix+'"' : '';
+    return '<div class="panelbox"><h3>'+label+'</h3>'+
+      '<label class="panellabel">Agregar imagen</label>'+
+      '<input type="file" accept="image/*" class="panelinput" id="pimg_file_'+prefix+'">'+
+      '<label class="panellabel">Dónde ponerla</label>'+
+      '<select class="panelselect" id="pimg_pos_'+prefix+'">'+imagePosOptionsHTML(count, curPos)+'</select>'+
+      '<p class="panelhint" id="pimg_status_'+prefix+'"></p>'+
+      (curImg ? '<img class="panel-img-prev" id="pimg_preview_'+prefix+'" src="'+esc(curImg)+'" alt="">' : '<img class="panel-img-prev" id="pimg_preview_'+prefix+'" style="display:none" alt="">')+
+      '<div class="panelrow"><button class="panelbtn" data-remove-img="'+prefix+'">🗑️ Quitar imagen</button></div>'+
+      '</div>';
   }
   return head("Panel para publicar") +
-  '<p class="panelhint">Cada asignación se prepara por separado. Elige una pestaña, pega todo el texto en el cuadro grande y toca <b>Separar automáticamente</b>. Revisa los campos, agrega imagen si quieres, y al final ve a <b>Publicar</b>.</p>' +
-  '<div class="paneltabs">'+tabBtns+'</div>' + '<div class="panel-date-badge" style="font-size:13px;color:#555;margin:6px 2px">📅 Semana: </div>' + '<div class="panelrow" style="margin:8px 2px"><button class="panelbtn primary" id="panelSaveTop">💾 Guardar</button><button class="panelbtn" id="panelApplyTop">✅ Aplicar</button><button class="panelbtn warn" id="panelDeleteTop">🗑️ Borrar cambios</button></div>' +
-  // SEMANA
-  '<div class="panel-tab'+(panelTab==="semana"?" on":"")+'" data-tabpanel="semana"><div class="panelbox"><h3>Semana a editar</h3><label class="panellabel">Elige una semana</label><select class="panelselect" id="panelWeekSelect">'+opts+'</select><div class="panelrow"><button class="panelbtn" id="panelNewWeek">➕ Nueva semana</button><button class="panelbtn" id="panelPreviewWeek">👁️ Ver semana</button></div><label class="panellabel">Rango</label><input class="panelinput" id="pw_range" placeholder="30 de noviembre al 6 de diciembre de 2026"><div class="panelrow"><div style="flex:1;min-width:130px"><label class="panellabel">Fecha inicio</label><input class="panelinput" id="pw_start" type="date"></div><div style="flex:1;min-width:130px"><label class="panellabel">Fecha fin</label><input class="panelinput" id="pw_end" type="date"></div></div></div></div>' +
+  '<p class="panelhint">Pega <b>todo el material de la semana</b> en el cuadro grande y toca <b>Separar automáticamente</b>. El panel reconoce Tesoros, Perlas, Vida, Estudio, Discurso, Atalaya, Texto diario, Ilustración y Pensamiento, detecta enlaces y referencias, y te muestra una lista de lo que falta.</p>' +
+  '<div class="panel-date-badge" style="font-size:13px;color:#555;margin:6px 2px">📅 Semana: </div>' +
+  '<div class="panelrow" style="margin:8px 2px"><button class="panelbtn primary" id="panelSaveTop">💾 Guardar</button><button class="panelbtn" id="panelApplyTop">✅ Aplicar</button><button class="panelbtn warn" id="panelDeleteTop">🗑️ Borrar cambios</button></div>' +
+  '<div class="panel-easy-card"><h3>Semana a editar</h3><label class="panellabel">Elige una semana</label><select class="panelselect" id="panelWeekSelect">'+opts+'</select><div class="panelrow"><button class="panelbtn" id="panelNewWeek">➕ Nueva semana</button><button class="panelbtn" id="panelPreviewWeek">👁️ Ver semana</button></div><label class="panellabel">Rango</label><input class="panelinput" id="pw_range" placeholder="30 de noviembre al 6 de diciembre de 2026"><div class="panelrow"><div style="flex:1;min-width:130px"><label class="panellabel">Fecha inicio</label><input class="panelinput" id="pw_start" type="date"></div><div style="flex:1;min-width:130px"><label class="panellabel">Fecha fin</label><input class="panelinput" id="pw_end" type="date"></div></div></div>' +
+  '<div class="panel-easy-card panel-master"><h3>📋 Pegar toda la semana</h3><p class="panelhint">Pega aquí todo lo que preparaste con Dola IA o ChatGPT. Incluye los títulos de cada parte (TESOROS, PERLAS, VIDA, ESTUDIO, ATALAYA, TEXTO DIARIO...), los enlaces y las referencias como (it “Jefté” párr. 2) o (w16.04 5-9). El panel los va a separar solo.</p><textarea class="paneltextarea big" id="paste_master" placeholder="Pega aquí todo el material de la semana…"></textarea><div class="panelrow"><button class="panelbtn primary" id="panelMasterBtn">✨ Separar automáticamente</button></div><div id="panelChecklist" class="panel-check"></div><p class="panelstatus" id="panelStatus"></p></div>' +
   // TESOROS
-  '<div class="panel-tab'+(panelTab==="tesoros"?" on":"")+'" data-tabpanel="tesoros">' + pasteBox("paste_tesoros","Pegar Tesoros","Pega título, lectura, duración, objetivo y desarrollo. Se separará por párrafos.") + '<div class="panelbox"><h3>Tesoros de la Biblia</h3><label class="panellabel">Título</label><input class="panelinput" id="pt_title"><label class="panellabel">Lectura</label><input class="panelinput" id="pt_reading"><label class="panellabel">Duración</label><input class="panelinput" id="pt_duration"><label class="panellabel">Objetivo</label><textarea class="paneltextarea" id="pt_objective"></textarea><label class="panellabel">Desarrollo (por párrafos)</label><textarea class="paneltextarea big" id="pt_development"></textarea></div>' + imgBox("tesoros","Imagen de Tesoros") + '</div>' +
+  '<div class="panel-easy-card"><h3>📖 Tesoros de la Biblia</h3><details class="panel-details" open><summary>Ver / editar</summary><label class="panellabel">Título</label><input class="panelinput" id="pt_title"><label class="panellabel">Lectura</label><input class="panelinput" id="pt_reading"><label class="panellabel">Duración</label><input class="panelinput" id="pt_duration"><label class="panellabel">Objetivo</label><textarea class="paneltextarea" id="pt_objective"></textarea><label class="panellabel">Desarrollo (por párrafos)</label><textarea class="paneltextarea big" id="pt_development"></textarea><div id="pt_links"></div><div id="pt_refs"></div></details></div>' +
+  imgCard("tesoros","Imagen de Tesoros", 5) +
   // PERLAS
-  '<div class="panel-tab'+(panelTab==="perlas"?" on":"")+'" data-tabpanel="perlas">' + pasteBox("paste_perlas","Pegar Perlas","Pega referencias con su comentario. Se separará cada perla.") + '<div class="panelbox"><h3>Busquemos perlas escondidas</h3><div id="panelPerlasList"></div><div class="panelrow"><button class="panelbtn" id="panelAddPerla">➕ Agregar perla</button></div></div></div>' +
+  '<div class="panel-easy-card"><h3>💎 Busquemos perlas escondidas</h3><details class="panel-details"><summary>Ver / editar</summary><div id="panelPerlasList"></div><div class="panelrow"><button class="panelbtn" id="panelAddPerla">➕ Agregar perla</button></div><div id="perlas_links"></div><div id="perlas_refs"></div></details></div>' +
   // VIDA
-  '<div class="panel-tab'+(panelTab==="vida"?" on":"")+'" data-tabpanel="vida">' + pasteBox("paste_vida","Pegar Vida cristiana / Seamos mejores maestros","Pega título, subtítulo, duración y partes. Se separará por párrafos y apartados.") + '<div class="panelbox"><h3>Nuestra vida cristiana</h3><label class="panellabel">Título</label><input class="panelinput" id="pv_title"><label class="panellabel">Subtítulo</label><input class="panelinput" id="pv_subtitle"><label class="panellabel">Duración</label><input class="panelinput" id="pv_duration"><div id="panelVidaList"></div><div class="panelrow"><button class="panelbtn" id="panelAddVida">➕ Agregar parte</button></div></div>' + imgBox("vida","Imagen de Vida") + '</div>' +
+  '<div class="panel-easy-card"><h3>👥 Nuestra vida cristiana</h3><details class="panel-details"><summary>Ver / editar</summary><label class="panellabel">Título</label><input class="panelinput" id="pv_title"><label class="panellabel">Subtítulo</label><input class="panelinput" id="pv_subtitle"><label class="panellabel">Duración</label><input class="panelinput" id="pv_duration"><div id="panelVidaList"></div><div class="panelrow"><button class="panelbtn" id="panelAddVida">➕ Agregar parte</button></div><div id="pv_links"></div><div id="pv_refs"></div></details></div>' +
+  imgCard("vida","Imagen de Vida", 6) +
   // ESTUDIO
-  '<div class="panel-tab'+(panelTab==="estudio"?" on":"")+'" data-tabpanel="estudio">' + pasteBox("paste_estudio","Pegar Estudio bíblico","Pega libro, capítulo, lectura y preguntas con respuestas. Se separará pregunta/respuesta y adicionales.") + '<div class="panelbox"><h3>Estudio bíblico</h3><label class="panellabel">Libro</label><input class="panelinput" id="pe_book"><label class="panellabel">Capítulo / tema</label><input class="panelinput" id="pe_chapter"><label class="panellabel">Lectura</label><input class="panelinput" id="pe_reading"><div id="panelEstudioList"></div><div class="panelrow"><button class="panelbtn" id="panelAddEstudio">➕ Agregar pregunta</button></div></div>' + imgBox("estudio","Imagen de Estudio") + '</div>' +
+  '<div class="panel-easy-card"><h3>🎓 Estudio bíblico</h3><details class="panel-details"><summary>Ver / editar</summary><label class="panellabel">Libro</label><input class="panelinput" id="pe_book"><label class="panellabel">Capítulo / tema</label><input class="panelinput" id="pe_chapter"><label class="panellabel">Lectura</label><input class="panelinput" id="pe_reading"><label class="panellabel">Introducción</label><textarea class="paneltextarea big" id="pe_intro"></textarea><div id="panelEstudioList"></div><div class="panelrow"><button class="panelbtn" id="panelAddEstudio">➕ Agregar pregunta</button></div><div id="pe_links"></div><div id="pe_refs"></div></details></div>' +
+  imgCard("estudio","Imagen de Estudio", 8) +
   // DISCURSO
-  '<div class="panel-tab'+(panelTab==="discurso"?" on":"")+'" data-tabpanel="discurso">' + pasteBox("paste_discurso","Pegar Discurso público","Pega título, número, duración, texto base y nota.") + '<div class="panelbox"><h3>Discurso público</h3><label class="panellabel">Título</label><input class="panelinput" id="pd_title"><div class="panelrow"><div style="flex:1;min-width:110px"><label class="panellabel">Número</label><input class="panelinput" id="pd_number"></div><div style="flex:1;min-width:110px"><label class="panellabel">Duración</label><input class="panelinput" id="pd_duration"></div></div><label class="panellabel">Texto base</label><input class="panelinput" id="pd_textRef"><label class="panellabel">Nota</label><textarea class="paneltextarea" id="pd_note"></textarea></div></div>' +
+  '<div class="panel-easy-card"><h3>🎤 Discurso público</h3><details class="panel-details"><summary>Ver / editar</summary><label class="panellabel">Título</label><input class="panelinput" id="pd_title"><div class="panelrow"><div style="flex:1;min-width:110px"><label class="panellabel">Número</label><input class="panelinput" id="pd_number"></div><div style="flex:1;min-width:110px"><label class="panellabel">Duración</label><input class="panelinput" id="pd_duration"></div></div><label class="panellabel">Texto base</label><input class="panelinput" id="pd_textRef"><label class="panellabel">Nota</label><textarea class="paneltextarea" id="pd_note"></textarea><div id="pd_links"></div><div id="pd_refs"></div></details></div>' +
   // ATALAYA
-  '<div class="panel-tab'+(panelTab==="atalaya"?" on":"")+'" data-tabpanel="atalaya">' + pasteBox("paste_atalaya","Pegar Atalaya","Pega fecha, título, texto tema y párrafos con pregunta, respuesta y preguntas adicionales. Se separará por párrafos.") + '<div class="panelbox"><h3>Estudio de La Atalaya</h3><label class="panellabel">Fecha</label><input class="panelinput" id="pa_dateLabel"><label class="panellabel">Título</label><input class="panelinput" id="pa_title"><label class="panellabel">Texto tema</label><input class="panelinput" id="pa_themeText"><div id="panelAtalayaList"></div><div class="panelrow"><button class="panelbtn" id="panelAddAtalaya">➕ Agregar párrafo</button></div></div>' + imgBox("atalaya","Imagen de Atalaya") + '</div>' +
-  // DIARIO
-  '<div class="panel-tab'+(panelTab==="diario"?" on":"")+'" data-tabpanel="diario">' + pasteBox("paste_diario","Pegar Texto diario","Pega fecha, referencia, versículo, comentario, ejemplo y lecciones. Se separará por campos.") + '<div class="panelbox"><h3>Texto diario</h3><label class="panellabel">Elige un día</label><select class="panelselect" id="panelDailySelect">'+dailyOpts+'</select><div class="panelrow"><button class="panelbtn" id="panelNewDaily">➕ Nuevo día</button></div><label class="panellabel">Fecha (AAAA-MM-DD)</label><input class="panelinput" id="pdaily_date" type="date"><label class="panellabel">Etiqueta</label><input class="panelinput" id="pdaily_label"><label class="panellabel">Día de la semana</label><input class="panelinput" id="pdaily_weekday"><label class="panellabel">Referencia</label><input class="panelinput" id="pdaily_ref"><label class="panellabel">Versículo</label><textarea class="paneltextarea" id="pdaily_verse"></textarea><label class="panellabel">Comentario</label><textarea class="paneltextarea" id="pdaily_comment"></textarea><label class="panellabel">Ejemplo</label><textarea class="paneltextarea" id="pdaily_example"></textarea><label class="panellabel">Lecciones</label><textarea class="paneltextarea" id="pdaily_lessons"></textarea><label class="panellabel">Enlace oficial</label><input class="panelinput" id="pdaily_link"></div></div>' +
+  '<div class="panel-easy-card"><h3>📚 Estudio de La Atalaya</h3><details class="panel-details"><summary>Ver / editar</summary><label class="panellabel">Fecha</label><input class="panelinput" id="pa_dateLabel"><label class="panellabel">Título</label><input class="panelinput" id="pa_title"><label class="panellabel">Texto tema</label><input class="panelinput" id="pa_themeText"><div id="panelAtalayaList"></div><div class="panelrow"><button class="panelbtn" id="panelAddAtalaya">➕ Agregar párrafo</button></div><div id="pa_links"></div><div id="pa_refs"></div></details></div>' +
+  imgCard("atalaya","Imagen de Atalaya", 10) +
+  // TEXTO DIARIO
+  '<div class="panel-easy-card"><h3>📆 Texto diario</h3><details class="panel-details"><summary>Ver / editar</summary><label class="panellabel">Elige un día</label><select class="panelselect" id="panelDailySelect">'+dailyOpts+'</select><div class="panelrow"><button class="panelbtn" id="panelNewDaily">➕ Nuevo día</button></div><label class="panellabel">Fecha (AAAA-MM-DD)</label><input class="panelinput" id="pdaily_date" type="date"><label class="panellabel">Etiqueta</label><input class="panelinput" id="pdaily_label"><label class="panellabel">Día de la semana</label><input class="panelinput" id="pdaily_weekday"><label class="panellabel">Referencia</label><input class="panelinput" id="pdaily_ref"><label class="panellabel">Versículo</label><textarea class="paneltextarea" id="pdaily_verse"></textarea><label class="panellabel">Comentario</label><textarea class="paneltextarea" id="pdaily_comment"></textarea><label class="panellabel">Ejemplo</label><textarea class="paneltextarea" id="pdaily_example"></textarea><label class="panellabel">Lecciones</label><textarea class="paneltextarea" id="pdaily_lessons"></textarea><label class="panellabel">Enlace oficial</label><input class="panelinput" id="pdaily_link"></details></div>' +
   // ILUSTRACION
-  '<div class="panel-tab'+(panelTab==="ilustracion"?" on":"")+'" data-tabpanel="ilustracion">' + pasteBox("paste_ilustracion","Pegar Ilustración","Pega título, texto bíblico, enseñanza, ejemplo, explicación y aplicación.") + '<div class="panelbox"><h3>Ilustración</h3><label class="panellabel">Elige una ilustración</label><select class="panelselect" id="panelIllSelect">'+illOpts+'</select><div class="panelrow"><button class="panelbtn" id="panelNewIll">➕ Nueva ilustración</button><button class="panelbtn" id="panelViewIll">👁️ Ver ilustraciones</button></div><label class="panellabel">Número</label><input class="panelinput" id="pill_num" type="number"><label class="panellabel">Título</label><input class="panelinput" id="pill_title"><label class="panellabel">Texto bíblico</label><input class="panelinput" id="pill_bibleText"><label class="panellabel">Enseñanza</label><textarea class="paneltextarea" id="pill_teaching"></textarea><label class="panellabel">Ejemplo</label><textarea class="paneltextarea" id="pill_example"></textarea><label class="panellabel">Explicación</label><textarea class="paneltextarea" id="pill_explanation"></textarea><label class="panellabel">Aplicación</label><textarea class="paneltextarea" id="pill_application"></textarea><label class="panellabel">Imagen (ruta)</label><input class="panelinput" id="pill_imgSrc"><label class="panellabel">Texto alternativo</label><input class="panelinput" id="pill_imgAlt"></div>' + imgBox("ilustracion","Subir imagen de ilustración") + '</div>' +
+  '<div class="panel-easy-card"><h3>🖼️ Ilustración</h3><details class="panel-details"><summary>Ver / editar</summary><label class="panellabel">Elige una ilustración</label><select class="panelselect" id="panelIllSelect">'+illOpts+'</select><div class="panelrow"><button class="panelbtn" id="panelNewIll">➕ Nueva ilustración</button><button class="panelbtn" id="panelViewIll">👁️ Ver ilustraciones</button></div><label class="panellabel">Número</label><input class="panelinput" id="pill_num" type="number"><label class="panellabel">Título</label><input class="panelinput" id="pill_title"><label class="panellabel">Texto bíblico</label><input class="panelinput" id="pill_bibleText"><label class="panellabel">Enseñanza</label><textarea class="paneltextarea" id="pill_teaching"></textarea><label class="panellabel">Ejemplo</label><textarea class="paneltextarea" id="pill_example"></textarea><label class="panellabel">Explicación</label><textarea class="paneltextarea" id="pill_explanation"></textarea><label class="panellabel">Aplicación</label><textarea class="paneltextarea" id="pill_application"></textarea><label class="panellabel">Imagen (ruta)</label><input class="panelinput" id="pill_imgSrc"><label class="panellabel">Texto alternativo</label><input class="panelinput" id="pill_imgAlt"></details></div>' +
   // PENSAMIENTO
-  '<div class="panel-tab'+(panelTab==="pensamiento"?" on":"")+'" data-tabpanel="pensamiento">' + pasteBox("paste_pensamiento","Pegar Pensamiento para meditar","Pega tipo, referencia y texto del pensamiento.") + '<div class="panelbox"><h3>Pensamiento para meditar</h3><label class="panellabel">Elige un pensamiento</label><select class="panelselect" id="panelPensSelect">'+pensOpts+'</select><div class="panelrow"><button class="panelbtn" id="panelNewPens">➕ Nuevo pensamiento</button><button class="panelbtn" id="panelViewPens">👁️ Ver pensamientos</button></div><label class="panellabel">Orden</label><input class="panelinput" id="ppens_orden" type="number"><label class="panellabel">Tipo</label><input class="panelinput" id="ppens_tipo"><label class="panellabel">Referencia</label><input class="panelinput" id="ppens_referencia"><label class="panellabel">Texto</label><textarea class="paneltextarea big" id="ppens_texto"></textarea><label class="panellabel">Descripción</label><textarea class="paneltextarea" id="ppens_descripcion"></textarea><label class="panellabel">Imagen (ruta, opcional)</label><input class="panelinput" id="ppens_image"></div></div>' +
+  '<div class="panel-easy-card"><h3>💭 Pensamiento para meditar</h3><details class="panel-details"><summary>Ver / editar</summary><label class="panellabel">Elige un pensamiento</label><select class="panelselect" id="panelPensSelect">'+pensOpts+'</select><div class="panelrow"><button class="panelbtn" id="panelNewPens">➕ Nuevo pensamiento</button><button class="panelbtn" id="panelViewPens">👁️ Ver pensamientos</button></div><label class="panellabel">Orden</label><input class="panelinput" id="ppens_orden" type="number"><label class="panellabel">Tipo</label><input class="panelinput" id="ppens_tipo"><label class="panellabel">Referencia</label><input class="panelinput" id="ppens_referencia"><label class="panellabel">Texto</label><textarea class="paneltextarea big" id="ppens_texto"></textarea><label class="panellabel">Descripción</label><textarea class="paneltextarea" id="ppens_descripcion"></textarea><label class="panellabel">Imagen (ruta, opcional)</label><input class="panelinput" id="ppens_image"></details></div>' +
   // PUBLICAR
-  '<div class="panel-tab'+(panelTab==="publicar"?" on":"")+'" data-tabpanel="publicar"><div class="panelbox"><h3>Guardar y publicar</h3><p class="panelhint">“Aplicar en este dispositivo” muestra los cambios solo aquí. Para que lo vean todos, usa “Exportar data.js” y envía ese archivo para publicarlo en el mismo enlace.</p><div class="panelrow"><button class="panelbtn" id="panelSaveDraft">💾 Guardar borrador</button><button class="panelbtn" id="panelLoadDraft">📂 Cargar borrador</button></div><div class="panelrow"><button class="panelbtn primary" id="panelApplyLocal">✅ Aplicar en este dispositivo</button><button class="panelbtn" id="panelExport">⬇️ Exportar data.js</button></div><div class="panelrow"><button class="panelbtn" id="panelWhatsApp">💬 Pedir publicación por WhatsApp</button><button class="panelbtn warn" id="panelClearLocal">🧹 Quitar cambios locales</button></div><div class="panelrow"><button class="panelbtn warn" id="panelDeleteDraft">🗑️ Borrar borrador guardado</button><button class="panelbtn warn" id="panelDeleteWeek">🗑️ Borrar esta semana</button></div><p class="panelstatus" id="panelStatus"></p></div></div>';
+  '<div class="panel-easy-card"><h3>✅ Guardar y publicar</h3><p class="panelhint">“Aplicar en este dispositivo” muestra los cambios solo aquí. Para que lo vean todos, usa “Exportar data.js” y envía ese archivo para publicarlo en el mismo enlace.</p><div class="panelrow"><button class="panelbtn" id="panelSaveDraft">💾 Guardar borrador</button><button class="panelbtn" id="panelLoadDraft">📂 Cargar borrador</button></div><div class="panelrow"><button class="panelbtn primary" id="panelApplyLocal">✅ Aplicar en este dispositivo</button><button class="panelbtn" id="panelExport">⬇️ Exportar data.js</button></div><div class="panelrow"><button class="panelbtn" id="panelWhatsApp">💬 Pedir publicación por WhatsApp</button><button class="panelbtn warn" id="panelClearLocal">🧹 Quitar cambios locales</button></div><div class="panelrow"><button class="panelbtn warn" id="panelDeleteDraft">🗑️ Borrar borrador guardado</button><button class="panelbtn warn" id="panelDeleteWeek">🗑️ Borrar esta semana</button></div></div>';
 }
 function panelSetVal(id, v){ const el=$(id); if(el) el.value = v==null?"":v; }
 function panelGetVal(id){ const el=$(id); return el ? el.value : ""; }
@@ -1678,17 +1845,17 @@ function panelLoadWeek(){
   panelSetVal("#pw_range", w.range); panelSetVal("#pw_start", w.startDate); panelSetVal("#pw_end", w.endDate);
   panelSetVal("#pt_title", w.tesoros.title); panelSetVal("#pt_reading", w.tesoros.reading); panelSetVal("#pt_duration", w.tesoros.duration); panelSetVal("#pt_objective", w.tesoros.objective); panelSetVal("#pt_development", w.tesoros.development);
   panelSetVal("#pv_title", w.vida.title); panelSetVal("#pv_subtitle", w.vida.subtitle); panelSetVal("#pv_duration", w.vida.duration);
-  panelSetVal("#pe_book", w.estudio.book); panelSetVal("#pe_chapter", w.estudio.chapter); panelSetVal("#pe_reading", w.estudio.reading);
+  panelSetVal("#pe_book", w.estudio.book); panelSetVal("#pe_chapter", w.estudio.chapter); panelSetVal("#pe_reading", w.estudio.reading); panelSetVal("#pe_intro", w.estudio.intro||"");
   panelSetVal("#pd_title", w.discurso.title); panelSetVal("#pd_number", w.discurso.number); panelSetVal("#pd_duration", w.discurso.duration); panelSetVal("#pd_textRef", w.discurso.textRef); panelSetVal("#pd_note", w.discurso.note);
   panelSetVal("#pa_dateLabel", w.atalaya.dateLabel); panelSetVal("#pa_title", w.atalaya.title); panelSetVal("#pa_themeText", w.atalaya.themeText);
-  panelRenderPerlas(); panelRenderVida(); panelRenderEstudio(); panelRenderAtalaya(); panelUpdateDateBadges();
+  panelRenderPerlas(); panelRenderVida(); panelRenderEstudio(); panelRenderAtalaya(); panelUpdateDateBadges(); if(typeof panelRefreshChecklist==='function') panelRefreshChecklist();
 }
 function panelSaveWeek(){
   const w = panelEnsureWeekShape(panelWeek());
   w.range = panelGetVal("#pw_range").trim(); w.startDate = panelGetVal("#pw_start"); w.endDate = panelGetVal("#pw_end");
   w.tesoros.title = panelGetVal("#pt_title").trim(); w.tesoros.reading = panelGetVal("#pt_reading").trim(); w.tesoros.duration = panelGetVal("#pt_duration").trim(); w.tesoros.objective = panelGetVal("#pt_objective"); w.tesoros.development = panelGetVal("#pt_development");
   w.vida.title = panelGetVal("#pv_title").trim(); w.vida.subtitle = panelGetVal("#pv_subtitle").trim(); w.vida.duration = panelGetVal("#pv_duration").trim();
-  w.estudio.book = panelGetVal("#pe_book").trim(); w.estudio.chapter = panelGetVal("#pe_chapter").trim(); w.estudio.reading = panelGetVal("#pe_reading").trim();
+  w.estudio.book = panelGetVal("#pe_book").trim(); w.estudio.chapter = panelGetVal("#pe_chapter").trim(); w.estudio.reading = panelGetVal("#pe_reading").trim(); w.estudio.intro = panelGetVal("#pe_intro");
   w.discurso.title = panelGetVal("#pd_title").trim(); w.discurso.number = panelGetVal("#pd_number").trim(); w.discurso.duration = panelGetVal("#pd_duration").trim(); w.discurso.textRef = panelGetVal("#pd_textRef").trim(); w.discurso.note = panelGetVal("#pd_note");
   w.atalaya.dateLabel = panelGetVal("#pa_dateLabel").trim(); w.atalaya.title = panelGetVal("#pa_title").trim(); w.atalaya.themeText = panelGetVal("#pa_themeText").trim();
   // perlas
@@ -2160,52 +2327,201 @@ function panelAutoFillFor(pasteId){
   if(_dateChanged) panelStatus("Fechas separadas y asignadas a la semana. Revisa los campos.");
 }
 function panelHandleImage(prefix){
-  const fileEl=$("#pimg_file_"+prefix); const posEl=$("#pimg_pos_"+prefix); const statusEl=$("#pimg_status_"+prefix); const prevEl=$("#pimg_preview_"+prefix);
+  const fileEl=$("#pimg_file_"+prefix); const statusEl=$("#pimg_status_"+prefix); const prevEl=$("#pimg_preview_"+prefix);
   if(!fileEl || !fileEl.files || !fileEl.files[0]) return;
   const file=fileEl.files[0];
   if(file.size>2*1024*1024){ if(statusEl) statusEl.textContent="La imagen es muy grande (máx 2 MB)."; return; }
   const reader=new FileReader();
   reader.onload=()=>{
-    const pos=posEl?posEl.value:"arriba";
-    panelUploadedImages[prefix]={src:reader.result,pos:pos};
+    panelUploadedImages[prefix]={src:reader.result, pos: ($("#pimg_pos_"+prefix)?$("#pimg_pos_"+prefix).value:"arriba")};
     if(prevEl){ prevEl.src=reader.result; prevEl.style.display="block"; }
-    if(statusEl) statusEl.textContent="Imagen lista ("+pos+"). Se guardará al exportar/publicar.";
+    if(statusEl) statusEl.textContent="Imagen lista. Se guardará al exportar/publicar.";
+    panelRefreshChecklist();
   };
   reader.readAsDataURL(file);
 }
 function panelApplyUploadedImages(){
   const w=panelEnsureWeekShape(panelWeek());
-  if(panelUploadedImages.tesoros){ w.tesoros.image=panelUploadedImages.tesoros.src; w.tesoros.imagePos=panelUploadedImages.tesoros.pos; }
-  if(panelUploadedImages.vida){ w.vida.image=panelUploadedImages.vida.src; w.vida.imagePos=panelUploadedImages.vida.pos; if(panelUploadedImages.vida.pos.startsWith("despues-")){ const n=parseInt(panelUploadedImages.vida.pos.split("-")[1],10); if(!isNaN(n)) w.vida.imageAfterSection=n-1; } }
-  if(panelUploadedImages.estudio){ w.estudio.image=panelUploadedImages.estudio.src; w.estudio.imagePos=panelUploadedImages.estudio.pos; }
-  if(panelUploadedImages.atalaya){ w.atalaya.image=panelUploadedImages.atalaya.src; w.atalaya.imagePos=panelUploadedImages.atalaya.pos; }
+  // Leer posiciones actuales de los selects si existen
+  function posOf(prefix, fallback){
+    const el=$("#pimg_pos_"+prefix);
+    if(el) return el.value;
+    return fallback||"arriba";
+  }
+  if(panelUploadedImages.tesoros){ w.tesoros.image=panelUploadedImages.tesoros.src; w.tesoros.imagePos=posOf("tesoros", panelUploadedImages.tesoros.pos); }
+  if(panelUploadedImages.vida){ w.vida.image=panelUploadedImages.vida.src; w.vida.imagePos=posOf("vida", panelUploadedImages.vida.pos); const pp=parseImagePos(w.vida.imagePos); if(pp.type==="despues") w.vida.imageAfterSection=pp.n-1; else if(pp.type==="antes") w.vida.imageAfterSection=Math.max(0,pp.n-2); else delete w.vida.imageAfterSection; }
+  if(panelUploadedImages.estudio){ w.estudio.image=panelUploadedImages.estudio.src; w.estudio.imagePos=posOf("estudio", panelUploadedImages.estudio.pos); }
+  if(panelUploadedImages.atalaya){ w.atalaya.image=panelUploadedImages.atalaya.src; w.atalaya.imagePos=posOf("atalaya", panelUploadedImages.atalaya.pos); }
   if(panelUploadedImages.ilustracion){ const x=(DATA.illustrations||[])[panelIllIdx]; if(x){ x.images=[{src:panelUploadedImages.ilustracion.src, alt:x.title||""}]; } }
+  // Si la imagen ya estaba en data y solo cambió la posición, actualizarla también
+  ["tesoros","vida","estudio","atalaya"].forEach(prefix=>{
+    const el=$("#pimg_pos_"+prefix); if(!el) return;
+    const pos=el.value;
+    if(prefix==="tesoros" && w.tesoros.image && !panelUploadedImages.tesoros) w.tesoros.imagePos=pos;
+    if(prefix==="vida" && w.vida.image && !panelUploadedImages.vida){ w.vida.imagePos=pos; const pp=parseImagePos(pos); if(pp.type==="despues") w.vida.imageAfterSection=pp.n-1; else if(pp.type==="antes") w.vida.imageAfterSection=Math.max(0,pp.n-2); else delete w.vida.imageAfterSection; }
+    if(prefix==="estudio" && w.estudio.image && !panelUploadedImages.estudio) w.estudio.imagePos=pos;
+    if(prefix==="atalaya" && w.atalaya.image && !panelUploadedImages.atalaya) w.atalaya.imagePos=pos;
+  });
 }
-
+function panelRemoveImage(prefix){
+  delete panelUploadedImages[prefix];
+  const w=panelEnsureWeekShape(panelWeek());
+  if(prefix==="tesoros"){ w.tesoros.image=""; w.tesoros.imagePos="arriba"; }
+  if(prefix==="vida"){ w.vida.image=""; w.vida.imagePos="arriba"; delete w.vida.imageAfterSection; }
+  if(prefix==="estudio"){ w.estudio.image=""; w.estudio.imagePos="arriba"; }
+  if(prefix==="atalaya"){ w.atalaya.image=""; w.atalaya.imagePos="arriba"; }
+  const prev=$("#pimg_preview_"+prefix); if(prev){ prev.style.display="none"; prev.src=""; }
+  const st=$("#pimg_status_"+prefix); if(st) st.textContent="Imagen quitada.";
+  panelRefreshChecklist();
+}
+/* ===== Checklist y master parser ===== */
+function panelChecklistItems(){
+  const w=panelEnsureWeekShape(panelWeek());
+  const items=[];
+  function st(name, ok, warn){
+    if(ok) items.push({name:name, cls:"ok", icon:"✅", txt:name+" listo"});
+    else if(warn) items.push({name:name, cls:"warn", icon:"⚠️", txt:name+" falta algo"});
+    else items.push({name:name, cls:"empty", icon:"❌", txt:name+" vacío"});
+  }
+  st("Tesoros", !!(w.tesoros.title && w.tesoros.development && w.tesoros.development.length>50), !!(w.tesoros.title||w.tesoros.development));
+  st("Perlas", (w.perlas||[]).length>0, false);
+  st("Vida", (w.vida.sections||[]).length>0 && (w.vida.sections||[]).some(s=>s.text&&s.text.length>20), (w.vida.sections||[]).length>0);
+  st("Estudio", (w.estudio.items||[]).length>0 && (w.estudio.items||[]).some(i=>i.a&&i.a.length>20), (w.estudio.items||[]).length>0);
+  st("Discurso", !!(w.discurso.title && w.discurso.title.length>3 && !/todavía no hay/i.test(w.discurso.title)), !!(w.discurso.title));
+  st("Atalaya", (w.atalaya.paragraphs||[]).length>0 && (w.atalaya.paragraphs||[]).some(p=>p.a&&p.a.length>20), (w.atalaya.paragraphs||[]).length>0);
+  // Texto diario de la semana
+  const inWeek=(DATA.daily||[]).filter(d=>d.date>= (w.startDate||"") && d.date<=(w.endDate||"9999-12-31"));
+  st("Texto diario", inWeek.length>=3, inWeek.length>0);
+  return items;
+}
+function panelRefreshChecklist(){
+  const box=$("#panelChecklist"); if(!box) return;
+  const items=panelChecklistItems();
+  box.innerHTML=items.map(i=>'<span class="'+i.cls+'">'+i.icon+' '+esc(i.txt)+'</span>').join("");
+  // Mostrar enlaces/referencias por asignación
+  const w=panelEnsureWeekShape(panelWeek());
+  function setBox(id, html){ const el=$(id); if(el) el.innerHTML=html; }
+  setBox("#pt_links", linksHTML(w.tesoros.links)); setBox("#pt_refs", refsHTML(w.tesoros.refs));
+  setBox("#perlas_links", linksHTML(w.links)); setBox("#perlas_refs", refsHTML(w.refs));
+  setBox("#pv_links", linksHTML(w.vida.links)); setBox("#pv_refs", refsHTML(w.vida.refs));
+  setBox("#pe_links", linksHTML(w.estudio.links)); setBox("#pe_refs", refsHTML(w.estudio.refs));
+  setBox("#pd_links", linksHTML(w.discurso.links)); setBox("#pd_refs", refsHTML(w.discurso.refs));
+  setBox("#pa_links", linksHTML(w.atalaya.links)); setBox("#pa_refs", refsHTML(w.atalaya.refs));
+}
+function panelMasterParse(txt){
+  txt=String(txt||"").trim();
+  if(!txt){ panelStatus("Pega primero todo el material en el cuadro grande."); return; }
+  panelSaveWeek(); panelSaveDaily(); panelSaveIll(); panelSavePens();
+  panelParseDatesFromText(txt);
+  const w=panelEnsureWeekShape(panelWeek());
+  // Extraer enlaces y referencias globales
+  const allLinks=extractLinks(txt);
+  const allRefs=extractRefs(txt);
+  w.links=allLinks; w.refs=allRefs;
+  // Dividir por encabezados
+  const headings=[
+    {key:"tesoros", re:/TESOROS DE LA BIBLIA|TESOROS/gi},
+    {key:"perlas", re:/BUSQUEMOS PERLAS ESCONDIDAS|BUSQUEMOS PERLAS|PERLAS ESCONDIDAS/gi},
+    {key:"vida", re:/NUESTRA VIDA CRISTIANA|VIDA CRISTIANA/gi},
+    {key:"estudio", re:/ESTUDIO BÍBLICO DE LA CONGREGACIÓN|ESTUDIO BÍBLICO|ESTUDIO DEL LIBRO/gi},
+    {key:"discurso", re:/DISCURSO PÚBLICO/gi},
+    {key:"atalaya", re:/ESTUDIO DE LA ATALAYA|LA ATALAYA|ATALAYA/gi},
+    {key:"diario", re:/TEXTO DIARIO/gi},
+    {key:"ilustracion", re:/ILUSTRACIÓN|ILUSTRACION/gi},
+    {key:"pensamiento", re:/PENSAMIENTO PARA MEDITAR|PENSAMIENTO/gi}
+  ];
+  const marks=[];
+  headings.forEach(h=>{
+    let m; h.re.lastIndex=0;
+    while((m=h.re.exec(txt))){
+      // Evitar duplicados muy cercanos y evitar "SEAMOS MEJORES MAESTROS" como encabezado separado
+      if(m[0].toLowerCase().indexOf("seamos mejores")!==-1) continue;
+      if(!marks.some(x=>Math.abs(x.index-m.index)<10)) marks.push({key:h.key, index:m.index, len:m[0].length});
+    }
+  });
+  marks.sort((a,b)=>a.index-b.index);
+  // Filtrar encabezados duplicados de la misma clave a menos de 300 caracteres (p. ej. menciones en el texto)
+  const filteredMarks=[];
+  marks.forEach(mk=>{
+    const prev=filteredMarks[filteredMarks.length-1];
+    if(prev && prev.key===mk.key && (mk.index-prev.index)<300) return;
+    filteredMarks.push(mk);
+  });
+  marks.length=0; marks.push(...filteredMarks);
+  const sections={};
+  marks.forEach((mk,i)=>{
+    const end=(i+1<marks.length?marks[i+1].index:txt.length);
+    const chunk=txt.slice(mk.index+mk.len, end).trim();
+    if(!sections[mk.key]) sections[mk.key]=chunk;
+    else sections[mk.key]+="\n\n"+chunk;
+  });
+  let done=[];
+  function attachLinksRefs(obj, chunk){
+    if(!obj) return;
+    const links=extractLinks(chunk);
+    const refs=extractRefs(chunk);
+    if(links.length) obj.links=links;
+    if(refs.length) obj.refs=refs;
+  }
+  // Si no se detectaron encabezados, tratar todo como Tesoros/Vida según contenido
+  if(!marks.length){
+    // Heurística: si parece texto diario, ir a diario
+    if(/https?:\/\/wol\.jw\.org.*\/dt\//i.test(txt) || /TEMA O CATEGORÍA/i.test(txt)){
+      parseDiarioPaste(txt); done.push("Texto diario");
+    } else {
+      parseTesorosPaste(txt); done.push("Tesoros");
+    }
+  } else {
+    if(sections.tesoros){ parseTesorosPaste(sections.tesoros); attachLinksRefs(w.tesoros, sections.tesoros); done.push("Tesoros"); }
+    if(sections.perlas){ parsePerlasPaste(sections.perlas); done.push("Perlas"); }
+    if(sections.vida){ parseVidaPaste(sections.vida); attachLinksRefs(w.vida, sections.vida); done.push("Vida"); }
+    if(sections.estudio){ parseEstudioPaste(sections.estudio); attachLinksRefs(w.estudio, sections.estudio); done.push("Estudio"); }
+    if(sections.discurso){ parseDiscursoPaste(sections.discurso); attachLinksRefs(w.discurso, sections.discurso); done.push("Discurso"); }
+    if(sections.atalaya){ parseAtalayaPaste(sections.atalaya); attachLinksRefs(w.atalaya, sections.atalaya); done.push("Atalaya"); }
+    if(sections.diario){
+      // Dividir por bloques de fecha/enlace si hay varios días
+      const blocks=sections.diario.split(/(?=ENLACE A JW\.ORG|https?:\/\/wol\.jw\.org.*\/dt\/|\d{4}-\d{2}-\d{2})/gi).map(x=>x.trim()).filter(Boolean);
+      if(blocks.length>1){
+        blocks.forEach(b=>{ parseDiarioPaste(b); });
+      } else {
+        parseDiarioPaste(sections.diario);
+      }
+      done.push("Texto diario");
+    }
+    if(sections.ilustracion){ parseIlustracionPaste(sections.ilustracion); done.push("Ilustración"); }
+    if(sections.pensamiento){ parsePensamientoPaste(sections.pensamiento); done.push("Pensamiento"); }
+  }
+  panelLoadWeek(); panelLoadDaily(); panelLoadIll(); panelLoadPens();
+  panelRefreshChecklist(); panelUpdateDateBadges();
+  panelStatus(done.length?("Separado: "+done.join(", ")+". Revisa la lista y las tarjetas."):"No reconocí secciones. Revisa que los títulos vengan en mayúsculas (TESOROS, PERLAS, VIDA, ESTUDIO, ATALAYA...).");
+}
 function panelBind(){
-  panelLoadWeek(); panelLoadDaily(); panelLoadIll(); panelLoadPens(); panelUpdateDateBadges();
-  app.querySelectorAll("[data-paneltab]").forEach(b=>b.addEventListener("click",()=>{ panelSaveWeek(); panelSaveDaily(); panelSaveIll(); panelSavePens(); panelShowTab(b.dataset.paneltab); }));
+  panelLoadWeek(); panelLoadDaily(); panelLoadIll(); panelLoadPens(); panelUpdateDateBadges(); panelRefreshChecklist();
+  const masterBtn=$("#panelMasterBtn");
+  if(masterBtn) masterBtn.addEventListener("click",()=>{ const el=$("#paste_master"); panelMasterParse(el?el.value:""); });
   app.querySelectorAll("[data-autofill]").forEach(b=>b.addEventListener("click",()=>panelAutoFillFor(b.dataset.autofill)));
   ["tesoros","vida","estudio","atalaya","ilustracion"].forEach(prefix=>{
     const f=$("#pimg_file_"+prefix); if(f) f.addEventListener("change",()=>panelHandleImage(prefix));
+    const posEl=$("#pimg_pos_"+prefix); if(posEl) posEl.addEventListener("change",()=>{ panelApplyUploadedImages(); panelRefreshChecklist(); });
   });
-  const ws=$("#panelWeekSelect"); if(ws) ws.addEventListener("change",()=>{ panelSaveWeek(); panelSaveDaily(); panelWi=parseInt(ws.value,10)||0; panelLoadWeek(); panelUpdateDateBadges(); panelStatus("Semana cargada."); });
-  const nw=$("#panelNewWeek"); if(nw) nw.addEventListener("click",()=>{ panelSaveWeek(); panelSaveDaily(); const tpl=JSON.parse(JSON.stringify(panelEnsureWeekShape(panelWeek()))); tpl.range=""; tpl.startDate=""; tpl.endDate=""; tpl.perlas=[]; tpl.tesoros={title:"",reading:"",duration:"",objective:"",development:"",image:"",imageCaption:""}; tpl.vida={title:"",subtitle:"",duration:"",sections:[],image:""}; tpl.estudio={book:"",chapter:"",reading:"",items:[],image:""}; tpl.discurso={title:"",number:"",duration:"",textRef:"",note:""}; tpl.atalaya={dateLabel:"",title:"",themeText:"",paragraphs:[]}; WEEKS.push(tpl); panelWi=WEEKS.length-1; render(); });
+  app.querySelectorAll("[data-remove-img]").forEach(b=>b.addEventListener("click",()=>panelRemoveImage(b.dataset.removeImg)));
+  const ws=$("#panelWeekSelect"); if(ws) ws.addEventListener("change",()=>{ panelSaveWeek(); panelSaveDaily(); panelWi=parseInt(ws.value,10)||0; panelLoadWeek(); panelUpdateDateBadges(); panelRefreshChecklist(); panelStatus("Semana cargada."); });
+  const nw=$("#panelNewWeek"); if(nw) nw.addEventListener("click",()=>{ panelSaveWeek(); panelSaveDaily(); const tpl=JSON.parse(JSON.stringify(panelEnsureWeekShape(panelWeek()))); tpl.range=""; tpl.startDate=""; tpl.endDate=""; tpl.perlas=[]; tpl.tesoros={title:"",reading:"",duration:"",objective:"",development:"",image:"",imageCaption:""}; tpl.vida={title:"",subtitle:"",duration:"",sections:[],image:""}; tpl.estudio={book:"",chapter:"",reading:"",intro:"",items:[],image:""}; tpl.discurso={title:"",number:"",duration:"",textRef:"",note:""}; tpl.atalaya={dateLabel:"",title:"",themeText:"",paragraphs:[]}; WEEKS.push(tpl); panelWi=WEEKS.length-1; render(); });
   const pv=$("#panelPreviewWeek"); if(pv) pv.addEventListener("click",()=>{ panelSaveWeek(); panelSaveDaily(); location.hash="#/"; });
   const af=$("#panelAutoFill"); if(af) af.addEventListener("click",panelAutoFill);
-  const ap=$("#panelAddPerla"); if(ap) ap.addEventListener("click",()=>{ panelSaveWeek(); panelWeek().perlas.push({ref:"",comment:"",summary:false}); panelRenderPerlas(); });
-  const av=$("#panelAddVida"); if(av) av.addEventListener("click",()=>{ panelSaveWeek(); panelWeek().vida.sections.push({label:"",text:""}); panelRenderVida(); });
-  const ae=$("#panelAddEstudio"); if(ae) ae.addEventListener("click",()=>{ panelSaveWeek(); const w=panelWeek(); w.estudio.items.push({n:(w.estudio.items.length+1),q:"",a:"",extra:""}); panelRenderEstudio(); });
-  const aa=$("#panelAddAtalaya"); if(aa) aa.addEventListener("click",()=>{ panelSaveWeek(); const w=panelWeek(); w.atalaya.paragraphs.push({num:(w.atalaya.paragraphs.length+1),q:"",a:"",extraQ:"",extraA:""}); panelRenderAtalaya(); });
+  const ap=$("#panelAddPerla"); if(ap) ap.addEventListener("click",()=>{ panelSaveWeek(); panelWeek().perlas.push({ref:"",comment:"",summary:false}); panelRenderPerlas(); panelRefreshChecklist(); });
+  const av=$("#panelAddVida"); if(av) av.addEventListener("click",()=>{ panelSaveWeek(); panelWeek().vida.sections.push({label:"",text:""}); panelRenderVida(); panelRefreshChecklist(); });
+  const ae=$("#panelAddEstudio"); if(ae) ae.addEventListener("click",()=>{ panelSaveWeek(); const w=panelWeek(); w.estudio.items.push({n:(w.estudio.items.length+1),q:"",a:"",extra:""}); panelRenderEstudio(); panelRefreshChecklist(); });
+  const aa=$("#panelAddAtalaya"); if(aa) aa.addEventListener("click",()=>{ panelSaveWeek(); const w=panelWeek(); w.atalaya.paragraphs.push({num:(w.atalaya.paragraphs.length+1),q:"",a:"",extraQ:"",extraA:""}); panelRenderAtalaya(); panelRefreshChecklist(); });
   const ds=$("#panelDailySelect"); if(ds) ds.addEventListener("change",()=>{ panelSaveDaily(); panelDailyIdx=parseInt(ds.value,10)||0; panelLoadDaily(); });
   const nd=$("#panelNewDaily"); if(nd) nd.addEventListener("click",()=>{ panelSaveDaily(); DATA.daily.unshift({date:"",label:"",weekday:"",ref:"",verse:"",comment:"",example:"",lessons:"",images:[],link:""}); panelDailyIdx=0; render(); });
-  const sd=$("#panelSaveDraft"); if(sd) sd.addEventListener("click",()=>{ panelApplyUploadedImages(); panelSaveWeek(); panelSaveDaily(); panelSaveIll(); panelSavePens(); store.set("ar1_panel_draft",{weeks:WEEKS,daily:DATA.daily,illustrations:DATA.illustrations,pensamientos:DATA.pensamientos,when:Date.now()}); panelStatus("Borrador guardado en este dispositivo."); });
+  const sd=$("#panelSaveDraft"); if(sd) sd.addEventListener("click",()=>{ panelApplyUploadedImages(); panelSaveWeek(); panelSaveDaily(); panelSaveIll(); panelSavePens(); store.set("ar1_panel_draft",{weeks:WEEKS,daily:DATA.daily,illustrations:DATA.illustrations,pensamientos:DATA.pensamientos,when:Date.now()}); panelStatus("Borrador guardado en este dispositivo."); panelRefreshChecklist(); });
   const ld=$("#panelLoadDraft"); if(ld) ld.addEventListener("click",()=>{ const d=store.get("ar1_panel_draft",null); if(!d||!Array.isArray(d.weeks)){ panelStatus("No hay borrador guardado."); return; } DATA.weeks=d.weeks; DATA.daily=d.daily||DATA.daily; if(Array.isArray(d.illustrations)) DATA.illustrations=d.illustrations; if(Array.isArray(d.pensamientos)) DATA.pensamientos=d.pensamientos; WEEKS.splice(0,WEEKS.length,...DATA.weeks); panelWi=Math.min(panelWi,WEEKS.length-1); render(); });
   const al=$("#panelApplyLocal"); if(al) al.addEventListener("click",()=>{ panelApplyUploadedImages(); panelSaveWeek(); panelSaveDaily(); panelSaveIll(); panelSavePens(); store.set("ar1_panel_published",{weeks:WEEKS,daily:DATA.daily,illustrations:DATA.illustrations,pensamientos:DATA.pensamientos,when:Date.now()}); panelStatus("Aplicado en este dispositivo. Recargando…"); setTimeout(()=>location.reload(),600); });
   const ex=$("#panelExport"); if(ex) ex.addEventListener("click",panelExport);
   const wa=$("#panelWhatsApp"); if(wa) wa.addEventListener("click",()=>{ panelSaveWeek(); const w=panelWeek(); const msg="Hola, quiero publicar una semana en Ayudas para las Reuniones. Semana: "+(w.range||"")+". Ya preparé el contenido en el panel y puedo enviar el archivo data.js."; window.open((SUPPORT_WHATSAPP_LINK||"")+"?text="+encodeURIComponent(msg),"_blank"); });
   const cl=$("#panelClearLocal"); if(cl) cl.addEventListener("click",()=>{ localStorage.removeItem("ar1_panel_published"); panelStatus("Cambios locales quitados. Recargando…"); setTimeout(()=>location.reload(),600); });
-  const st=$("#panelSaveTop"); if(st) st.addEventListener("click",()=>{ panelApplyUploadedImages(); panelSaveWeek(); panelSaveDaily(); panelSaveIll(); panelSavePens(); store.set("ar1_panel_draft",{weeks:WEEKS,daily:DATA.daily,illustrations:DATA.illustrations,pensamientos:DATA.pensamientos,when:Date.now()}); panelStatus("Guardado en este dispositivo."); });
+  const st=$("#panelSaveTop"); if(st) st.addEventListener("click",()=>{ panelApplyUploadedImages(); panelSaveWeek(); panelSaveDaily(); panelSaveIll(); panelSavePens(); store.set("ar1_panel_draft",{weeks:WEEKS,daily:DATA.daily,illustrations:DATA.illustrations,pensamientos:DATA.pensamientos,when:Date.now()}); panelStatus("Guardado en este dispositivo."); panelRefreshChecklist(); });
   const at=$("#panelApplyTop"); if(at) at.addEventListener("click",()=>{ panelApplyUploadedImages(); panelSaveWeek(); panelSaveDaily(); panelSaveIll(); panelSavePens(); store.set("ar1_panel_published",{weeks:WEEKS,daily:DATA.daily,illustrations:DATA.illustrations,pensamientos:DATA.pensamientos,when:Date.now()}); panelStatus("Aplicado en este dispositivo. Recargando…"); setTimeout(()=>location.reload(),600); });
   const dt=$("#panelDeleteTop"); if(dt) dt.addEventListener("click",()=>{ if(!confirm("¿Borrar borrador y cambios locales del panel?")) return; localStorage.removeItem("ar1_panel_draft"); localStorage.removeItem("ar1_panel_published"); panelStatus("Borrado. Recargando…"); setTimeout(()=>location.reload(),600); });
   const dd=$("#panelDeleteDraft"); if(dd) dd.addEventListener("click",()=>{ localStorage.removeItem("ar1_panel_draft"); panelStatus("Borrador borrado."); });
@@ -2217,7 +2533,6 @@ function panelBind(){
   const newPens=$("#panelNewPens"); if(newPens) newPens.addEventListener("click",()=>{ panelSavePens(); panelSaveIll(); const maxOrd=(DATA.pensamientos||[]).reduce((m,x)=>Math.max(m,x.orden||0),0); DATA.pensamientos.push({orden:maxOrd+1,tipo:"Reflexión",referencia:null,texto:"",descripcion:null,image:null}); panelPensIdx=DATA.pensamientos.length-1; render(); });
   const viewPens=$("#panelViewPens"); if(viewPens) viewPens.addEventListener("click",()=>{ panelSavePens(); location.hash="#/pensamiento"; });
 }
-
 
 /* ================= Enrutado ================= */
 const app = $("#app");
