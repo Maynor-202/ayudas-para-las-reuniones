@@ -308,6 +308,28 @@ a.wol{background:#3d6f9f;border-radius:4px}
 .thought .q{font-size:19px;line-height:1.6}
 .foot{border-top:1px solid #e0e0e0;padding-top:14px}
 
+
+/* ===== Wizard panel ===== */
+.wizard-progress{background:#fff;border:1px solid #e0e0e0;border-radius:4px;padding:12px;margin:10px 0}
+.wizard-bar{height:8px;background:#eee;border-radius:4px;overflow:hidden;margin-bottom:8px}
+.wizard-fill{height:100%;background:#3d6f9f;transition:width .3s}
+.wizard-label{font-weight:700;color:#222;font-size:15px;margin-bottom:8px}
+.wizard-dots{display:flex;gap:6px;flex-wrap:wrap}
+.wizard-dots button{border:1px solid #ddd;background:#fff;border-radius:999px;padding:4px 8px;font-size:12px;cursor:pointer}
+.wizard-dots button.on{border-color:#3d6f9f;background:#eaf2f8;font-weight:700}
+.wizard-step{display:none}
+.wizard-step.on{display:block}
+.wizard-nav{display:flex;gap:10px;margin:16px 0}
+.wizard-nav .panelbtn{flex:1}
+.panel-easy-card{background:#fff;border:1px solid #e0e0e0;border-radius:4px;padding:16px;margin:12px 0}
+.panel-easy-card h3{margin:0 0 10px;font-size:18px;color:#222}
+.panel-check{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.panel-check span{font-size:13px;padding:4px 8px;border-radius:999px;border:1px solid #ddd;background:#f7f7f7}
+.panel-check span.ok{background:#e6f4ea;border-color:#b7dfc3}
+.panel-check span.warn{background:#fff4e0;border-color:#ffd28a}
+.panel-check span.empty{background:#fde8e8;border-color:#f5b5b5}
+.panel-img-prev{max-width:100%;border-radius:4px;margin-top:8px}
+
 </style>
 </head>
 <body>
@@ -1436,7 +1458,6 @@ function tesorosHTML(wi){
     head("Tesoros de la Biblia", chips([wk.range, "Lectura: " + t.reading, t.duration])) +
     guiaBtnHTML(wk, wi, "Escuchar Tesoros (voz jw.org)") +
     "<h1 class=\"screen\" style=\"font-size:20px\">" + esc(t.title) + "</h1>" +
-    (t.objective ? "<h2 class=\"sec\">Objetivo</h2>" + blocks(t.objective, p + "tesoros-obj") : "") +
     "<h2 class=\"sec\">Desarrollo</h2>" + devHtml +
     linksHTML(t.links) + refsHTML(t.refs) +
     weeksListHTML("tesoros", wi, "📖", w2 => w2.tesoros ? w2.tesoros.title : "Sin contenido") +
@@ -1780,23 +1801,37 @@ function panelEnsureWeekShape(w){
 }
 
 let panelTab = "tesoros";
+let panelStep = 0;
+const PANEL_STEPS = [
+  {key:"inicio", label:"Inicio"},
+  {key:"tesoros", label:"Tesoros"},
+  {key:"perlas", label:"Perlas"},
+  {key:"vida", label:"Vida"},
+  {key:"estudio", label:"Estudio"},
+  {key:"discurso", label:"Discurso"},
+  {key:"atalaya", label:"Atalaya"},
+  {key:"diario", label:"Texto diario"},
+  {key:"ilustracion", label:"Ilustración"},
+  {key:"pensamiento", label:"Pensamiento"},
+  {key:"final", label:"Publicar"}
+];
 function panelHTML(){
   const opts = WEEKS.map((w,i)=>'<option value="'+i+'"'+(i===panelWi?' selected':'')+'>'+esc((w.range||('Semana '+(i+1)))+' · '+(w.startDate||''))+'</option>').join("");
   const dailyOpts = (DATA.daily||[]).map((d,i)=>'<option value="'+i+'"'+(i===panelDailyIdx?' selected':'')+'>'+esc((d.date||'')+' · '+(d.ref||''))+'</option>').join("");
   const illOpts = (DATA.illustrations||[]).map((x,i)=>'<option value="'+i+'">'+esc((x.num!=null?x.num:(i+1))+' — '+(x.title||'Sin título'))+'</option>').join("");
   const pensOpts = (DATA.pensamientos||[]).slice().sort((a,b)=>(a.orden||0)-(b.orden||0)).map(p=>{ const idx=(DATA.pensamientos||[]).findIndex(x=>x.orden===p.orden); return '<option value="'+idx+'">'+esc((p.orden||'')+' — '+(p.tipo||'Pensamiento'))+'</option>'; }).join("");
+  const w0 = panelWeek();
+  function paraCount(txt){ if(!txt) return 3; const parts=String(txt).split(/\n\s*\n/).filter(x=>x.trim()); return Math.max(3, parts.length); }
   function imgCard(prefix, label, count){
     count = count || 3;
     const w = panelWeek();
     let curImg="", curPos="arriba";
     try{
-      if(prefix==="tesoros"){ curImg=w.tesoros.image||""; curPos=w.tesoros.imagePos||"arriba"; }
-      else if(prefix==="vida"){ curImg=w.vida.image||""; curPos=w.vida.imagePos||(w.vida.imageAfterSection!=null?("despues-"+(w.vida.imageAfterSection+1)):"arriba"); }
-      else if(prefix==="estudio"){ curImg=w.estudio.image||""; curPos=w.estudio.imagePos||"arriba"; }
-      else if(prefix==="atalaya"){ curImg=w.atalaya.image||""; curPos=w.atalaya.imagePos||"arriba"; }
+      if(prefix==="tesoros"){ curImg=w.tesoros.image||""; curPos=w.tesoros.imagePos||"arriba"; count=paraCount(w.tesoros.development); }
+      else if(prefix==="vida"){ curImg=w.vida.image||""; curPos=w.vida.imagePos||(w.vida.imageAfterSection!=null?("despues-"+(w.vida.imageAfterSection+1)):"arriba"); count=Math.max(3,(w.vida.sections||[]).length||3); }
+      else if(prefix==="estudio"){ curImg=w.estudio.image||""; curPos=w.estudio.imagePos||"arriba"; count=Math.max(3,(w.estudio.items||[]).length||3); }
+      else if(prefix==="atalaya"){ curImg=w.atalaya.image||""; curPos=w.atalaya.imagePos||"arriba"; count=Math.max(3,(w.atalaya.paragraphs||[]).length||3); }
     }catch(e){}
-    const prev = curImg ? '<img class="panel-img-prev" src="'+esc(curImg)+'" alt="">' : '<img class="panel-img-prev" id="pimg_preview_'+prefix+'" style="display:none" alt="">';
-    const prevId = curImg ? ' id="pimg_preview_'+prefix+'"' : '';
     return '<div class="panelbox"><h3>'+label+'</h3>'+
       '<label class="panellabel">Agregar imagen</label>'+
       '<input type="file" accept="image/*" class="panelinput" id="pimg_file_'+prefix+'">'+
@@ -1807,43 +1842,57 @@ function panelHTML(){
       '<div class="panelrow"><button class="panelbtn" data-remove-img="'+prefix+'">🗑️ Quitar imagen</button></div>'+
       '</div>';
   }
+  const stepDots = PANEL_STEPS.map((s,i)=>'<button data-goto="'+i+'" class="'+(i===panelStep?'on':'')+'">'+(i+1)+'. '+esc(s.label)+'</button>').join("");
+  const pct = Math.round(((panelStep+1)/PANEL_STEPS.length)*100);
   return head("Panel para publicar") +
-  '<p class="panelhint">Pega <b>todo el material de la semana</b> en el cuadro grande y toca <b>Separar automáticamente</b>. El panel reconoce Tesoros, Perlas, Vida, Estudio, Discurso, Atalaya, Texto diario, Ilustración y Pensamiento, detecta enlaces y referencias, y te muestra una lista de lo que falta.</p>' +
+  '<div class="wizard-progress"><div class="wizard-bar"><div class="wizard-fill" style="width:'+pct+'%"></div></div><div class="wizard-label" id="wizLabel">Paso '+(panelStep+1)+' de '+PANEL_STEPS.length+' · '+esc(PANEL_STEPS[panelStep].label)+'</div><div class="wizard-dots" id="wizDots">'+stepDots+'</div></div>' +
   '<div class="panel-date-badge" style="font-size:13px;color:#555;margin:6px 2px">📅 Semana: </div>' +
   '<div class="panelrow" style="margin:8px 2px"><button class="panelbtn primary" id="panelSaveTop">💾 Guardar</button><button class="panelbtn" id="panelApplyTop">✅ Aplicar</button><button class="panelbtn warn" id="panelDeleteTop">🗑️ Borrar cambios</button></div>' +
-  '<div class="panel-easy-card"><h3>Semana a editar</h3><label class="panellabel">Elige una semana</label><select class="panelselect" id="panelWeekSelect">'+opts+'</select><div class="panelrow"><button class="panelbtn" id="panelNewWeek">➕ Nueva semana</button><button class="panelbtn" id="panelPreviewWeek">👁️ Ver semana</button></div><label class="panellabel">Rango</label><input class="panelinput" id="pw_range" placeholder="30 de noviembre al 6 de diciembre de 2026"><div class="panelrow"><div style="flex:1;min-width:130px"><label class="panellabel">Fecha inicio</label><input class="panelinput" id="pw_start" type="date"></div><div style="flex:1;min-width:130px"><label class="panellabel">Fecha fin</label><input class="panelinput" id="pw_end" type="date"></div></div></div>' +
-  '<div class="panel-easy-card panel-master"><h3>📋 Pegar toda la semana</h3><p class="panelhint">Pega aquí todo lo que preparaste con Dola IA o ChatGPT. Incluye los títulos de cada parte (TESOROS, PERLAS, VIDA, ESTUDIO, ATALAYA, TEXTO DIARIO...), los enlaces y las referencias como (it “Jefté” párr. 2) o (w16.04 5-9). El panel los va a separar solo.</p><textarea class="paneltextarea big" id="paste_master" placeholder="Pega aquí todo el material de la semana…"></textarea><div class="panelrow"><button class="panelbtn primary" id="panelMasterBtn">✨ Separar automáticamente</button></div><div id="panelChecklist" class="panel-check"></div><p class="panelstatus" id="panelStatus"></p></div>' +
-  // TESOROS
-  '<div class="panel-easy-card"><h3>📖 Tesoros de la Biblia</h3><details class="panel-details" open><summary>Ver / editar</summary><label class="panellabel">Título</label><input class="panelinput" id="pt_title"><label class="panellabel">Lectura</label><input class="panelinput" id="pt_reading"><label class="panellabel">Duración</label><input class="panelinput" id="pt_duration"><label class="panellabel">Objetivo</label><textarea class="paneltextarea" id="pt_objective"></textarea><label class="panellabel">Desarrollo (por párrafos)</label><textarea class="paneltextarea big" id="pt_development"></textarea><div id="pt_links"></div><div id="pt_refs"></div></details></div>' +
-  imgCard("tesoros","Imagen de Tesoros", 5) +
+  // PASO 0 INICIO
+  '<div class="wizard-step'+(panelStep===0?' on':'')+'" data-wstep="0"><div class="panel-easy-card"><h3>Semana a editar</h3><label class="panellabel">Elige una semana</label><select class="panelselect" id="panelWeekSelect">'+opts+'</select><div class="panelrow"><button class="panelbtn" id="panelNewWeek">➕ Nueva semana</button><button class="panelbtn" id="panelPreviewWeek">👁️ Ver semana</button></div><label class="panellabel">Rango</label><input class="panelinput" id="pw_range" placeholder="30 de noviembre al 6 de diciembre de 2026"><div class="panelrow"><div style="flex:1;min-width:130px"><label class="panellabel">Fecha inicio</label><input class="panelinput" id="pw_start" type="date"></div><div style="flex:1;min-width:130px"><label class="panellabel">Fecha fin</label><input class="panelinput" id="pw_end" type="date"></div></div></div>' +
+  '<div class="panel-easy-card panel-master"><h3>📋 Pegar toda la semana</h3><p class="panelhint">Pega aquí todo lo que preparaste con Dola IA o ChatGPT. Incluye los títulos de cada parte (TESOROS, PERLAS, VIDA, ESTUDIO, ATALAYA, TEXTO DIARIO...), los enlaces y las referencias como (it “Jefté” párr. 2) o (w16.04 5-9). El panel los va a separar solo.</p><textarea class="paneltextarea big" id="paste_master" placeholder="Pega aquí todo el material de la semana…"></textarea><div class="panelrow"><button class="panelbtn primary" id="panelMasterBtn">✨ Separar automáticamente</button></div><div id="panelChecklist" class="panel-check"></div><p class="panelstatus" id="panelStatus"></p></div></div>' +
+  // PASO TESOROS
+  '<div class="wizard-step'+(panelStep===1?' on':'')+'" data-wstep="1"><div class="panel-easy-card"><h3>📖 Tesoros de la Biblia</h3><label class="panellabel">Título</label><input class="panelinput" id="pt_title"><label class="panellabel">Lectura</label><input class="panelinput" id="pt_reading"><label class="panellabel">Duración</label><input class="panelinput" id="pt_duration"><label class="panellabel">Desarrollo (por párrafos)</label><textarea class="paneltextarea big" id="pt_development"></textarea><div id="pt_links"></div><div id="pt_refs"></div></div>' + imgCard("tesoros","Imagen de Tesoros", 5) + '</div>' +
   // PERLAS
-  '<div class="panel-easy-card"><h3>💎 Busquemos perlas escondidas</h3><details class="panel-details"><summary>Ver / editar</summary><div id="panelPerlasList"></div><div class="panelrow"><button class="panelbtn" id="panelAddPerla">➕ Agregar perla</button></div><div id="perlas_links"></div><div id="perlas_refs"></div></details></div>' +
+  '<div class="wizard-step'+(panelStep===2?' on':'')+'" data-wstep="2"><div class="panel-easy-card"><h3>💎 Busquemos perlas escondidas</h3><div id="panelPerlasList"></div><div class="panelrow"><button class="panelbtn" id="panelAddPerla">➕ Agregar perla</button></div><div id="perlas_links"></div><div id="perlas_refs"></div></div></div>' +
   // VIDA
-  '<div class="panel-easy-card"><h3>👥 Nuestra vida cristiana</h3><details class="panel-details"><summary>Ver / editar</summary><label class="panellabel">Título</label><input class="panelinput" id="pv_title"><label class="panellabel">Subtítulo</label><input class="panelinput" id="pv_subtitle"><label class="panellabel">Duración</label><input class="panelinput" id="pv_duration"><div id="panelVidaList"></div><div class="panelrow"><button class="panelbtn" id="panelAddVida">➕ Agregar parte</button></div><div id="pv_links"></div><div id="pv_refs"></div></details></div>' +
-  imgCard("vida","Imagen de Vida", 6) +
+  '<div class="wizard-step'+(panelStep===3?' on':'')+'" data-wstep="3"><div class="panel-easy-card"><h3>👥 Nuestra vida cristiana</h3><label class="panellabel">Título</label><input class="panelinput" id="pv_title"><label class="panellabel">Subtítulo</label><input class="panelinput" id="pv_subtitle"><label class="panellabel">Duración</label><input class="panelinput" id="pv_duration"><div id="panelVidaList"></div><div class="panelrow"><button class="panelbtn" id="panelAddVida">➕ Agregar parte</button></div><div id="pv_links"></div><div id="pv_refs"></div></div>' + imgCard("vida","Imagen de Vida", 6) + '</div>' +
   // ESTUDIO
-  '<div class="panel-easy-card"><h3>🎓 Estudio bíblico</h3><details class="panel-details"><summary>Ver / editar</summary><label class="panellabel">Libro</label><input class="panelinput" id="pe_book"><label class="panellabel">Capítulo / tema</label><input class="panelinput" id="pe_chapter"><label class="panellabel">Lectura</label><input class="panelinput" id="pe_reading"><label class="panellabel">Introducción</label><textarea class="paneltextarea big" id="pe_intro"></textarea><div id="panelEstudioList"></div><div class="panelrow"><button class="panelbtn" id="panelAddEstudio">➕ Agregar pregunta</button></div><div id="pe_links"></div><div id="pe_refs"></div></details></div>' +
-  imgCard("estudio","Imagen de Estudio", 8) +
+  '<div class="wizard-step'+(panelStep===4?' on':'')+'" data-wstep="4"><div class="panel-easy-card"><h3>🎓 Estudio bíblico</h3><label class="panellabel">Libro</label><input class="panelinput" id="pe_book"><label class="panellabel">Capítulo / tema</label><input class="panelinput" id="pe_chapter"><label class="panellabel">Lectura</label><input class="panelinput" id="pe_reading"><label class="panellabel">Introducción</label><textarea class="paneltextarea big" id="pe_intro"></textarea><div id="panelEstudioList"></div><div class="panelrow"><button class="panelbtn" id="panelAddEstudio">➕ Agregar pregunta</button></div><div id="pe_links"></div><div id="pe_refs"></div></div>' + imgCard("estudio","Imagen de Estudio", 8) + '</div>' +
   // DISCURSO
-  '<div class="panel-easy-card"><h3>🎤 Discurso público</h3><details class="panel-details"><summary>Ver / editar</summary><label class="panellabel">Título</label><input class="panelinput" id="pd_title"><div class="panelrow"><div style="flex:1;min-width:110px"><label class="panellabel">Número</label><input class="panelinput" id="pd_number"></div><div style="flex:1;min-width:110px"><label class="panellabel">Duración</label><input class="panelinput" id="pd_duration"></div></div><label class="panellabel">Texto base</label><input class="panelinput" id="pd_textRef"><label class="panellabel">Nota</label><textarea class="paneltextarea" id="pd_note"></textarea><div id="pd_links"></div><div id="pd_refs"></div></details></div>' +
+  '<div class="wizard-step'+(panelStep===5?' on':'')+'" data-wstep="5"><div class="panel-easy-card"><h3>🎤 Discurso público</h3><label class="panellabel">Título</label><input class="panelinput" id="pd_title"><div class="panelrow"><div style="flex:1;min-width:110px"><label class="panellabel">Número</label><input class="panelinput" id="pd_number"></div><div style="flex:1;min-width:110px"><label class="panellabel">Duración</label><input class="panelinput" id="pd_duration"></div></div><label class="panellabel">Texto base</label><input class="panelinput" id="pd_textRef"><label class="panellabel">Nota</label><textarea class="paneltextarea" id="pd_note"></textarea><div id="pd_links"></div><div id="pd_refs"></div></div></div>' +
   // ATALAYA
-  '<div class="panel-easy-card"><h3>📚 Estudio de La Atalaya</h3><details class="panel-details"><summary>Ver / editar</summary><label class="panellabel">Fecha</label><input class="panelinput" id="pa_dateLabel"><label class="panellabel">Título</label><input class="panelinput" id="pa_title"><label class="panellabel">Texto tema</label><input class="panelinput" id="pa_themeText"><div id="panelAtalayaList"></div><div class="panelrow"><button class="panelbtn" id="panelAddAtalaya">➕ Agregar párrafo</button></div><div id="pa_links"></div><div id="pa_refs"></div></details></div>' +
-  imgCard("atalaya","Imagen de Atalaya", 10) +
+  '<div class="wizard-step'+(panelStep===6?' on':'')+'" data-wstep="6"><div class="panel-easy-card"><h3>📚 Estudio de La Atalaya</h3><label class="panellabel">Fecha</label><input class="panelinput" id="pa_dateLabel"><label class="panellabel">Título</label><input class="panelinput" id="pa_title"><label class="panellabel">Texto tema</label><input class="panelinput" id="pa_themeText"><div id="panelAtalayaList"></div><div class="panelrow"><button class="panelbtn" id="panelAddAtalaya">➕ Agregar párrafo</button></div><div id="pa_links"></div><div id="pa_refs"></div></div>' + imgCard("atalaya","Imagen de Atalaya", 10) + '</div>' +
   // TEXTO DIARIO
-  '<div class="panel-easy-card"><h3>📆 Texto diario</h3><details class="panel-details"><summary>Ver / editar</summary><label class="panellabel">Elige un día</label><select class="panelselect" id="panelDailySelect">'+dailyOpts+'</select><div class="panelrow"><button class="panelbtn" id="panelNewDaily">➕ Nuevo día</button></div><label class="panellabel">Fecha (AAAA-MM-DD)</label><input class="panelinput" id="pdaily_date" type="date"><label class="panellabel">Etiqueta</label><input class="panelinput" id="pdaily_label"><label class="panellabel">Día de la semana</label><input class="panelinput" id="pdaily_weekday"><label class="panellabel">Referencia</label><input class="panelinput" id="pdaily_ref"><label class="panellabel">Versículo</label><textarea class="paneltextarea" id="pdaily_verse"></textarea><label class="panellabel">Comentario</label><textarea class="paneltextarea" id="pdaily_comment"></textarea><label class="panellabel">Ejemplo</label><textarea class="paneltextarea" id="pdaily_example"></textarea><label class="panellabel">Lecciones</label><textarea class="paneltextarea" id="pdaily_lessons"></textarea><label class="panellabel">Enlace oficial</label><input class="panelinput" id="pdaily_link"></details></div>' +
+  '<div class="wizard-step'+(panelStep===7?' on':'')+'" data-wstep="7"><div class="panel-easy-card"><h3>📆 Texto diario</h3><label class="panellabel">Elige un día</label><select class="panelselect" id="panelDailySelect">'+dailyOpts+'</select><div class="panelrow"><button class="panelbtn" id="panelNewDaily">➕ Nuevo día</button></div><label class="panellabel">Fecha (AAAA-MM-DD)</label><input class="panelinput" id="pdaily_date" type="date"><label class="panellabel">Etiqueta</label><input class="panelinput" id="pdaily_label"><label class="panellabel">Día de la semana</label><input class="panelinput" id="pdaily_weekday"><label class="panellabel">Referencia</label><input class="panelinput" id="pdaily_ref"><label class="panellabel">Versículo</label><textarea class="paneltextarea" id="pdaily_verse"></textarea><label class="panellabel">Comentario</label><textarea class="paneltextarea" id="pdaily_comment"></textarea><label class="panellabel">Ejemplo</label><textarea class="paneltextarea" id="pdaily_example"></textarea><label class="panellabel">Lecciones</label><textarea class="paneltextarea" id="pdaily_lessons"></textarea><label class="panellabel">Enlace oficial</label><input class="panelinput" id="pdaily_link"></div></div>' +
   // ILUSTRACION
-  '<div class="panel-easy-card"><h3>🖼️ Ilustración</h3><details class="panel-details"><summary>Ver / editar</summary><label class="panellabel">Elige una ilustración</label><select class="panelselect" id="panelIllSelect">'+illOpts+'</select><div class="panelrow"><button class="panelbtn" id="panelNewIll">➕ Nueva ilustración</button><button class="panelbtn" id="panelViewIll">👁️ Ver ilustraciones</button></div><label class="panellabel">Número</label><input class="panelinput" id="pill_num" type="number"><label class="panellabel">Título</label><input class="panelinput" id="pill_title"><label class="panellabel">Texto bíblico</label><input class="panelinput" id="pill_bibleText"><label class="panellabel">Enseñanza</label><textarea class="paneltextarea" id="pill_teaching"></textarea><label class="panellabel">Ejemplo</label><textarea class="paneltextarea" id="pill_example"></textarea><label class="panellabel">Explicación</label><textarea class="paneltextarea" id="pill_explanation"></textarea><label class="panellabel">Aplicación</label><textarea class="paneltextarea" id="pill_application"></textarea><label class="panellabel">Imagen (ruta)</label><input class="panelinput" id="pill_imgSrc"><label class="panellabel">Texto alternativo</label><input class="panelinput" id="pill_imgAlt"></details></div>' +
+  '<div class="wizard-step'+(panelStep===8?' on':'')+'" data-wstep="8"><div class="panel-easy-card"><h3>🖼️ Ilustración</h3><label class="panellabel">Elige una ilustración</label><select class="panelselect" id="panelIllSelect">'+illOpts+'</select><div class="panelrow"><button class="panelbtn" id="panelNewIll">➕ Nueva ilustración</button><button class="panelbtn" id="panelViewIll">👁️ Ver ilustraciones</button></div><label class="panellabel">Número</label><input class="panelinput" id="pill_num" type="number"><label class="panellabel">Título</label><input class="panelinput" id="pill_title"><label class="panellabel">Texto bíblico</label><input class="panelinput" id="pill_bibleText"><label class="panellabel">Enseñanza</label><textarea class="paneltextarea" id="pill_teaching"></textarea><label class="panellabel">Ejemplo</label><textarea class="paneltextarea" id="pill_example"></textarea><label class="panellabel">Explicación</label><textarea class="paneltextarea" id="pill_explanation"></textarea><label class="panellabel">Aplicación</label><textarea class="paneltextarea" id="pill_application"></textarea><label class="panellabel">Imagen (ruta)</label><input class="panelinput" id="pill_imgSrc"><label class="panellabel">Texto alternativo</label><input class="panelinput" id="pill_imgAlt"></div></div>' +
   // PENSAMIENTO
-  '<div class="panel-easy-card"><h3>💭 Pensamiento para meditar</h3><details class="panel-details"><summary>Ver / editar</summary><label class="panellabel">Elige un pensamiento</label><select class="panelselect" id="panelPensSelect">'+pensOpts+'</select><div class="panelrow"><button class="panelbtn" id="panelNewPens">➕ Nuevo pensamiento</button><button class="panelbtn" id="panelViewPens">👁️ Ver pensamientos</button></div><label class="panellabel">Orden</label><input class="panelinput" id="ppens_orden" type="number"><label class="panellabel">Tipo</label><input class="panelinput" id="ppens_tipo"><label class="panellabel">Referencia</label><input class="panelinput" id="ppens_referencia"><label class="panellabel">Texto</label><textarea class="paneltextarea big" id="ppens_texto"></textarea><label class="panellabel">Descripción</label><textarea class="paneltextarea" id="ppens_descripcion"></textarea><label class="panellabel">Imagen (ruta, opcional)</label><input class="panelinput" id="ppens_image"></details></div>' +
-  // PUBLICAR
-  '<div class="panel-easy-card"><h3>✅ Guardar y publicar</h3><p class="panelhint">“Aplicar en este dispositivo” muestra los cambios solo aquí. Para que lo vean todos, usa “Exportar data.js” y envía ese archivo para publicarlo en el mismo enlace.</p><div class="panelrow"><button class="panelbtn" id="panelSaveDraft">💾 Guardar borrador</button><button class="panelbtn" id="panelLoadDraft">📂 Cargar borrador</button></div><div class="panelrow"><button class="panelbtn primary" id="panelApplyLocal">✅ Aplicar en este dispositivo</button><button class="panelbtn" id="panelExport">⬇️ Exportar data.js</button></div><div class="panelrow"><button class="panelbtn" id="panelWhatsApp">💬 Pedir publicación por WhatsApp</button><button class="panelbtn warn" id="panelClearLocal">🧹 Quitar cambios locales</button></div><div class="panelrow"><button class="panelbtn warn" id="panelDeleteDraft">🗑️ Borrar borrador guardado</button><button class="panelbtn warn" id="panelDeleteWeek">🗑️ Borrar esta semana</button></div></div>';
+  '<div class="wizard-step'+(panelStep===9?' on':'')+'" data-wstep="9"><div class="panel-easy-card"><h3>💭 Pensamiento para meditar</h3><label class="panellabel">Elige un pensamiento</label><select class="panelselect" id="panelPensSelect">'+pensOpts+'</select><div class="panelrow"><button class="panelbtn" id="panelNewPens">➕ Nuevo pensamiento</button><button class="panelbtn" id="panelViewPens">👁️ Ver pensamientos</button></div><label class="panellabel">Orden</label><input class="panelinput" id="ppens_orden" type="number"><label class="panellabel">Tipo</label><input class="panelinput" id="ppens_tipo"><label class="panellabel">Referencia</label><input class="panelinput" id="ppens_referencia"><label class="panellabel">Texto</label><textarea class="paneltextarea big" id="ppens_texto"></textarea><label class="panellabel">Descripción</label><textarea class="paneltextarea" id="ppens_descripcion"></textarea><label class="panellabel">Imagen (ruta, opcional)</label><input class="panelinput" id="ppens_image"></div></div>' +
+  // FINAL
+  '<div class="wizard-step'+(panelStep===10?' on':'')+'" data-wstep="10"><div class="panel-easy-card"><h3>✅ Todo listo para publicar</h3><p class="panelhint">Revisa la lista. Cuando todo esté en verde, guarda y publica en el mismo enlace.</p><div id="panelChecklistFinal" class="panel-check"></div><div class="panelrow"><button class="panelbtn" id="panelSaveDraft">💾 Guardar borrador</button><button class="panelbtn" id="panelLoadDraft">📂 Cargar borrador</button></div><div class="panelrow"><button class="panelbtn primary" id="panelApplyLocal">✅ Aplicar en este dispositivo</button><button class="panelbtn" id="panelExport">⬇️ Publicar en el mismo enlace (Exportar data.js)</button></div><div class="panelrow"><button class="panelbtn" id="panelWhatsApp">💬 Pedir publicación por WhatsApp</button><button class="panelbtn warn" id="panelClearLocal">🧹 Quitar cambios locales</button></div><div class="panelrow"><button class="panelbtn warn" id="panelDeleteDraft">🗑️ Borrar borrador guardado</button><button class="panelbtn warn" id="panelDeleteWeek">🗑️ Borrar esta semana</button></div></div></div>' +
+  '<div class="wizard-nav"><button class="panelbtn" id="wizPrev">← Anterior</button><button class="panelbtn primary" id="wizNext">Siguiente →</button></div>';
 }
+function panelWizardGo(step){
+  panelSaveWeek(); try{panelSaveDaily();}catch(e){} try{panelSaveIll();}catch(e){} try{panelSavePens();}catch(e){}
+  panelStep = Math.max(0, Math.min(PANEL_STEPS.length-1, step));
+  app.querySelectorAll("[data-wstep]").forEach(d=>d.classList.toggle("on", parseInt(d.dataset.wstep,10)===panelStep));
+  const label=$("#wizLabel"); if(label) label.textContent="Paso "+(panelStep+1)+" de "+PANEL_STEPS.length+" · "+PANEL_STEPS[panelStep].label;
+  const fill=document.querySelector(".wizard-fill"); if(fill) fill.style.width=Math.round(((panelStep+1)/PANEL_STEPS.length)*100)+"%";
+  const dots=$("#wizDots"); if(dots) dots.querySelectorAll("button").forEach(b=>b.classList.toggle("on", parseInt(b.dataset.goto,10)===panelStep));
+  const prev=$("#wizPrev"), next=$("#wizNext");
+  if(prev) prev.style.display = panelStep===0 ? "none" : "";
+  if(next) next.textContent = panelStep===PANEL_STEPS.length-1 ? "✓ Terminar" : "Siguiente →";
+  if(typeof panelRefreshChecklist==='function') panelRefreshChecklist();
+  window.scrollTo(0,0);
+}
+
 function panelSetVal(id, v){ const el=$(id); if(el) el.value = v==null?"":v; }
 function panelGetVal(id){ const el=$(id); return el ? el.value : ""; }
 function panelLoadWeek(){
   const w = panelEnsureWeekShape(panelWeek());
   panelSetVal("#pw_range", w.range); panelSetVal("#pw_start", w.startDate); panelSetVal("#pw_end", w.endDate);
-  panelSetVal("#pt_title", w.tesoros.title); panelSetVal("#pt_reading", w.tesoros.reading); panelSetVal("#pt_duration", w.tesoros.duration); panelSetVal("#pt_objective", w.tesoros.objective); panelSetVal("#pt_development", w.tesoros.development);
+  panelSetVal("#pt_title", w.tesoros.title); panelSetVal("#pt_reading", w.tesoros.reading); panelSetVal("#pt_duration", w.tesoros.duration); panelSetVal("#pt_development", w.tesoros.development);
   panelSetVal("#pv_title", w.vida.title); panelSetVal("#pv_subtitle", w.vida.subtitle); panelSetVal("#pv_duration", w.vida.duration);
   panelSetVal("#pe_book", w.estudio.book); panelSetVal("#pe_chapter", w.estudio.chapter); panelSetVal("#pe_reading", w.estudio.reading); panelSetVal("#pe_intro", w.estudio.intro||"");
   panelSetVal("#pd_title", w.discurso.title); panelSetVal("#pd_number", w.discurso.number); panelSetVal("#pd_duration", w.discurso.duration); panelSetVal("#pd_textRef", w.discurso.textRef); panelSetVal("#pd_note", w.discurso.note);
@@ -1853,7 +1902,7 @@ function panelLoadWeek(){
 function panelSaveWeek(){
   const w = panelEnsureWeekShape(panelWeek());
   w.range = panelGetVal("#pw_range").trim(); w.startDate = panelGetVal("#pw_start"); w.endDate = panelGetVal("#pw_end");
-  w.tesoros.title = panelGetVal("#pt_title").trim(); w.tesoros.reading = panelGetVal("#pt_reading").trim(); w.tesoros.duration = panelGetVal("#pt_duration").trim(); w.tesoros.objective = panelGetVal("#pt_objective"); w.tesoros.development = panelGetVal("#pt_development");
+  w.tesoros.title = panelGetVal("#pt_title").trim(); w.tesoros.reading = panelGetVal("#pt_reading").trim(); w.tesoros.duration = panelGetVal("#pt_duration").trim(); w.tesoros.development = panelGetVal("#pt_development");
   w.vida.title = panelGetVal("#pv_title").trim(); w.vida.subtitle = panelGetVal("#pv_subtitle").trim(); w.vida.duration = panelGetVal("#pv_duration").trim();
   w.estudio.book = panelGetVal("#pe_book").trim(); w.estudio.chapter = panelGetVal("#pe_chapter").trim(); w.estudio.reading = panelGetVal("#pe_reading").trim(); w.estudio.intro = panelGetVal("#pe_intro");
   w.discurso.title = panelGetVal("#pd_title").trim(); w.discurso.number = panelGetVal("#pd_number").trim(); w.discurso.duration = panelGetVal("#pd_duration").trim(); w.discurso.textRef = panelGetVal("#pd_textRef").trim(); w.discurso.note = panelGetVal("#pd_note");
@@ -2070,13 +2119,12 @@ function parseTesorosPaste(txt){
   w.tesoros.title=title||"";
   w.tesoros.reading=reading||"";
   w.tesoros.duration=duration||"";
-  w.tesoros.objective=objMatch?objMatch[1].trim():"";
+  w.tesoros.objective="";
   w.tesoros.development=splitParagraphs(body).join("\n\n");
   panelLoadWeek();
   const falta=[];
   if(!w.tesoros.title) falta.push("título");
   if(!w.tesoros.reading) falta.push("lectura");
-  if(!w.tesoros.objective) falta.push("objetivo");
   panelStatus(falta.length?("Tesoros separado. Revisa: falta "+falta.join(", ")+" (no se dejó texto de otra semana)."):"Tesoros separado por párrafos. Revisa y corrige.");
 }
 function parsePerlasPaste(txt){
@@ -2395,9 +2443,9 @@ function panelChecklistItems(){
   return items;
 }
 function panelRefreshChecklist(){
-  const box=$("#panelChecklist"); if(!box) return;
   const items=panelChecklistItems();
-  box.innerHTML=items.map(i=>'<span class="'+i.cls+'">'+i.icon+' '+esc(i.txt)+'</span>').join("");
+  const box=$("#panelChecklist"); if(box) box.innerHTML=items.map(i=>'<span class="'+i.cls+'">'+i.icon+' '+esc(i.txt)+'</span>').join("");
+  const boxF=$("#panelChecklistFinal"); if(boxF) boxF.innerHTML=items.map(i=>'<span class="'+i.cls+'">'+i.icon+' '+esc(i.txt)+'</span>').join("");
   // Mostrar enlaces/referencias por asignación
   const w=panelEnsureWeekShape(panelWeek());
   function setBox(id, html){ const el=$(id); if(el) el.innerHTML=html; }
@@ -2496,7 +2544,7 @@ function panelMasterParse(txt){
   panelStatus(done.length?("Separado: "+done.join(", ")+". Revisa la lista y las tarjetas."):"No reconocí secciones. Revisa que los títulos vengan en mayúsculas (TESOROS, PERLAS, VIDA, ESTUDIO, ATALAYA...).");
 }
 function panelBind(){
-  panelLoadWeek(); panelLoadDaily(); panelLoadIll(); panelLoadPens(); panelUpdateDateBadges(); panelRefreshChecklist();
+  panelLoadWeek(); panelLoadDaily(); panelLoadIll(); panelLoadPens(); panelUpdateDateBadges(); panelRefreshChecklist(); panelWizardGo(panelStep); const _wp=$("#wizPrev"); if(_wp) _wp.addEventListener("click",()=>panelWizardGo(panelStep-1)); const _wn=$("#wizNext"); if(_wn) _wn.addEventListener("click",()=>{ if(panelStep>=PANEL_STEPS.length-1){ panelWizardGo(panelStep); } else panelWizardGo(panelStep+1); }); const _wd=$("#wizDots"); if(_wd) _wd.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>panelWizardGo(parseInt(b.dataset.goto,10))));
   const masterBtn=$("#panelMasterBtn");
   if(masterBtn) masterBtn.addEventListener("click",()=>{ const el=$("#paste_master"); panelMasterParse(el?el.value:""); });
   app.querySelectorAll("[data-autofill]").forEach(b=>b.addEventListener("click",()=>panelAutoFillFor(b.dataset.autofill)));
