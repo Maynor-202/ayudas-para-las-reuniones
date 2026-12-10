@@ -30,7 +30,7 @@ header button.icobtn{background:transparent;border:0;color:#fff;font-size:20px;w
 header button.icobtn svg{width:20px;height:20px;display:block}
 @media (max-width:380px){header .ttl{font-size:14.5px}header button.icobtn{width:34px;height:34px}}
 header button.icobtn:active{background:rgba(255,255,255,.15)}
-main{max-width:720px;margin:0 auto;padding:16px 16px 90px}
+main{max-width:720px;margin:0 auto;padding:16px 16px 100px}
 .hero{background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;border-radius:16px;padding:18px 18px 16px;margin-bottom:14px;box-shadow:0 4px 14px rgba(20,35,70,.18)}
 .hero .k{color:#cfa6e8;font-weight:700;letter-spacing:.06em;font-size:13.5px;text-transform:uppercase}
 .hero p{margin:6px 0 0;font-size:17px;color:#eef1f8}
@@ -164,6 +164,18 @@ a.wol{display:inline-block;background:var(--accent);color:#fff;text-decoration:n
 #pbMsg{display:none;color:#b03a2e;font-size:13.5px;margin-top:6px}
 #pbMsg.show{display:block}
 body.pubopen main{padding-bottom:180px}
+/* Barra inferior de navegación, estilo JW Library */
+#bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+#bottomnav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 2px 9px;color:#66707f;text-decoration:none;font-size:11.5px;font-weight:600;min-width:0}
+#bottomnav a svg{width:24px;height:24px;display:block}
+#bottomnav a span{white-space:nowrap}
+#bottomnav a.on{color:var(--accent)}
+/* Mientras suena el reproductor (#pubbar, fijo abajo), la barra se
+   esconde para que nunca se solapen; vuelve al cerrar el reproductor. */
+body.pubopen #bottomnav{display:none}
+/* Párrafo destacado del relato (línea marcada con "> " en el texto):
+   línea vertical dorada a la izquierda, como en el libro. */
+.blk.hl{border-left:4px solid #b48a1e;padding-left:16px;font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -174,6 +186,14 @@ body.pubopen main{padding-bottom:180px}
   <button class="icobtn" id="setBtn" aria-label="Ajustes" title="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/><circle cx="12" cy="12" r="3"/></svg></button>
 </header>
 <main id="app"></main>
+
+<nav id="bottomnav" aria-label="Secciones principales">
+  <a href="#/" data-nav="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span>Inicio</span></a>
+  <a href="#/biblia" data-nav="biblia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Biblia</span></a>
+  <a href="#/biblioteca" data-nav="biblioteca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M10 8.2l4.5 2.3L10 12.8z" fill="currentColor" stroke="none"/><path d="M8 21h8"/></svg><span>Biblioteca</span></a>
+  <a href="#/reuniones" data-nav="reuniones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="6" r="2.5"/><path d="M6 14.5c.8-2.6 3.2-4 6-4s5.2 1.4 6 4"/><path d="M7.5 14.5h9l1.8 6h-12.6z"/></svg><span>Reuniones</span></a>
+  <a href="#/estudio-personal" data-nav="personal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M7 3l5 6 5-6"/><path d="M12 9v12"/></svg><span>Estudio personal</span></a>
+</nav>
 
 <div id="sheetWrap">
   <div id="sheetBg"></div>
@@ -623,10 +643,17 @@ function blocks(text, prefix){
   String(text).split(/\n\n+/).forEach(chunk => {
     chunk.split(/\n/).forEach(line => {
       line = line.trim(); if (!line) return;
+      /* Línea destacada del relato: empieza con "> " (como en el libro).
+         El marcador se quita ANTES de guardar el texto, para que el
+         subrayado y la copia no lo incluyan; y se chequea antes que el
+         encabezado, para que no se confunda con uno. */
+      let isHl = false;
+      if (line.indexOf("> ") === 0){ isHl = true; line = line.slice(2).trim(); if (!line) return; }
       const bid = prefix + ":" + (i++);
       BLOCKTEXT[bid] = line;
-      const isHead = line.length > 3 && HEADLINE_RE.test(line) && /[A-ZÁÉÍÓÚÑ]/.test(line);
-      out.push("<" + (isHead ? 'h4 class="subh blk"' : 'p class="blk"') + ' data-bid="' + bid + '">' + linkify(esc(line)) + (isHead ? "</h4>" : "</p>"));
+      const isHead = !isHl && line.length > 3 && HEADLINE_RE.test(line) && /[A-ZÁÉÍÓÚÑ]/.test(line);
+      const tag = isHl ? 'p class="blk hl"' : (isHead ? 'h4 class="subh blk"' : 'p class="blk"');
+      out.push("<" + tag + ' data-bid="' + bid + '">' + linkify(esc(line)) + (isHead ? "</h4>" : "</p>"));
     });
   });
   return out.join("");
@@ -975,22 +1002,22 @@ function bindScreen(id, title, route){
 }
 
 /* ================= Pantallas ================= */
-const W = DATA.week;
+const W = DATA.week || {};
 let homeTab = store.get("ar1_tab", "entre");
 const TABS = {
   entre: {label:"Entre semana", icon:"📖", rows:[
-    ["#/tesoros","📖","Tesoros de la Biblia", W.tesoros.title],
-    ["#/perlas","💎","Busquemos perlas escondidas", W.perlas.length + " perlas · " + W.range],
-    ["#/vida","👥","Nuestra vida cristiana", W.vida.title],
-    ["#/estudio","🎓","Estudio bíblico de la congregación", W.estudio.chapter]
+    ["#/tesoros","📖","Tesoros de la Biblia", (W.tesoros && W.tesoros.title) || "Sin contenido"],
+    ["#/perlas","💎","Busquemos perlas escondidas", (W.perlas ? W.perlas.length : 0) + " perlas · " + W.range],
+    ["#/vida","👥","Nuestra vida cristiana", (W.vida && W.vida.title) || "Sin contenido"],
+    ["#/estudio","🎓","Estudio bíblico de la congregación", W.estudio ? W.estudio.chapter : "Sin contenido"]
   ]},
   fin: {label:"Fin de semana", icon:"🗓️", rows:[
-    ["#/discurso","🎤","Discurso público", W.discurso.title],
-    ["#/atalaya","📚","Estudio de La Atalaya", W.atalaya.title]
+    ["#/discurso","🎤","Discurso público", (W.discurso && W.discurso.title) || "Sin contenido"],
+    ["#/atalaya","📚","Estudio de La Atalaya", (W.atalaya && W.atalaya.title) || "Sin contenido"]
   ]},
   mas: {label:"Más opciones", icon:"▦", rows:[
-    ["#/textos","📖","Texto diario","42 textos · 16 de octubre al 27 de noviembre de 2026"],
-    ["#/ilustraciones","🖼️","Ilustraciones","14 ilustraciones"],
+    ["#/textos","📖","Texto diario","Sin contenido"],
+    ["#/ilustraciones","🖼️","Ilustraciones","Sin contenido"],
     ["#/pensamiento","💭","Un pensamiento para meditar","Reflexión"],
     ["#/sugerencias","💬","Sugerencias","Envíanos tus sugerencias"],
     ["#/apoyo","🤝","Apoyo voluntario","La aplicación es gratuita"],
@@ -1054,6 +1081,7 @@ function homeHTML(){
      fija): enlazan a su ruta y toman de ella títulos y rango. Las semanas
      futuras no aparecen en Inicio. */
   const CW = WEEKS[CUR];
+  const pens = pensActivo();
   const wkRows = {
     entre: [
       [wkRoute("tesoros", CUR), "📖", "Tesoros de la Biblia", CW.tesoros ? CW.tesoros.title : "Sin contenido"],
@@ -1072,7 +1100,7 @@ function homeHTML(){
     "<p>Prepara y consulta el contenido de las reuniones, el texto diario y las ilustraciones.</p></div>" +
     '<div class="tabs">' + tabs + "</div>" +
     '<div class="card">' + rows + "</div>" +
-    pensCardHTML(pensActivo(), true) +
+    (pens ? pensCardHTML(pens, true) : "") +
     newsHTML() +
     '<div class="foot">Fuentes oficiales: JW.ORG y la Biblioteca en Línea Watchtower</div>';
 }
@@ -1366,7 +1394,7 @@ function ilustracionesHTML(){
     (x.images && x.images.length ? '<img class="ilthumb" src="' + esc(imgSrc(x.images[0])) + '" alt="" loading="lazy">' : '<span class="ric">🖼️</span>') +
     '<span>' +
     esc((x.num ? "N.º " + x.num + " — " : "") + x.title) + "<small>" + esc(x.bibleText || "Ilustración") + '</small></span><span class="arr">›</span></button>').join("");
-  return head("Ilustraciones", chips(["14 ilustraciones"])) + '<div class="card">' + rows + "</div>";
+  return head("Ilustraciones", chips([DATA.illustrations.length + " ilustraciones"])) + '<div class="card">' + rows + "</div>";
 }
 function ilustracionHTML(x, i){
   const id = "ilus-" + i;
@@ -1415,6 +1443,8 @@ function ajustesHTML(){
    de la semana. Al tocar una tarjeta de la galería se muestra arriba. */
 let pensSel = null;
 function pensamientoHTML(){
+  if (!DATA.pensamientos || !DATA.pensamientos.length)
+    return head("Un pensamiento para meditar") + '<div class="empty">Sin contenido</div>';
   const activo = pensActivo();
   const feat = (pensSel != null ? DATA.pensamientos.find(p => p.orden === pensSel) : null) || activo;
   const gal = DATA.pensamientos.map(p =>
@@ -1435,6 +1465,27 @@ function apoyoHTML(){
   return h;
 }
 
+/* ============ Barra inferior (estilo JW Library) ============ */
+/* Pantalla sencilla para secciones que se irán llenando. */
+function proximaHTML(titulo){
+  return head(titulo) + '<div class="empty">Esta sección se irá llenando.</div>';
+}
+/* Reuniones: las secciones de la semana actual en una sola lista,
+   reutilizando las filas que ya existen en homeHTML/wkRows. */
+function reunionesHTML(){
+  const CW = WEEKS[CUR];
+  const rows = [
+    [wkRoute("tesoros", CUR), "📖", "Tesoros de la Biblia", CW.tesoros ? CW.tesoros.title : "Sin contenido"],
+    [wkRoute("perlas", CUR), "💎", "Busquemos perlas escondidas", (CW.perlas ? CW.perlas.length : 0) + " perlas · " + CW.range],
+    [wkRoute("vida", CUR), "👥", "Nuestra vida cristiana", CW.vida ? CW.vida.title : "Sin contenido"],
+    [wkRoute("estudio", CUR), "🎓", "Estudio bíblico de la congregación", CW.estudio ? CW.estudio.chapter : "Sin contenido"],
+    [wkRoute("discurso", CUR), "🎤", "Discurso público", (CW.discurso && CW.discurso.title) || "Sin contenido publicado"],
+    [wkRoute("atalaya", CUR), "📚", "Estudio de La Atalaya", CW.atalaya ? CW.atalaya.title : "Sin contenido"]
+  ].map(r =>
+    '<button class="row" data-go="' + r[0] + '"><span class="ric">' + r[1] + '</span><span>' + esc(r[2]) + "<small>" + esc(r[3]) + '</small></span><span class="arr">›</span></button>').join("");
+  return head("Reuniones") + '<div class="card">' + rows + "</div>";
+}
+
 /* ================= Enrutado ================= */
 const app = $("#app");
 function render(){
@@ -1451,6 +1502,10 @@ function render(){
   else if (r === "estudio"){ const wi = parts[1] === undefined ? CUR : resolveWi(parseInt(parts[1], 10)); html = estudioHTML(wi); bind = () => bindScreen("estudio" + wkSuffix(wi),"Estudio bíblico de la congregación",wkRoute("estudio", wi)); }
   else if (r === "discurso"){ const wi = parts[1] === undefined ? CUR : resolveWi(parseInt(parts[1], 10)); html = discursoHTML(wi); bind = () => bindScreen("discurso" + wkSuffix(wi),"Discurso público",wkRoute("discurso", wi)); }
   else if (r === "atalaya"){ const wi = parts[1] === undefined ? CUR : resolveWi(parseInt(parts[1], 10)); html = atalayaHTML(wi); bind = () => bindScreen("atalaya" + wkSuffix(wi),"Estudio de La Atalaya",wkRoute("atalaya", wi)); }
+  else if (r === "reuniones"){ html = reunionesHTML(); }
+  else if (r === "biblia"){ html = proximaHTML("Biblia"); }
+  else if (r === "biblioteca"){ html = proximaHTML("Biblioteca"); }
+  else if (r === "estudio-personal"){ html = favoritosHTML(); }
   else if (r === "textos"){ html = textosHTML(); }
   else if (r === "texto"){ const d = DATA.daily.find(x => x.date === parts[1]); html = d ? textoHTML(d) : textosHTML(); if (d) bind = () => bindScreen("texto-" + d.date, "Texto diario — " + d.label, "#/texto/" + d.date); }
   else if (r === "ilustraciones"){ html = ilustracionesHTML(); }
@@ -1477,6 +1532,13 @@ function render(){
     }; }
   else { html = homeHTML(); }
   app.innerHTML = html;
+  /* Barra inferior: marca la pestaña activa según la ruta. */
+  const navKey = r === "" ? "inicio"
+    : ["tesoros","perlas","vida","estudio","discurso","atalaya","reuniones"].indexOf(r) >= 0 ? "reuniones"
+    : (r === "favoritos" || r === "estudio-personal") ? "personal"
+    : (r === "biblia") ? "biblia"
+    : (r === "biblioteca") ? "biblioteca" : "";
+  document.querySelectorAll("#bottomnav a").forEach(a => a.classList.toggle("on", a.dataset.nav === navKey));
   $("#backBtn").style.display = (r === "") ? "none" : "";
   app.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { location.hash = b.dataset.go; }));
   app.querySelectorAll("[data-pubaudio]").forEach(b => b.addEventListener("click", () => {
