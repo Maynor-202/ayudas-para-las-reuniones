@@ -1130,6 +1130,12 @@ function guiaBtnHTML(wk, wi){
   if (!wk.audioGuia) return "";
   return '<button class="listenbtn" data-pubaudio="guia" data-wi="' + wi + '">' + ICO_HEADPHONES + "<span>Escuchar la guía de esta semana</span></button>";
 }
+/* Audio del capítulo del libro del estudio (pub=wcg): lee el capítulo tal
+   como está escrito en el libro, como el audífono de JW Library. */
+function libroBtnHTML(wk, wi){
+  if (!wk.estudio || !wk.estudio.audioLibro) return "";
+  return '<button class="listenbtn" data-pubaudio="libro" data-wi="' + wi + '">' + ICO_HEADPHONES + "<span>Escuchar el capítulo</span></button>";
+}
 function atalayaBtnHTML(wk, wi){
   if (!wk.audioAtalaya) return "";
   return '<button class="listenbtn" data-pubaudio="atalaya" data-wi="' + wi + '">' + ICO_HEADPHONES + "<span>Escuchar el artículo</span></button>";
@@ -1264,11 +1270,13 @@ function estudioHTML(wi){
     return h;
   }).join("");
   return screenBar(id, "Estudio bíblico de la congregación", wkRoute("estudio", wi)) +
-    head("Estudio bíblico de la congregación", chips([wk.range, "Lectura: " + e0.reading])) +
+    head("Estudio bíblico de la congregación", chips([wk.range])) +
     guiaBtnHTML(wk, wi) +
+    libroBtnHTML(wk, wi) +
     "<h1 class=\"screen\" style=\"font-size:20px\">" + esc(e0.book) + " — " + esc(e0.chapter) + "</h1>" +
     (e0.intro ? blocks(e0.intro, p + "est-intro") : "") +
-    (e0.image ? imgHTML(e0.image, e0.chapter) : "") + items +
+    (e0.image ? imgHTML(e0.image, e0.chapter) : "") +
+    (e0.reading ? "<h2 class=\"sec\">Lea el relato bíblico</h2>" + blocks(e0.reading, p + "est-lectura") : "") + items +
     weeksListHTML("estudio", wi, "🎓", w2 => w2.estudio ? w2.estudio.chapter : "Sin contenido") +
     noteBox(id);
 }
@@ -1475,6 +1483,7 @@ function render(){
     const w2 = WEEKS[parseInt(b.dataset.wi, 10)];
     if (!w2) return;
     if (b.dataset.pubaudio === "atalaya") playPubAudio(w2.audioAtalaya, "La Atalaya — " + w2.range);
+    else if (b.dataset.pubaudio === "libro") playPubAudio(w2.estudio && w2.estudio.audioLibro, "Seamos valientes — " + (w2.estudio ? w2.estudio.chapter : w2.range));
     else playPubAudio(w2.audioGuia, "Guía de actividades — " + w2.range);
   }));
   app.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => { homeTab = b.dataset.tab; store.set("ar1_tab", homeTab); render(); }));
