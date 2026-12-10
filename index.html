@@ -88,6 +88,9 @@ button.bmk.on{border-color:var(--accent);color:var(--accent);background:#fbf7fd}
 textarea.inp, input.inp{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
 button.primary{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;width:100%}
 button.primary:active{background:var(--accent-dark)}
+/* Navegación entre semanas (dos botones, anterior/siguiente). */
+.weeknav{display:flex;gap:10px;margin:20px 0 6px}
+.weeknav button.primary{width:auto;flex:1;padding:13px 10px}
 .kv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:2px 14px;margin:10px 0;box-shadow:0 1px 3px rgba(20,35,70,.05)}
 .kvrow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .kvrow:last-child{border-bottom:0}
@@ -1145,11 +1148,29 @@ function wkRoute(base, wi){ return wi === 0 ? "#/" + base : "#/" + base + "/" + 
    la misma sección en cada semana VISIBLE (las futuras no aparecen),
    ordenadas de la más reciente a la más antigua; la primera es la actual. */
 function weeksListHTML(section, wi, icon, smallFn){
+  if (VISIBLE.length <= 1) return "";
   const rows = VISIBLE.map(i2 => { const w2 = WEEKS[i2];
     return '<button class="row" data-go="#/' + section + "/" + i2 + '"><span class="ric">' + icon + '</span><span>' + esc(w2.range) +
     "<small>" + esc(smallFn(w2, i2)) + (i2 === CUR ? " · Semana actual" : "") + (i2 === wi ? " · Viendo ahora" : "") +
     '</small></span><span class="arr">›</span></button>'; }).join("");
   return '<h2 class="sec">Semanas anteriores</h2><div class="card">' + rows + "</div>";
+}
+/* Navegación entre semanas al final del estudio (como en JW Library se
+   pasa de un capítulo al siguiente): dos botones, anterior/siguiente.
+   VISIBLE va de la más reciente a la más antigua: la anterior (más
+   antigua) es VISIBLE[pos+1] y la siguiente (más reciente) es
+   VISIBLE[pos-1]. Si no hay semana a ese lado, ese botón no aparece;
+   si no hay ninguna, no aparece nada. */
+function weekNavHTML(section, wi){
+  const pos = VISIBLE.indexOf(wi);
+  if (pos < 0) return "";
+  const prev = VISIBLE[pos + 1];
+  const next = VISIBLE[pos - 1];
+  if (prev === undefined && next === undefined) return "";
+  return '<div class="weeknav">' +
+    (prev !== undefined ? '<button class="primary" data-go="' + wkRoute(section, prev) + '">← Semana anterior</button>' : "<span></span>") +
+    (next !== undefined ? '<button class="primary" data-go="' + wkRoute(section, next) + '">Siguiente semana →</button>' : "<span></span>") +
+    "</div>";
 }
 
 /* Botones «Escuchar» del reproductor de publicaciones: solo aparecen
@@ -1305,7 +1326,7 @@ function estudioHTML(wi){
     (e0.intro ? blocks(e0.intro, p + "est-intro") : "") +
     (e0.image ? imgHTML(e0.image, e0.chapter) : "") +
     (e0.reading ? "<h2 class=\"sec\">Lea el relato bíblico</h2>" + blocks(e0.reading, p + "est-lectura") : "") + items +
-    weeksListHTML("estudio", wi, "🎓", w2 => w2.estudio ? w2.estudio.chapter : "Sin contenido") +
+    weekNavHTML("estudio", wi) +
     noteBox(id);
 }
 function discursoHTML(wi){
