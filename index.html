@@ -6,7 +6,7 @@
 <title>Ayudas para las Reuniones</title>
 <meta name="description" content="Prepara y consulta el contenido de las reuniones, el texto diario y las ilustraciones.">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#333333">
+<meta name="theme-color" content="#7b2d8b">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -21,13 +21,14 @@
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.55}
-header{position:sticky;top:0;z-index:40;background:linear-gradient(180deg,var(--navy2),var(--navy));color:#fff;display:flex;align-items:center;gap:4px;padding:10px;box-shadow:0 2px 8px rgba(10,20,40,.25)}
-header .ttl{font-weight:700;font-size:16.5px;flex:1;min-width:0;display:flex;align-items:center;gap:8px;cursor:pointer}
+header{position:sticky;top:0;z-index:40;background:linear-gradient(180deg,var(--navy2),var(--navy));color:#fff;display:flex;align-items:center;gap:6px;padding:8px 10px;box-shadow:0 2px 8px rgba(10,20,40,.25)}
+header .ttl{font-weight:700;font-size:15px;flex:1;min-width:0;display:flex;align-items:center;gap:6px;cursor:pointer}
 header .ttl .ttl-txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 header .ttl .home-ic{color:#cfa6e8;flex:none;display:flex;align-items:center}
-header .ttl .home-ic svg{width:20px;height:20px;display:block}
-header button.icobtn{background:transparent;border:0;color:#fff;font-size:20px;width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;border-radius:10px}
-header button.icobtn svg{width:21px;height:21px;display:block}
+header .ttl .home-ic svg{width:18px;height:18px;display:block}
+header button.icobtn{background:transparent;border:0;color:#fff;font-size:20px;width:36px;height:36px;flex:none;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;border-radius:10px}
+header button.icobtn svg{width:20px;height:20px;display:block}
+@media (max-width:380px){header .ttl{font-size:14.5px}header button.icobtn{width:34px;height:34px}}
 header button.icobtn:active{background:rgba(255,255,255,.15)}
 main{max-width:720px;margin:0 auto;padding:16px 16px 90px}
 .hero{background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;border-radius:16px;padding:18px 18px 16px;margin-bottom:14px;box-shadow:0 4px 14px rgba(20,35,70,.18)}
@@ -163,188 +164,12 @@ a.wol{display:inline-block;background:var(--accent);color:#fff;text-decoration:n
 #pbMsg{display:none;color:#b03a2e;font-size:13.5px;margin-top:6px}
 #pbMsg.show{display:block}
 body.pubopen main{padding-bottom:180px}
-
-/* Mejoras: buscador, tamaño de letra, hoy */
-.searchbox{margin:0 0 14px}
-.searchbox input{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font:inherit;font-size:16.5px;background:#fff;color:var(--ink);outline:none}
-.searchbox input:focus{border-color:var(--accent)}
-.sres{padding:14px}
-.sres .k{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
-.sres .t{font-weight:700;font-size:16px;margin-bottom:4px}
-.sres .s{font-size:14.5px;color:var(--muted);line-height:1.45}
-.fontbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.fontbtns button{flex:1;min-width:90px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 8px;font-weight:600;cursor:pointer;color:var(--ink)}
-.fontbtns button.on{border-color:var(--accent);background:#fbf7fd;color:var(--accent-dark)}
-
-
-/* Panel para publicar */
-.panelbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 1px 3px rgba(20,35,70,.05)}
-.panelbox h3{margin:0 0 8px;font-size:16px;color:var(--navy)}
-.panellabel{display:block;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:10px 0 4px}
-.panelinput, .paneltextarea, .panelselect{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;font-size:15.5px;background:#fff;color:var(--ink);outline:none;box-sizing:border-box}
-.paneltextarea{min-height:110px;resize:vertical}
-.paneltextarea.big{min-height:220px}
-.panelselect{appearance:none}
-.panelrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.panelbtn{flex:1;min-width:130px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 10px;font-weight:700;cursor:pointer;color:var(--ink);font-size:14.5px}
-.panelbtn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
-.panelbtn.warn{background:#fff;color:#b03a2e;border-color:#e8b4ae}
-.panelitem{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;background:#fbfbfe}
-.panelitem .del{float:right;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;cursor:pointer;font-size:13px}
-.panelhint{font-size:13.5px;color:var(--muted);line-height:1.45;margin:6px 0}
-.panelstatus{font-weight:700;color:var(--accent-dark);font-size:14.5px;min-height:20px;margin-top:8px}
-
-
-
-/* Panel fácil v16 */
-.panel-easy-card{background:#fff;border:1px solid #e0e0e0;border-radius:4px;padding:14px;margin:12px 0}
-.panel-easy-card h3{margin:0 0 8px;font-size:17px;color:#222}
-.panel-check{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.panel-check span{font-size:13px;padding:6px 10px;border:1px solid #e0e0e0;border-radius:999px;background:#f7f7f7}
-.panel-check .ok{background:#eef6ee;border-color:#b8d8b8;color:#245c24}
-.panel-check .warn{background:#fff7e6;border-color:#e8d5a8;color:#7a5a12}
-.panel-check .empty{background:#fdecea;border-color:#e8b4ae;color:#8a2f24}
-.refchip{display:inline-block;font-size:13px;padding:4px 10px;border:1px solid #3d6f9f;color:#3d6f9f;border-radius:999px;margin:3px 4px 3px 0;text-decoration:none;background:#fff}
-.refchip:active{background:#f2f2f2}
-.linkchip{display:inline-block;font-size:13.5px;padding:7px 12px;border:1.5px solid #3d6f9f;color:#3d6f9f;border-radius:4px;margin:4px 6px 4px 0;text-decoration:none;font-weight:600;background:#fff}
-.linkchip:active{background:#f2f2f2}
-.panel-img-prev{max-width:100%;border-radius:4px;margin-top:8px;border:1px solid #e0e0e0}
-.panel-master textarea{min-height:260px}
-.panel-details summary{cursor:pointer;font-weight:700;padding:8px 0;color:#222}
-.panel-details[open] summary{margin-bottom:8px}
-
-/* Panel v2 tabs + TTS */
-.paneltabs{display:flex;gap:6px;flex-wrap:nowrap;margin:10px 0;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
-.paneltabs button{flex:0 0 auto;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 6px;font-weight:700;cursor:pointer;color:var(--muted);font-size:13.5px}
-.paneltabs button.on{border-color:var(--accent);color:var(--accent-dark);background:#fbf7fd}
-.panel-tab{display:none}
-.panel-tab.on{display:block}
-.pastebox{background:#f7f3fa;border:1.5px dashed var(--accent);border-radius:14px;padding:12px;margin:10px 0}
-.pastebox textarea{min-height:140px}
-#ttsbar{position:fixed;left:0;right:0;bottom:0;z-index:66;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(10,20,40,.18);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:none}
-#ttsbar.show{display:block}
-#ttsbar .tts-top{display:flex;align-items:center;gap:10px}
-#ttsTitle{flex:1;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ttsbtn{background:var(--accent);color:#fff;border:0;border-radius:999px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
-.ttsbtn.sec{background:#eef0f5;color:var(--ink)}
-body.ttsopen main{padding-bottom:170px}
-
-
-/* ===== Diseño estilo jw.org / Biblioteca en Línea (modificación, sin rehacer la app) ===== */
-:root{
-  --accent:#3d6f9f; --accent-dark:#2c5a85;
-  --navy:#333333; --navy2:#444444;
-  --bg:#ececec; --card:#ffffff; --ink:#222222;
-  --muted:#666666; --line:#e0e0e0;
-}
-body{font-family:"Noto Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#ececec;color:#222;font-size:16px;line-height:1.65}
-header{background:#fff;color:#222;border-bottom:1px solid #e0e0e0;box-shadow:none;padding:10px 14px}
-header .ttl{color:#3d6f9f;font-size:17px}
-header .ttl .home-ic{color:#3d6f9f}
-header button.icobtn{color:#333}
-header button.icobtn:active{background:#f2f2f2}
-main{max-width:680px;margin:0 auto;padding:20px 20px 90px;background:#fff;min-height:100vh}
-.hero{background:#f2f2f2;color:#222;border:1px solid #e0e0e0;border-radius:4px;box-shadow:none;padding:20px}
-.hero .k{color:#3d6f9f;font-size:13px;letter-spacing:.08em}
-.hero p{color:#333;font-size:16px}
-.tabs button{border-radius:4px;background:#fff;border:1px solid #e0e0e0}
-.tabs button.on{background:#f2f2f2;border-color:#3d6f9f;color:#222}
-.card{border-radius:4px;box-shadow:none;border:1px solid #e0e0e0}
-.row .ric{background:#f2f2f2;border-radius:4px;color:#3d6f9f}
-h1.screen{font-size:28px;font-weight:700;color:#222;line-height:1.25;margin:6px 0 10px}
-h2.sec{font-size:18px;color:#222;text-transform:none;letter-spacing:0;font-weight:700;border-bottom:1px solid #e0e0e0;padding-bottom:6px;margin:24px 0 8px}
-h4.subh{color:#333;text-transform:none;letter-spacing:0;font-size:17px;font-weight:700}
-.chip{background:#f2f2f2;color:#444;border:1px solid #e0e0e0;border-radius:4px}
-.blk{margin:10px 0;line-height:1.65}
-.qline{font-size:17px;line-height:1.5}
-.extrabox{background:#f7f7f7;border:1px solid #e0e0e0;border-radius:4px}
-a.ref{color:#2c6aae;border-bottom:1px solid #2c6aae}
-a.ref:hover{text-decoration:underline}
-button.bmk{border-radius:4px}
-button.bmk.on{background:#f2f2f2;border-color:#3d6f9f;color:#3d6f9f}
-.notebox{border-radius:4px;box-shadow:none;border:1px solid #e0e0e0}
-button.primary{background:#3d6f9f;border-radius:4px}
-button.primary:active{background:#2c5a85}
-.kv{border-radius:4px;box-shadow:none;border:1px solid #e0e0e0}
-.jwlink{border-radius:4px;color:#3d6f9f;border-color:#3d6f9f}
-.jwlink:active{background:#f2f2f2}
-img.cimg{border-radius:4px}
-.listenbtn{background:#333;border-radius:4px}
-.listenbtn:active{background:#444}
-#pubbar{border-top:1px solid #e0e0e0;box-shadow:none}
-#pbPlay{background:#3d6f9f}
-.pbskip{border-radius:4px;background:#f2f2f2}
-.searchbox input{border-radius:4px}
-.sres .k{color:#3d6f9f}
-.fontbtns button{border-radius:4px}
-.fontbtns button.on{background:#f2f2f2;border-color:#3d6f9f;color:#2c5a85}
-.panelbox{border-radius:4px;box-shadow:none;border:1px solid #e0e0e0}
-.panelbox h3{color:#222}
-.panelinput,.paneltextarea,.panelselect{border-radius:4px}
-.panelbtn{border-radius:4px}
-.panelbtn.primary{background:#3d6f9f;border-color:#3d6f9f}
-.panelitem{border-radius:4px;background:#f7f7f7}
-.paneltabs button{border-radius:4px}
-.paneltabs button.on{background:#f2f2f2;border-color:#3d6f9f;color:#2c5a85}
-.pastebox{background:#f2f2f2;border:1.5px dashed #3d6f9f;border-radius:4px}
-.pearl .pref{font-size:18px;color:#222}
-.tag{background:#eef3f8;color:#2c5a85;border-radius:4px}
-.tag.penswk{background:#eef3f8;color:#2c5a85}
-.newscat{color:#3d6f9f}
-.penssoft{background:#f7f7f7}
-.wabtn{border-radius:4px;background:#3d6f9f}
-.wabtn:active{background:#2c5a85}
-.swatch{border-radius:4px}
-.swatch.on{border-color:#3d6f9f}
-#vcard{border-radius:4px}
-#vcardHead{background:#333}
-#sheetClose{background:#222}
-#sheetRef{color:#2c6aae}
-#sheetText .vn{color:#2c6aae}
-#vcardBody a.wolmini{color:#2c6aae}
-#vcardBody a.wol{background:#2c6aae;border-radius:4px}
-a.wolmini{color:#3d6f9f}
-a.wol{background:#3d6f9f;border-radius:4px}
-.thought .q{font-size:19px;line-height:1.6}
-.foot{border-top:1px solid #e0e0e0;padding-top:14px}
-
-
-/* ===== Wizard panel ===== */
-.wizard-progress{background:#fff;border:1px solid #e0e0e0;border-radius:4px;padding:12px;margin:10px 0}
-.wizard-bar{height:8px;background:#eee;border-radius:4px;overflow:hidden;margin-bottom:8px}
-.wizard-fill{height:100%;background:#3d6f9f;transition:width .3s}
-.wizard-label{font-weight:700;color:#222;font-size:15px;margin-bottom:8px}
-.wizard-dots{display:flex;gap:6px;flex-wrap:wrap}
-.wizard-dots button{border:1px solid #ddd;background:#fff;border-radius:999px;padding:4px 8px;font-size:12px;cursor:pointer}
-.wizard-dots button.on{border-color:#3d6f9f;background:#eaf2f8;font-weight:700}
-.wizard-step{display:none}
-.wizard-step.on{display:block}
-.wizard-nav{display:flex;gap:10px;margin:16px 0}
-.wizard-nav .panelbtn{flex:1}
-.panel-easy-card{background:#fff;border:1px solid #e0e0e0;border-radius:4px;padding:16px;margin:12px 0}
-.panel-easy-card h3{margin:0 0 10px;font-size:18px;color:#222}
-.panel-check{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.panel-check span{font-size:13px;padding:4px 8px;border-radius:999px;border:1px solid #ddd;background:#f7f7f7}
-.panel-check span.ok{background:#e6f4ea;border-color:#b7dfc3}
-.panel-check span.warn{background:#fff4e0;border-color:#ffd28a}
-.panel-check span.empty{background:#fde8e8;border-color:#f5b5b5}
-.panel-img-prev{max-width:100%;border-radius:4px;margin-top:8px}
-/* ===== Vista previa de administrador ===== */
-.admin-preview-bar{background:#3d6f9f;color:#fff;border-radius:4px;padding:12px;margin:10px 0;display:flex;flex-direction:column;gap:8px}
-.admin-preview-bar strong{font-size:15px;display:block}
-.admin-preview-bar span{font-size:13px;opacity:.92}
-.admin-preview-back{background:#fff;color:#3d6f9f;border:0;border-radius:4px;padding:10px 12px;font-weight:700;font-size:14px;cursor:pointer;width:100%}
-.admin-preview-nav{display:flex;gap:6px;flex-wrap:wrap}
-.admin-preview-nav button{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 10px;font-size:12px;cursor:pointer}
-.admin-preview-nav button.on{background:#fff;color:#3d6f9f;font-weight:700}
-
 </style>
 </head>
 <body>
 <header>
   <button class="icobtn" id="backBtn" aria-label="Atrás" style="display:none">←</button>
   <div class="ttl" id="ttlHome"><span class="home-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span><span class="ttl-txt">Ayudas para las Reuniones</span></div>
-  <button class="icobtn" id="searchBtn" aria-label="Buscar" title="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button>
   <button class="icobtn" id="favBtn" aria-label="Favoritos" title="Favoritos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
   <button class="icobtn" id="setBtn" aria-label="Ajustes" title="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/><circle cx="12" cy="12" r="3"/></svg></button>
 </header>
@@ -432,12 +257,6 @@ function pensCardHTML(p, feat){
     "</div>";
 }
 /* ================= Utilidades ================= */
-
-function applyFontSize(){
-  const fz = store.get("ar1_fontsize","normal");
-  const sizes = {normal:"16.5px", grande:"18.5px", muygrande:"20.5px"};
-  document.body.style.fontSize = sizes[fz] || sizes.normal;
-}
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const store = {
@@ -496,118 +315,7 @@ function canonRef(bookRaw, ch, v1, rngCh, rngV, listV){
   else if (listV) r += "," + listV;
   return r;
 }
-
-/* ===== Enlaces y referencias de publicaciones ===== */
-function pubRefWolUrl(refText){
-  const clean = String(refText||"")
-    .replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>')
-    .replace(/&ldquo;|&rdquo;|&#8220;|&#8221;/g,'"')
-    .replace(/[“”]/g,'"').replace(/[‘’]/g,"'")
-    .replace(/[()]/g,"")
-    .replace(/\s+/g," ").trim();
-  const q = encodeURIComponent(clean);
-  return "https://wol.jw.org/es/wol/s/r4/lp-s?q=" + q;
-}
-function linkifyPub(escapedText){
-  // (it “Jefté” párr. 2) , (w16.04 5-9), (w00 1/8 16-18 párrs. 11-15), (ijwis artículo 13), (w17.04 4 párr. 6)
-  // IMPORTANTE: primero URLs sueltas (texto plano, sin etiquetas), luego referencias.
-  // Si se hiciera al revés, el regex de URLs re-procesaría el href generado para la referencia
-  // y rompería el HTML mostrando target="_blank" rel="noopener"> como texto.
-  let s = String(escapedText||"");
-  // URLs sueltas primero
-  s = s.replace(/https?:\/\/[^\s<"]+/g, function(u){
-    const clean = u.replace(/[.,;:!?)]+$/,"");
-    const trail = u.slice(clean.length);
-    return '<a class="ref pubref" href="' + clean + '" target="_blank" rel="noopener">' + clean + '</a>' + trail;
-  });
-  // Referencias de publicaciones después (no hay URLs dentro de ellas en esta etapa)
-  s = s.replace(/\((?:it|w\d{2}|g\d{2}|ijw\w*|km|od|cf|bh|rr|lv|cl|yp|fy|sr|th|wp\w*)[^)]{0,120}\)/gi, function(m){
-    return '<a class="ref pubref" href="' + esc(pubRefWolUrl(m)) + '" target="_blank" rel="noopener">' + m + '</a>';
-  });
-  return s;
-}
-function extractLinks(txt){
-  const out=[]; const seen={};
-  const re=/https?:\/\/[^\s\)\]]+/g; let m;
-  const s=String(txt||"");
-  while((m=re.exec(s))){
-    let url=m[0].replace(/[.,;:!?]+$/,"");
-    if(seen[url]) continue; seen[url]=1;
-    // Buscar título entre comillas justo antes del enlace
-    const before=s.slice(Math.max(0,m.index-220), m.index);
-    let title="";
-    const qm=before.match(/[“"]([^”"]{3,120})[”"]\s*$/);
-    if(qm) title=qm[1].trim();
-    else {
-      const lm=before.match(/([A-ZÁÉÍÓÚÑ][^\n]{3,80})\s*$/);
-      if(lm) title=lm[1].trim();
-    }
-    if(!title){ try{ title=new URL(url).hostname.replace(/^www\./,""); }catch(e){ title="Abrir enlace"; } }
-    out.push({title:title, url:url});
-  }
-  return out;
-}
-function extractRefs(txt){
-  const out=[]; const seen={};
-  const s=String(txt||"");
-  const patterns=[
-    /\(it\s+[“"][^”"]+[”"]\s+párrs?\.?\s*[\d,\s\-–]+\)/gi,
-    /\(w\d{2}\.\d{2}\s+[\d,\s\-–]+(?:\s+párrs?\.?\s*[\d,\s\-–]+)?\)/gi,
-    /\(w\d{2}\s+\d{1,2}\/\d{1,2}\s+[\d,\s\-–]+(?:\s+párrs?\.?\s*[\d,\s\-–]+)?\)/gi,
-    /\(ijw\w*\s+artículo\s+\d+\)/gi,
-    /\(w\d{2}\.\d{2}\s+\d+\s+párrs?\.?\s*\d+\)/gi,
-    /\((?:it|w\d{2}|g\d{2}|km|od|cf|bh|rr|lv|cl|yp|fy|sr|th)\s+[^)]{0,60}\)/gi
-  ];
-  patterns.forEach(re=>{ let m; while((m=re.exec(s))){ const v=m[0].trim(); if(!seen[v]){ seen[v]=1; out.push(v); } } });
-  return out;
-}
-function linksHTML(links){
-  if(!links||!links.length) return "";
-  return '<div style="margin:10px 0">' + links.map(l=>'<a class="linkchip" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.title||"Abrir publicación")+'</a>').join("") + '</div>';
-}
-function refsHTML(refs){
-  if(!refs||!refs.length) return "";
-  return '<div style="margin:8px 0">' + refs.map(r=>'<a class="refchip" href="'+esc(pubRefWolUrl(r))+'" target="_blank" rel="noopener">'+esc(r)+'</a>').join("") + '</div>';
-}
-/* ===== Posición de imagen: antes-N / despues-N / arriba / abajo ===== */
-function parseImagePos(pos){
-  if(!pos) return {type:"arriba", n:0};
-  const s=String(pos).trim().toLowerCase();
-  if(s==="arriba") return {type:"arriba", n:0};
-  if(s==="abajo") return {type:"abajo", n:0};
-  let m=s.match(/^(antes|despues|después)-(\d+)$/);
-  if(m) return {type:m[1].startsWith("antes")?"antes":"despues", n:parseInt(m[2],10)};
-  m=s.match(/^despues(\d+)$/);
-  if(m) return {type:"despues", n:parseInt(m[1],10)};
-  return {type:"arriba", n:0};
-}
-function insertImageAtPos(parts, imgHtml, pos){
-  // parts: array de strings HTML (cada párrafo/sección)
-  if(!imgHtml) return parts.join("");
-  const p=parseImagePos(pos);
-  if(p.type==="arriba") return imgHtml + parts.join("");
-  if(p.type==="abajo") return parts.join("") + imgHtml;
-  const idx = p.type==="antes" ? Math.max(0, Math.min(parts.length, p.n-1)) : Math.max(0, Math.min(parts.length, p.n));
-  const out=parts.slice();
-  out.splice(idx,0,imgHtml);
-  return out.join("");
-}
-function imagePosOptionsHTML(count, current){
-  count = Math.max(1, count||1);
-  const cur = current||"arriba";
-  let opts='<option value="arriba"'+(cur==="arriba"?' selected':'')+'>Arriba del texto</option>';
-  opts+='<option value="abajo"'+(cur==="abajo"?' selected':'')+'>Abajo del texto</option>';
-  for(let i=1;i<=count;i++){
-    opts+='<option value="antes-'+i+'"'+(cur==="antes-"+i?' selected':'')+'>Antes del párrafo '+i+'</option>';
-  }
-  for(let i=1;i<=count;i++){
-    opts+='<option value="despues-'+i+'"'+(cur==="despues-"+i||cur==="despues"+i?' selected':'')+'>Después del párrafo '+i+'</option>';
-  }
-  return opts;
-}
-
 function linkify(escapedText){
-  escapedText = linkifyPub(escapedText);
   return escapedText.replace(REF_RE, (m, book, ch, v1, rngCh, rngV, listV) => {
     const canon = canonRef(book, ch, v1, rngCh, rngV, listV);
     return '<a class="ref" data-ref="' + esc(canon) + '" data-disp="' + esc(m) + '">' + m + "</a>";
@@ -753,18 +461,6 @@ function closePubPlayer(){
 }
 function playPubAudio(ref, fallbackTitle){
   if (!ref) return;
-  if (ref.url){
-    stopVerseAudio();
-    const seq = ++pubSeq;
-    pubbar.hidden = false;
-    document.body.classList.add("pubopen");
-    pubReady = false; pubControls(false); pubShowMsg("");
-    pbTitle.textContent = ref.title || fallbackTitle || "Audio";
-    pbCur.textContent = "0:00"; pbDur.textContent = ref.duration ? fmtTime(ref.duration) : "0:00";
-    pbSeek.max = ref.duration || 0; pbSeek.value = 0; pubIcon();
-    paud.src = ref.url; try{ paud.load(); }catch(e){} pubReady = true; pubControls(true); paud.play().catch(()=>{});
-    return;
-  }
   stopVerseAudio();            // coordinación: un solo audio a la vez
   const seq = ++pubSeq;
   pubbar.hidden = false;
@@ -1245,7 +941,7 @@ document.addEventListener("click", e => {
     showBar("edit", mark.getBoundingClientRect());
     return;
   }
-  const a = t.closest ? t.closest("a.ref[data-ref]") : null;
+  const a = t.closest ? t.closest("a.ref") : null;
   if (a){ e.preventDefault(); openVerse(a.dataset.ref, a.dataset.disp); return; }
   hideBar();
 });
@@ -1279,18 +975,6 @@ function bindScreen(id, title, route){
 }
 
 /* ================= Pantallas ================= */
-
-/* Panel: aplicar contenido publicado solo en este dispositivo (no toca notas/favoritos) */
-try{
-  const _panelOv = store.get("ar1_panel_published", null);
-  if (_panelOv && typeof _panelOv === "object"){
-    if (Array.isArray(_panelOv.weeks) && _panelOv.weeks.length) DATA.weeks = _panelOv.weeks;
-    if (Array.isArray(_panelOv.daily) && _panelOv.daily.length) DATA.daily = _panelOv.daily;
-    if (Array.isArray(_panelOv.illustrations) && _panelOv.illustrations.length) DATA.illustrations = _panelOv.illustrations;
-    if (Array.isArray(_panelOv.pensamientos) && _panelOv.pensamientos.length) DATA.pensamientos = _panelOv.pensamientos;
-  }
-}catch(e){}
-
 const W = DATA.week;
 let homeTab = store.get("ar1_tab", "entre");
 const TABS = {
@@ -1442,17 +1126,13 @@ function weeksListHTML(section, wi, icon, smallFn){
 
 /* Botones «Escuchar» del reproductor de publicaciones: solo aparecen
    cuando la semana trae la referencia de audio en data.js. */
-function guiaBtnHTML(wk, wi, label){
+function guiaBtnHTML(wk, wi){
   if (!wk.audioGuia) return "";
-  return '<button class="listenbtn" data-pubaudio="guia" data-wi="' + wi + '">' + ICO_HEADPHONES + "<span>" + esc(label || "Escuchar la guía (voz jw.org)") + "</span></button>";
+  return '<button class="listenbtn" data-pubaudio="guia" data-wi="' + wi + '">' + ICO_HEADPHONES + "<span>Escuchar la guía de esta semana</span></button>";
 }
 function atalayaBtnHTML(wk, wi){
   if (!wk.audioAtalaya) return "";
-  return '<button class="listenbtn" data-pubaudio="atalaya" data-wi="' + wi + '">' + ICO_HEADPHONES + "<span>Escuchar la Atalaya (voz jw.org)</span></button>";
-}
-function libroBtnHTML(wk, wi){
-  if (!wk.audioLibro) return "";
-  return '<button class="listenbtn" data-libroaudio="1" data-wi="' + wi + '">' + ICO_HEADPHONES + "<span>Escuchar el libro (voz jw.org)</span></button>";
+  return '<button class="listenbtn" data-pubaudio="atalaya" data-wi="' + wi + '">' + ICO_HEADPHONES + "<span>Escuchar el artículo</span></button>";
 }
 /* Semanas parciales: las secciones que una semana no trae en data.js
    muestran una nota sencilla, sin errores, con la lista de semanas. */
@@ -1460,7 +1140,7 @@ function sinContenidoHTML(section, wi, icon, title, smallFn){
   const wk = WEEKS[wi], id = section + wkSuffix(wi);
   return screenBar(id, title, wkRoute(section, wi)) +
     head(title, chips([wk.range])) +
-    (section === "estudio" ? libroBtnHTML(wk, wi) : (section !== "atalaya" ? guiaBtnHTML(wk, wi, "Escuchar la guía (voz jw.org)") : "")) +
+    (section !== "atalaya" ? guiaBtnHTML(wk, wi) : "") +
     '<div class="empty">Sin contenido para esta semana.</div>' +
     weeksListHTML(section, wi, icon, smallFn) +
     noteBox(id);
@@ -1469,15 +1149,13 @@ function tesorosHTML(wi){
   wi = resolveWi(wi);
   const wk = WEEKS[wi], t = wk.tesoros, p = wkPrefix(wi), id = "tesoros" + wkSuffix(wi);
   if (!t) return sinContenidoHTML("tesoros", wi, "📖", "Tesoros de la Biblia", w2 => w2.tesoros ? w2.tesoros.title : "Sin contenido");
-  const imgHtml = t.image ? oneImg(t.image, t.imageCaption, t.title) : "";
-  const devParts = String(t.development||"").split(/\n\n+/).filter(x=>x.trim()).map((chunk,i)=>blocks(chunk, p+"tesoros-dev"+i));
-  const devHtml = imgHtml ? insertImageAtPos(devParts, imgHtml, t.imagePos||"arriba") : devParts.join("");
   return screenBar(id, "Tesoros de la Biblia", wkRoute("tesoros", wi)) +
     head("Tesoros de la Biblia", chips([wk.range, "Lectura: " + t.reading, t.duration])) +
-    guiaBtnHTML(wk, wi, "Escuchar Tesoros (voz jw.org)") +
+    guiaBtnHTML(wk, wi) +
     "<h1 class=\"screen\" style=\"font-size:20px\">" + esc(t.title) + "</h1>" +
-    "<h2 class=\"sec\">Desarrollo</h2>" + devHtml +
-    linksHTML(t.links) + refsHTML(t.refs) +
+    (t.image ? oneImg(t.image, t.imageCaption, t.title) : "") +
+    (t.objective ? "<h2 class=\"sec\">Objetivo</h2>" + blocks(t.objective, p + "tesoros-obj") : "") +
+    "<h2 class=\"sec\">Desarrollo</h2>" + blocks(t.development, p + "tesoros-dev") +
     weeksListHTML("tesoros", wi, "📖", w2 => w2.tesoros ? w2.tesoros.title : "Sin contenido") +
     noteBox(id);
 }
@@ -1509,49 +1187,12 @@ else { /* El dispositivo marca una fecha anterior a todas las semanas. */
   WEEKS.forEach((w, i) => { if ((w.startDate || "") < (WEEKS[CUR].startDate || "")) CUR = i; });
   VISIBLE.push(CUR);
 }
-/* ===== Vista previa de administrador (solo sesión) =====
-   Permite al dueño/administrador ver una semana futura como lector.
-   Se guarda en sessionStorage: al cerrar la pestaña o volver a la
-   semana actual se borra. Sin vista previa activa, las semanas
-   futuras siguen ocultas para todos. */
-function adminPreviewGet(){
-  try{ const v = sessionStorage.getItem("ar1_admin_preview"); return v ? JSON.parse(v) : null; }catch(e){ return null; }
-}
-function adminPreviewActive(){ const p = adminPreviewGet(); return !!(p && typeof p.wi === "number" && p.wi >= 0 && p.wi < WEEKS.length); }
-function adminPreviewSet(wi, section){ try{ sessionStorage.setItem("ar1_admin_preview", JSON.stringify({wi: wi, section: section || "perlas", at: Date.now()})); }catch(e){} }
-function adminPreviewClear(){ try{ sessionStorage.removeItem("ar1_admin_preview"); }catch(e){} }
-function exitAdminPreview(){ adminPreviewClear(); location.hash = "#/"; }
-function adminPreviewBannerHTML(){
-  const p = adminPreviewGet(); if(!p || typeof p.wi !== "number") return "";
-  const wk = WEEKS[p.wi]; const range = wk ? (wk.range || "") : "";
-  const sec = p.section || "perlas";
-  const nav = [["perlas","Perlas"],["tesoros","Tesoros"],["vida","Vida"],["estudio","Estudio"],["discurso","Discurso"],["atalaya","Atalaya"]]
-    .map(x => '<button type="button" class="' + (sec===x[0] ? "on" : "") + '" data-admin-preview-go="' + x[0] + '">' + x[1] + '</button>').join("");
-  return '<div class="admin-preview-bar" role="region" aria-label="Vista previa de administrador">' +
-    '<div><strong>\u{1F441}️ Vista previa de administrador</strong><span>Semana del ' + esc(range) + '</span></div>' +
-    '<div class="admin-preview-nav">' + nav + '</div>' +
-    '<button type="button" class="admin-preview-back" data-admin-preview-exit="1">\u2190 Volver a semana actual</button></div>';
-}
-function startAdminPreview(section){
-  section = section || "perlas";
-  try{ panelSaveWeek(); }catch(e){}
-  try{ panelSaveDaily(); }catch(e){}
-  try{ panelSaveIll(); }catch(e){}
-  try{ panelSavePens(); }catch(e){}
-  // Aplicar en este dispositivo para que la vista previa sobreviva a una recarga
-  try{ store.set("ar1_panel_published", {weeks:WEEKS, daily:DATA.daily, illustrations:DATA.illustrations, pensamientos:DATA.pensamientos, when:Date.now()}); }catch(e){}
-  adminPreviewSet(panelWi, section);
-  location.hash = "#/" + section + "/" + panelWi;
-}
 /* Índice pedido por la ruta → índice mostrable: fuera de rango o semana
-   futura ⇒ la semana actual, salvo que la vista previa de administrador
-   esté activa para esa semana exacta. */
+   futura ⇒ la semana actual. Los índices visibles se respetan tal cual,
+   así los enlaces internos por índice siguen funcionando. */
 function resolveWi(wi){
   if (wi == null || isNaN(wi) || wi < 0 || wi >= WEEKS.length) return CUR;
-  if (wkVisible(WEEKS[wi])) return wi;
-  const p = adminPreviewGet();
-  if (p && p.wi === wi) return wi;
-  return CUR;
+  return wkVisible(WEEKS[wi]) ? wi : CUR;
 }
 function perlasHTML(wi){
   wi = resolveWi(wi);
@@ -1579,7 +1220,7 @@ function perlasHTML(wi){
   /* Párrafo de cierre de la semana, al final, en la misma tarjeta .pearl. */
   if (wk.perlasClosing) items += '<div class="pearl">' + blocks(wk.perlasClosing, base + "cierre") + "</div>";
   return screenBar("perlas","Busquemos perlas escondidas","#/perlas") +
-    head("Busquemos perlas escondidas", chips([wk.range, list.length + " perlas"])) + guiaBtnHTML(wk, wi, "Escuchar Perlas (voz jw.org)") + items +
+    head("Busquemos perlas escondidas", chips([wk.range, list.length + " perlas"])) + guiaBtnHTML(wk, wi) + items +
     weeksListHTML("perlas", wi, "💎", w2 => (w2.perlas ? w2.perlas.length : 0) + " perlas") +
     noteBox("perlas");
 }
@@ -1587,34 +1228,32 @@ function vidaHTML(wi){
   wi = resolveWi(wi);
   const wk = WEEKS[wi], v = wk.vida, p = wkPrefix(wi), id = "vida" + wkSuffix(wi);
   if (!v) return sinContenidoHTML("vida", wi, "👥", "Nuestra vida cristiana", w2 => w2.vida ? w2.vida.title : "Sin contenido");
-  const sections = v.sections||[];
-  const imgHtml = v.image ? oneImg(v.image, v.imageCaption, v.imageAlt || v.title) : "";
-  let pos = v.imagePos || null;
-  if(!pos && v.imageAfterSection!=null) pos = "despues-" + (v.imageAfterSection+1);
-  const parts = sections.map((s,i)=>"<h2 class=\"sec\">" + esc(s.label) + "</h2>" + blocks(s.text, p + "vida-" + i));
-  let body = "";
-  if(imgHtml && pos){
-    body = insertImageAtPos(parts, imgHtml, pos);
-  } else {
-    body = parts.join("");
-    if(imgHtml) body = imgHtml + body;
-  }
-  return screenBar(id, "Nuestra vida cristiana", wkRoute("vida", wi)) +
+  let h = screenBar(id, "Nuestra vida cristiana", wkRoute("vida", wi)) +
     head("Nuestra vida cristiana", chips([wk.range, v.subtitle, v.duration])) +
-    guiaBtnHTML(wk, wi, "Escuchar Vida cristiana (voz jw.org)") +
-    "<h1 class=\"screen\" style=\"font-size:20px\">" + esc(v.title) + "</h1>" +
-    body +
-    linksHTML(v.links) + refsHTML(v.refs) +
-    weeksListHTML("vida", wi, "👥", w2 => w2.vida ? w2.vida.title : "Sin contenido") + noteBox(id);
+    guiaBtnHTML(wk, wi) +
+    "<h1 class=\"screen\" style=\"font-size:20px\">" + esc(v.title) + "</h1>";
+  if (v.image && v.imageAfterSection == null) h += oneImg(v.image, v.imageCaption, v.imageAlt || v.title);
+  h += v.sections.map((s,i) => {
+    let sh = "<h2 class=\"sec\">" + esc(s.label) + "</h2>" + blocks(s.text, p + "vida-" + i);
+    if (v.image && v.imageAfterSection === i) sh += oneImg(v.image, v.imageCaption, v.imageAlt || v.title);
+    return sh;
+  }).join("");
+  return h + weeksListHTML("vida", wi, "👥", w2 => w2.vida ? w2.vida.title : "Sin contenido") + noteBox(id);
 }
 function estudioHTML(wi){
   wi = resolveWi(wi);
   const wk = WEEKS[wi], e0 = wk.estudio, p = wkPrefix(wi), id = "estudio" + wkSuffix(wi);
   if (!e0) return sinContenidoHTML("estudio", wi, "🎓", "Estudio bíblico de la congregación", w2 => w2.estudio ? w2.estudio.chapter : "Sin contenido");
-  const items = (e0.items||[]).map((it, i) => {
+  const items = e0.items.map((it, i) => {
     const key = it.n != null ? it.n : "x" + i;
     let h = "";
     if (it.group) h += "<h2 class=\"sec\">" + esc(it.group) + "</h2>";
+    if (it.adicional) {
+      h += '<div class="extrabox"><div class="k">Pregunta adicional</div>' +
+        '<div class="qline" style="margin-top:4px">' + linkify(esc(it.q)) + "</div>" +
+        (it.a ? blocks(it.a, p + "est-" + key + "-ad") : "") + "</div>";
+      return h;
+    }
     if (it.q) h += '<div class="qline">' + (it.n != null ? it.n + ". " : "") + linkify(esc(it.q)) + "</div>";
     if (it.extra) h += '<p class="blk" style="font-style:italic;color:var(--muted)">Investigue un poco más: ' + linkify(esc(it.extra)) + "</p>";
     if (it.image && !it.sub) h += imgHTML(it.image, it.q || e0.chapter);
@@ -1623,30 +1262,13 @@ function estudioHTML(wi){
       '<div class="qline">' + linkify(esc(s.q)) + "</div>" + blocks(s.a, p + "est-" + key + "-s" + j)).join("");
     if (it.image && it.sub) h += imgHTML(it.image, it.group || e0.chapter);
     return h;
-  });
-  const imgHtml = e0.image ? imgHTML(e0.image, e0.chapter) : "";
-  const pos = e0.imagePos || "arriba";
-  let itemsHtml = "";
-  if(imgHtml){
-    const pp = parseImagePos(pos);
-    if(pp.type==="arriba"){
-      itemsHtml = imgHtml + (e0.intro ? blocks(e0.intro, p + "est-intro") : "") + items.join("");
-    } else if(pp.type==="abajo"){
-      itemsHtml = (e0.intro ? blocks(e0.intro, p + "est-intro") : "") + items.join("") + imgHtml;
-    } else {
-      const idx = pp.type==="antes" ? Math.max(0, Math.min(items.length, pp.n-1)) : Math.max(0, Math.min(items.length, pp.n));
-      const arr = items.slice(); arr.splice(idx,0,imgHtml);
-      itemsHtml = (e0.intro ? blocks(e0.intro, p + "est-intro") : "") + arr.join("");
-    }
-  } else {
-    itemsHtml = (e0.intro ? blocks(e0.intro, p + "est-intro") : "") + items.join("");
-  }
+  }).join("");
   return screenBar(id, "Estudio bíblico de la congregación", wkRoute("estudio", wi)) +
     head("Estudio bíblico de la congregación", chips([wk.range, "Lectura: " + e0.reading])) +
-    libroBtnHTML(wk, wi) +
+    guiaBtnHTML(wk, wi) +
     "<h1 class=\"screen\" style=\"font-size:20px\">" + esc(e0.book) + " — " + esc(e0.chapter) + "</h1>" +
-    itemsHtml +
-    linksHTML(e0.links) + refsHTML(e0.refs) +
+    (e0.intro ? blocks(e0.intro, p + "est-intro") : "") +
+    (e0.image ? imgHTML(e0.image, e0.chapter) : "") + items +
     weeksListHTML("estudio", wi, "🎓", w2 => w2.estudio ? w2.estudio.chapter : "Sin contenido") +
     noteBox(id);
 }
@@ -1654,16 +1276,6 @@ function discursoHTML(wi){
   wi = resolveWi(wi);
   const wk = WEEKS[wi], d = wk.discurso, p = wkPrefix(wi), id = "discurso" + wkSuffix(wi);
   if (!d) return sinContenidoHTML("discurso", wi, "🎤", "Discurso público", w2 => (w2.discurso && w2.discurso.title) || "Sin contenido publicado");
-  const sinTitulo = !(d.title && String(d.title).trim());
-  if (sinTitulo){
-    return screenBar(id, "Discurso público", wkRoute("discurso", wi)) +
-      head("Discurso público", chips([wk.range])) +
-      guiaBtnHTML(wk, wi) +
-      '<div class="empty">El desarrollo de este discurso todavía no se ha publicado.<br>Cuando esté disponible, aparecerá aquí.</div>' +
-      (d.note ? '<div class="extrabox"><div class="k">Nota</div>' + blocks(d.note, p + "discurso-nota") + "</div>" : "") +
-      weeksListHTML("discurso", wi, "🎤", w2 => (w2.discurso && w2.discurso.title) || "Próximamente") +
-      noteBox(id);
-  }
   const kv = (label, val) => val ? '<div class="kvrow"><span class="kvl">' + label + '</span><span class="kvv">' + esc(val) + "</span></div>" : "";
   const rows = kv("Presidente", d.presidente || d.president) +
     kv("Canción", d.cancion || d.song) +
@@ -1680,7 +1292,7 @@ function discursoHTML(wi){
     (metaChips.length ? '<div class="meta">' + chips(metaChips) + "</div>" : "") +
     (d.textRef ? blocks("Texto bíblico: " + d.textRef, p + "discurso-ref") : "") +
     (d.note ? '<div class="extrabox"><div class="k">Nota</div>' + blocks(d.note, p + "discurso-nota") + "</div>" : "") +
-    weeksListHTML("discurso", wi, "🎤", w2 => (w2.discurso && w2.discurso.title) || "Próximamente") +
+    weeksListHTML("discurso", wi, "🎤", w2 => (w2.discurso && w2.discurso.title) || "Sin contenido publicado") +
     noteBox(id);
 }
 function atalayaHTML(wi){
@@ -1692,16 +1304,17 @@ function atalayaHTML(wi){
     if (p.heading) h += "<h2 class=\"sec\">" + esc(p.heading) + "</h2>";
     h += '<div class="qline">' + p.num + ". " + linkify(esc(p.q)) + "</div>";
     if (p.image) h += figHTML(p.image, p.imageCaption, p.imageAsterisk ? (p.q ? p.q + " " + p.imageAsterisk : p.imageAsterisk) : p.q);
-    h += blocks(p.a, bp + "ata-" + String(p.num).replace(/\s/g,"") + "-a");
+    h += blocks(p.a, bp + "ata-" + p.num.replace(/\s/g,"") + "-a");
     if (p.extraQ){
       h += '<div class="extrabox"><div class="k">Pregunta adicional</div>' +
         '<div class="qline" style="margin-top:4px">' + linkify(esc(p.extraQ)) + "</div>" +
-        blocks(p.extraA, bp + "ata-" + String(p.num).replace(/\s/g,"") + "-ea") + "</div>";
+        blocks(p.extraA, bp + "ata-" + p.num.replace(/\s/g,"") + "-ea") + "</div>";
     }
+    /* Segunda pregunta adicional (solo semanas que la traen en data.js). */
     if (p.extraQ2){
       h += '<div class="extrabox"><div class="k">Pregunta adicional</div>' +
         '<div class="qline" style="margin-top:4px">' + linkify(esc(p.extraQ2)) + "</div>" +
-        blocks(p.extraA2, bp + "ata-" + String(p.num).replace(/\s/g,"") + "-ea2") + "</div>";
+        blocks(p.extraA2, bp + "ata-" + p.num.replace(/\s/g,"") + "-ea2") + "</div>";
     }
     return h;
   }).join("");
@@ -1709,21 +1322,15 @@ function atalayaHTML(wi){
     head("Estudio de La Atalaya", chips([a0.dateLabel])) +
     "<h1 class=\"screen\" style=\"font-size:20px\">" + esc(a0.title) + "</h1>" +
     atalayaBtnHTML(wk, wi) +
-    blocks(a0.themeText, bp + "ata-tema") + (a0.image ? insertImageAtPos(a0.paragraphs.map(pp=>{let h="";if(pp.heading)h+="<h2 class=\"sec\">"+esc(pp.heading)+"</h2>";h+='<div class="qline">'+pp.num+". "+linkify(esc(pp.q))+"</div>";if(pp.image)h+=figHTML(pp.image,pp.imageCaption,pp.q);h+=blocks(pp.a,bp+"ata-"+String(pp.num).replace(/\s/g,"")+"-a");if(pp.extraQ)h+='<div class="extrabox"><div class="k">Pregunta adicional</div><div class="qline" style="margin-top:4px">'+linkify(esc(pp.extraQ))+"</div>"+blocks(pp.extraA,bp+"ata-"+String(pp.num).replace(/\s/g,"")+"-ea")+"</div>";return h;}), oneImg(a0.image,a0.imageCaption,a0.title), a0.imagePos||"arriba") : ps) +
-    linksHTML(a0.links) + refsHTML(a0.refs) +
+    blocks(a0.themeText, bp + "ata-tema") + ps +
     weeksListHTML("atalaya", wi, "📚", w2 => w2.atalaya ? w2.atalaya.title : "Sin contenido") +
     noteBox(id);
 }
 function textosHTML(){
-  const today = TODAY;
-  const hasToday = DATA.daily.some(d => d.date === today);
-  const btnHoy = hasToday ? '<button class="primary" data-go="#/texto/' + today + '" style="margin-bottom:12px">📅 Ir al texto de hoy</button>' : '';
-  const rows = DATA.daily.map(d => {
-    const isToday = d.date === today;
-    return '<button class="row" data-go="#/texto/' + d.date + '"' + (isToday ? ' style="background:#fbf7fd;border-left:4px solid var(--accent)"' : '') + '><span class="ric">📖</span><span>' +
-      esc(d.label) + (isToday ? ' <span class="tag penswk">Hoy</span>' : '') + "<small>" + esc(d.weekday) + " · " + esc(d.ref) + '</small></span><span class="arr">›</span></button>';
-  }).join("");
-  return head("Texto diario", chips([DATA.daily.length + " textos"])) + btnHoy + '<div class="card">' + rows + "</div>";
+  const rows = DATA.daily.map(d =>
+    '<button class="row" data-go="#/texto/' + d.date + '"><span class="ric">📖</span><span>' +
+    esc(d.label) + "<small>" + esc(d.weekday) + " · " + esc(d.ref) + '</small></span><span class="arr">›</span></button>').join("");
+  return head("Texto diario", chips([DATA.daily.length + " textos"])) + '<div class="card">' + rows + "</div>";
 }
 function textoHTML(d){
   const id = "texto-" + d.date;
@@ -1776,12 +1383,10 @@ function sugerenciasHTML(){
   const sugs = store.get("ar1_sugs", []);
   const list = sugs.length ? "<h2 class=\"sec\">Tus sugerencias guardadas</h2>" + sugs.map(s =>
     '<div class="extrabox">' + blocks(s.text, "sug-" + s.when) + "</div>").join("") : "";
-  const waBtn = SUPPORT_WHATSAPP_LINK ? '<a class="wabtn" id="sugWa" href="#" style="margin-top:10px">💬 Enviar por WhatsApp</a>' : '';
   return head("Sugerencias") +
-    "<p>¿Tienes una sugerencia para mejorar la app? Escríbela aquí; se guardará en este dispositivo. Si quieres que nos llegue, envíala también por WhatsApp.</p>" +
+    "<p>¿Tienes una sugerencia para mejorar la app? Escríbela aquí; se guardará en este dispositivo.</p>" +
     '<textarea class="inp" id="sugTa" rows="4" placeholder="Escribe tu sugerencia…"></textarea>' +
     '<div style="height:10px"></div><button class="primary" id="sugBtn">Guardar sugerencia</button>' +
-    waBtn +
     '<p id="sugOk" style="color:var(--accent);font-weight:700"></p>' + list;
 }
 function favoritosHTML(){
@@ -1794,20 +1399,9 @@ function ajustesHTML(){
   const cur = store.get("ar1_accent","purpura");
   const sw = Object.keys(ACCENTS).map(k =>
     '<button class="swatch' + (cur === k ? " on" : "") + '" data-accent="' + k + '"><span class="dot" style="background:' + ACCENTS[k].a + '"></span>' + ACCENTS[k].name + "</button>").join("");
-  const fz = store.get("ar1_fontsize","normal");
-  const fbtn = (k,label) => '<button class="' + (fz===k?"on":"") + '" data-fontsize="' + k + '">' + label + "</button>";
   return head("Ajustes") +
     "<h2 class=\"sec\">Color principal</h2><div class=\"swatches\">" + sw + "</div>" +
-    "<h2 class=\"sec\">Tamaño de letra</h2><div class=\"fontbtns\">" + fbtn("normal","Normal") + fbtn("grande","Grande") + fbtn("muygrande","Muy grande") + "</div>" +
-    "<h2 class=\"sec\">Tus datos</h2>" +
-    '<p style="color:var(--muted);font-size:14.5px;margin:0 0 10px">Tus favoritos, notas, subrayados y sugerencias se guardan solo en este dispositivo. Puedes guardar una copia o restaurarla en otro teléfono.</p>' +
-    '<button class="primary" id="expBtn" style="margin-bottom:10px">⬇️ Exportar mis datos</button>' +
-    '<button class="primary" id="impBtn" style="background:#fff;color:var(--accent);border:1.5px solid var(--accent);margin-bottom:6px">⬆️ Importar datos</button>' +
-    '<input type="file" id="impFile" accept="application/json,.json" style="display:none">' +
-    '<h2 class="sec">Para publicar contenido</h2>' +
-    '<p style="color:var(--muted);font-size:14.5px;margin:0 0 10px">Edita la semana, pega el texto de Dola o ChatGPT, guarda un borrador y exporta el archivo listo para publicar en el mismo enlace.</p>' +
-    '<button class="primary" id="panelBtn" style="margin-bottom:10px">🛠️ Abrir panel para publicar</button>' +
-    '<p id="datOk" style="color:var(--accent);font-weight:700;font-size:14px"></p>';
+    '<p style="color:var(--muted);font-size:14.5px;margin-top:18px">Tus favoritos, notas, subrayados y sugerencias se guardan solo en este dispositivo.</p>';
 }
 /* Pensamiento elegido en la galería para verlo destacado; null = el
    de la semana. Al tocar una tarjeta de la galería se muestra arriba. */
@@ -1833,881 +1427,14 @@ function apoyoHTML(){
   return h;
 }
 
-
-/* ================= Panel para publicar ================= */
-let panelWi = (typeof CUR !== "undefined" ? CUR : 0);
-let panelDailyIdx = 0;
-let panelIllIdx = 0;
-let panelPensIdx = 0;
-function panelStatus(msg){ const el=$("#panelStatus"); if(el) el.textContent=msg||""; }
-function panelWeek(){ return WEEKS[panelWi] || WEEKS[0]; }
-function panelEnsureWeekShape(w){
-  if(!w) return w;
-  w.tesoros = w.tesoros || {title:"",reading:"",duration:"",objective:"",development:"",image:"",imageCaption:""};
-  w.perlas = Array.isArray(w.perlas) ? w.perlas : [];
-  w.vida = w.vida || {title:"",subtitle:"",duration:"",sections:[],image:""};
-  w.vida.sections = Array.isArray(w.vida.sections) ? w.vida.sections : [];
-  w.estudio = w.estudio || {book:"",chapter:"",reading:"",intro:"",items:[],image:""};
-  w.estudio.items = Array.isArray(w.estudio.items) ? w.estudio.items : [];
-  w.discurso = w.discurso || {title:"",number:"",duration:"",textRef:"",note:""};
-  w.atalaya = w.atalaya || {dateLabel:"",title:"",themeText:"",paragraphs:[]};
-  w.atalaya.paragraphs = Array.isArray(w.atalaya.paragraphs) ? w.atalaya.paragraphs : [];
-  return w;
-}
-
-let panelTab = "tesoros";
-let panelStep = 0;
-const PANEL_STEPS = [
-  {key:"inicio", label:"Inicio"},
-  {key:"tesoros", label:"Tesoros"},
-  {key:"perlas", label:"Perlas"},
-  {key:"vida", label:"Vida"},
-  {key:"estudio", label:"Estudio"},
-  {key:"discurso", label:"Discurso"},
-  {key:"atalaya", label:"Atalaya"},
-  {key:"diario", label:"Texto diario"},
-  {key:"ilustracion", label:"Ilustración"},
-  {key:"pensamiento", label:"Pensamiento"},
-  {key:"final", label:"Publicar"}
-];
-function panelHTML(){
-  const opts = WEEKS.map((w,i)=>'<option value="'+i+'"'+(i===panelWi?' selected':'')+'>'+esc((w.range||('Semana '+(i+1)))+' · '+(w.startDate||''))+'</option>').join("");
-  const dailyOpts = (DATA.daily||[]).map((d,i)=>'<option value="'+i+'"'+(i===panelDailyIdx?' selected':'')+'>'+esc((d.date||'')+' · '+(d.ref||''))+'</option>').join("");
-  const illOpts = (DATA.illustrations||[]).map((x,i)=>'<option value="'+i+'">'+esc((x.num!=null?x.num:(i+1))+' — '+(x.title||'Sin título'))+'</option>').join("");
-  const pensOpts = (DATA.pensamientos||[]).slice().sort((a,b)=>(a.orden||0)-(b.orden||0)).map(p=>{ const idx=(DATA.pensamientos||[]).findIndex(x=>x.orden===p.orden); return '<option value="'+idx+'">'+esc((p.orden||'')+' — '+(p.tipo||'Pensamiento'))+'</option>'; }).join("");
-  const w0 = panelWeek();
-  function paraCount(txt){ if(!txt) return 3; const parts=String(txt).split(/\n\s*\n/).filter(x=>x.trim()); return Math.max(3, parts.length); }
-  function imgCard(prefix, label, count){
-    count = count || 3;
-    const w = panelWeek();
-    let curImg="", curPos="arriba";
-    try{
-      if(prefix==="tesoros"){ curImg=w.tesoros.image||""; curPos=w.tesoros.imagePos||"arriba"; count=paraCount(w.tesoros.development); }
-      else if(prefix==="vida"){ curImg=w.vida.image||""; curPos=w.vida.imagePos||(w.vida.imageAfterSection!=null?("despues-"+(w.vida.imageAfterSection+1)):"arriba"); count=Math.max(3,(w.vida.sections||[]).length||3); }
-      else if(prefix==="estudio"){ curImg=w.estudio.image||""; curPos=w.estudio.imagePos||"arriba"; count=Math.max(3,(w.estudio.items||[]).length||3); }
-      else if(prefix==="atalaya"){ curImg=w.atalaya.image||""; curPos=w.atalaya.imagePos||"arriba"; count=Math.max(3,(w.atalaya.paragraphs||[]).length||3); }
-    }catch(e){}
-    return '<div class="panelbox"><h3>'+label+'</h3>'+
-      '<label class="panellabel">Agregar imagen</label>'+
-      '<input type="file" accept="image/*" class="panelinput" id="pimg_file_'+prefix+'">'+
-      '<label class="panellabel">Dónde ponerla</label>'+
-      '<select class="panelselect" id="pimg_pos_'+prefix+'">'+imagePosOptionsHTML(count, curPos)+'</select>'+
-      '<p class="panelhint" id="pimg_status_'+prefix+'"></p>'+
-      (curImg ? '<img class="panel-img-prev" id="pimg_preview_'+prefix+'" src="'+esc(curImg)+'" alt="">' : '<img class="panel-img-prev" id="pimg_preview_'+prefix+'" style="display:none" alt="">')+
-      '<div class="panelrow"><button class="panelbtn" data-remove-img="'+prefix+'">🗑️ Quitar imagen</button></div>'+
-      '</div>';
-  }
-  const pct = Math.round(((panelStep+1)/PANEL_STEPS.length)*100);
-  return head("Panel para publicar") +
-  '<div class="wizard-progress"><div class="wizard-bar"><div class="wizard-fill" style="width:'+pct+'%"></div></div><div class="wizard-label" id="wizLabel">Paso '+(panelStep+1)+' de '+PANEL_STEPS.length+' · '+esc(PANEL_STEPS[panelStep].label)+'</div></div>' +
-  '<div style="font-size:13px;color:#555;margin:6px 2px"><span class="panel-date-badge">📅 Semana: </span> <a href="#" id="panelWeekToggle" style="color:#3d6f9f">Cambiar</a></div>' +
-  '<div id="panelWeekBox" style="display:none"><div class="panel-easy-card"><h3>Semana a editar</h3><label class="panellabel">Elige una semana</label><select class="panelselect" id="panelWeekSelect">'+opts+'</select><div class="panelrow"><button class="panelbtn" id="panelNewWeek">➕ Nueva semana</button><button class="panelbtn" id="panelPreviewWeek">👁️ Vista previa como lector</button></div><label class="panellabel">Rango</label><input class="panelinput" id="pw_range" placeholder="30 de noviembre al 6 de diciembre de 2026"><div class="panelrow"><div style="flex:1;min-width:130px"><label class="panellabel">Fecha inicio</label><input class="panelinput" id="pw_start" type="date"></div><div style="flex:1;min-width:130px"><label class="panellabel">Fecha fin</label><input class="panelinput" id="pw_end" type="date"></div></div></div></div>' +
-  // PASO 0 INICIO - solo pegar
-  '<div class="wizard-step'+(panelStep===0?' on':'')+'" data-wstep="0"><div class="panel-easy-card panel-master"><h3>📋 Pegar toda la semana</h3><p class="panelhint">Pega aquí todo lo que preparaste con Dola IA o ChatGPT y toca Separar. El panel lo separa solo.</p><textarea class="paneltextarea big" id="paste_master" placeholder="Pega aquí todo el material de la semana…"></textarea><div class="panelrow"><button class="panelbtn primary" id="panelMasterBtn">✨ Separar automáticamente</button></div><div id="panelChecklist" class="panel-check" style="display:none"></div><p class="panelstatus" id="panelStatus"></p></div></div>' +
-  // PASO TESOROS
-  '<div class="wizard-step'+(panelStep===1?' on':'')+'" data-wstep="1"><div class="panel-easy-card"><h3>📖 Tesoros de la Biblia</h3><label class="panellabel">Título</label><input class="panelinput" id="pt_title"><label class="panellabel">Lectura</label><input class="panelinput" id="pt_reading"><label class="panellabel">Duración</label><input class="panelinput" id="pt_duration"><label class="panellabel">Desarrollo (por párrafos)</label><textarea class="paneltextarea big" id="pt_development"></textarea><div id="pt_links"></div><div id="pt_refs"></div></div>' + imgCard("tesoros","Imagen de Tesoros", 5) + '</div>' +
-  // PERLAS
-  '<div class="wizard-step'+(panelStep===2?' on':'')+'" data-wstep="2"><div class="panel-easy-card"><h3>💎 Busquemos perlas escondidas</h3><div id="panelPerlasList"></div><div class="panelrow"><button class="panelbtn" id="panelAddPerla">➕ Agregar perla</button></div><div id="perlas_links"></div><div id="perlas_refs"></div></div></div>' +
-  // VIDA
-  '<div class="wizard-step'+(panelStep===3?' on':'')+'" data-wstep="3"><div class="panel-easy-card"><h3>👥 Nuestra vida cristiana</h3><label class="panellabel">Título</label><input class="panelinput" id="pv_title"><label class="panellabel">Subtítulo</label><input class="panelinput" id="pv_subtitle"><label class="panellabel">Duración</label><input class="panelinput" id="pv_duration"><div id="panelVidaList"></div><div class="panelrow"><button class="panelbtn" id="panelAddVida">➕ Agregar parte</button></div><div id="pv_links"></div><div id="pv_refs"></div></div>' + imgCard("vida","Imagen de Vida", 6) + '</div>' +
-  // ESTUDIO
-  '<div class="wizard-step'+(panelStep===4?' on':'')+'" data-wstep="4"><div class="panel-easy-card"><h3>🎓 Estudio bíblico</h3><label class="panellabel">Libro</label><input class="panelinput" id="pe_book"><label class="panellabel">Capítulo / tema</label><input class="panelinput" id="pe_chapter"><label class="panellabel">Lectura</label><input class="panelinput" id="pe_reading"><label class="panellabel">Introducción</label><textarea class="paneltextarea big" id="pe_intro"></textarea><div id="panelEstudioList"></div><div class="panelrow"><button class="panelbtn" id="panelAddEstudio">➕ Agregar pregunta</button></div><div id="pe_links"></div><div id="pe_refs"></div></div>' + imgCard("estudio","Imagen de Estudio", 8) + '</div>' +
-  // DISCURSO
-  '<div class="wizard-step'+(panelStep===5?' on':'')+'" data-wstep="5"><div class="panel-easy-card"><h3>🎤 Discurso público</h3><label class="panellabel">Título</label><input class="panelinput" id="pd_title"><div class="panelrow"><div style="flex:1;min-width:110px"><label class="panellabel">Número</label><input class="panelinput" id="pd_number"></div><div style="flex:1;min-width:110px"><label class="panellabel">Duración</label><input class="panelinput" id="pd_duration"></div></div><label class="panellabel">Texto base</label><input class="panelinput" id="pd_textRef"><label class="panellabel">Nota</label><textarea class="paneltextarea" id="pd_note"></textarea><div id="pd_links"></div><div id="pd_refs"></div></div></div>' +
-  // ATALAYA
-  '<div class="wizard-step'+(panelStep===6?' on':'')+'" data-wstep="6"><div class="panel-easy-card"><h3>📚 Estudio de La Atalaya</h3><label class="panellabel">Fecha</label><input class="panelinput" id="pa_dateLabel"><label class="panellabel">Título</label><input class="panelinput" id="pa_title"><label class="panellabel">Texto tema</label><input class="panelinput" id="pa_themeText"><div id="panelAtalayaList"></div><div class="panelrow"><button class="panelbtn" id="panelAddAtalaya">➕ Agregar párrafo</button></div><div id="pa_links"></div><div id="pa_refs"></div></div>' + imgCard("atalaya","Imagen de Atalaya", 10) + '</div>' +
-  // TEXTO DIARIO
-  '<div class="wizard-step'+(panelStep===7?' on':'')+'" data-wstep="7"><div class="panel-easy-card"><h3>📆 Texto diario</h3><label class="panellabel">Elige un día</label><select class="panelselect" id="panelDailySelect">'+dailyOpts+'</select><div class="panelrow"><button class="panelbtn" id="panelNewDaily">➕ Nuevo día</button></div><label class="panellabel">Fecha (AAAA-MM-DD)</label><input class="panelinput" id="pdaily_date" type="date"><label class="panellabel">Etiqueta</label><input class="panelinput" id="pdaily_label"><label class="panellabel">Día de la semana</label><input class="panelinput" id="pdaily_weekday"><label class="panellabel">Referencia</label><input class="panelinput" id="pdaily_ref"><label class="panellabel">Versículo</label><textarea class="paneltextarea" id="pdaily_verse"></textarea><label class="panellabel">Comentario</label><textarea class="paneltextarea" id="pdaily_comment"></textarea><label class="panellabel">Ejemplo</label><textarea class="paneltextarea" id="pdaily_example"></textarea><label class="panellabel">Lecciones</label><textarea class="paneltextarea" id="pdaily_lessons"></textarea><label class="panellabel">Enlace oficial</label><input class="panelinput" id="pdaily_link"></div></div>' +
-  // ILUSTRACION
-  '<div class="wizard-step'+(panelStep===8?' on':'')+'" data-wstep="8"><div class="panel-easy-card"><h3>🖼️ Ilustración</h3><label class="panellabel">Elige una ilustración</label><select class="panelselect" id="panelIllSelect">'+illOpts+'</select><div class="panelrow"><button class="panelbtn" id="panelNewIll">➕ Nueva ilustración</button><button class="panelbtn" id="panelViewIll">👁️ Ver ilustraciones</button></div><label class="panellabel">Número</label><input class="panelinput" id="pill_num" type="number"><label class="panellabel">Título</label><input class="panelinput" id="pill_title"><label class="panellabel">Texto bíblico</label><input class="panelinput" id="pill_bibleText"><label class="panellabel">Enseñanza</label><textarea class="paneltextarea" id="pill_teaching"></textarea><label class="panellabel">Ejemplo</label><textarea class="paneltextarea" id="pill_example"></textarea><label class="panellabel">Explicación</label><textarea class="paneltextarea" id="pill_explanation"></textarea><label class="panellabel">Aplicación</label><textarea class="paneltextarea" id="pill_application"></textarea><label class="panellabel">Imagen (ruta)</label><input class="panelinput" id="pill_imgSrc"><label class="panellabel">Texto alternativo</label><input class="panelinput" id="pill_imgAlt"></div></div>' +
-  // PENSAMIENTO
-  '<div class="wizard-step'+(panelStep===9?' on':'')+'" data-wstep="9"><div class="panel-easy-card"><h3>💭 Pensamiento para meditar</h3><label class="panellabel">Elige un pensamiento</label><select class="panelselect" id="panelPensSelect">'+pensOpts+'</select><div class="panelrow"><button class="panelbtn" id="panelNewPens">➕ Nuevo pensamiento</button><button class="panelbtn" id="panelViewPens">👁️ Ver pensamientos</button></div><label class="panellabel">Orden</label><input class="panelinput" id="ppens_orden" type="number"><label class="panellabel">Tipo</label><input class="panelinput" id="ppens_tipo"><label class="panellabel">Referencia</label><input class="panelinput" id="ppens_referencia"><label class="panellabel">Texto</label><textarea class="paneltextarea big" id="ppens_texto"></textarea><label class="panellabel">Descripción</label><textarea class="paneltextarea" id="ppens_descripcion"></textarea><label class="panellabel">Imagen (ruta, opcional)</label><input class="panelinput" id="ppens_image"></div></div>' +
-  // FINAL
-  '<div class="wizard-step'+(panelStep===10?' on':'')+'" data-wstep="10"><div class="panel-easy-card"><h3>✅ Todo listo para publicar</h3><p class="panelhint">Revisa la lista. Cuando todo esté en verde, guarda y publica en el mismo enlace.</p><div id="panelChecklistFinal" class="panel-check"></div><div class="panelrow"><button class="panelbtn" id="panelSaveDraft">💾 Guardar borrador</button><button class="panelbtn" id="panelLoadDraft">📂 Cargar borrador</button></div><div class="panelrow"><button class="panelbtn primary" id="panelApplyLocal">✅ Aplicar en este dispositivo</button><button class="panelbtn" id="panelExport">⬇️ Publicar en el mismo enlace (Exportar data.js)</button></div><div class="panelrow"><button class="panelbtn primary" id="panelAdminPreview">👁️ Vista previa como lector</button></div><p class="panelhint">Abre la semana seleccionada como la verán los lectores. Al tocar “Volver a semana actual” regresas automáticamente a la semana de hoy.</p><div class="panelrow"><button class="panelbtn" id="panelWhatsApp">💬 Pedir publicación por WhatsApp</button><button class="panelbtn warn" id="panelClearLocal">🧹 Quitar cambios locales</button></div><div class="panelrow"><button class="panelbtn warn" id="panelDeleteDraft">🗑️ Borrar borrador guardado</button><button class="panelbtn warn" id="panelDeleteWeek">🗑️ Borrar esta semana</button></div></div></div>' +
-  '<div class="wizard-nav"><button class="panelbtn" id="wizPrev">← Anterior</button><button class="panelbtn primary" id="wizNext">Siguiente →</button></div>';
-}
-function panelWizardGo(step){
-  panelSaveWeek(); try{panelSaveDaily();}catch(e){} try{panelSaveIll();}catch(e){} try{panelSavePens();}catch(e){}
-  panelStep = Math.max(0, Math.min(PANEL_STEPS.length-1, step));
-  app.querySelectorAll("[data-wstep]").forEach(d=>d.classList.toggle("on", parseInt(d.dataset.wstep,10)===panelStep));
-  const label=$("#wizLabel"); if(label) label.textContent="Paso "+(panelStep+1)+" de "+PANEL_STEPS.length+" · "+PANEL_STEPS[panelStep].label;
-  const fill=document.querySelector(".wizard-fill"); if(fill) fill.style.width=Math.round(((panelStep+1)/PANEL_STEPS.length)*100)+"%";
-  const prev=$("#wizPrev"), next=$("#wizNext");
-  if(prev) prev.style.display = panelStep===0 ? "none" : "";
-  if(next){
-    if(panelStep===0){
-      // En Paso 1, Siguiente solo aparece despues de separar
-      const box=$("#panelChecklist");
-      next.style.display = (box && box.style.display!=="none" && box.innerHTML.trim()) ? "" : "none";
-    } else {
-      next.style.display="";
-      next.textContent = panelStep===PANEL_STEPS.length-1 ? "✓ Terminar" : "Siguiente →";
-    }
-  }
-  if(typeof panelRefreshChecklist==='function') panelRefreshChecklist();
-  window.scrollTo(0,0);
-}
-
-function panelSetVal(id, v){ const el=$(id); if(el) el.value = v==null?"":v; }
-function panelGetVal(id){ const el=$(id); return el ? el.value : ""; }
-function panelLoadWeek(){
-  const w = panelEnsureWeekShape(panelWeek());
-  panelSetVal("#pw_range", w.range); panelSetVal("#pw_start", w.startDate); panelSetVal("#pw_end", w.endDate);
-  panelSetVal("#pt_title", w.tesoros.title); panelSetVal("#pt_reading", w.tesoros.reading); panelSetVal("#pt_duration", w.tesoros.duration); panelSetVal("#pt_development", w.tesoros.development);
-  panelSetVal("#pv_title", w.vida.title); panelSetVal("#pv_subtitle", w.vida.subtitle); panelSetVal("#pv_duration", w.vida.duration);
-  panelSetVal("#pe_book", w.estudio.book); panelSetVal("#pe_chapter", w.estudio.chapter); panelSetVal("#pe_reading", w.estudio.reading); panelSetVal("#pe_intro", w.estudio.intro||"");
-  panelSetVal("#pd_title", w.discurso.title); panelSetVal("#pd_number", w.discurso.number); panelSetVal("#pd_duration", w.discurso.duration); panelSetVal("#pd_textRef", w.discurso.textRef); panelSetVal("#pd_note", w.discurso.note);
-  panelSetVal("#pa_dateLabel", w.atalaya.dateLabel); panelSetVal("#pa_title", w.atalaya.title); panelSetVal("#pa_themeText", w.atalaya.themeText);
-  panelRenderPerlas(); panelRenderVida(); panelRenderEstudio(); panelRenderAtalaya(); panelUpdateDateBadges(); if(typeof panelRefreshChecklist==='function') panelRefreshChecklist();
-}
-function panelSaveWeek(){
-  const w = panelEnsureWeekShape(panelWeek());
-  w.range = panelGetVal("#pw_range").trim(); w.startDate = panelGetVal("#pw_start"); w.endDate = panelGetVal("#pw_end");
-  w.tesoros.title = panelGetVal("#pt_title").trim(); w.tesoros.reading = panelGetVal("#pt_reading").trim(); w.tesoros.duration = panelGetVal("#pt_duration").trim(); w.tesoros.development = panelGetVal("#pt_development");
-  w.vida.title = panelGetVal("#pv_title").trim(); w.vida.subtitle = panelGetVal("#pv_subtitle").trim(); w.vida.duration = panelGetVal("#pv_duration").trim();
-  w.estudio.book = panelGetVal("#pe_book").trim(); w.estudio.chapter = panelGetVal("#pe_chapter").trim(); w.estudio.reading = panelGetVal("#pe_reading").trim(); w.estudio.intro = panelGetVal("#pe_intro");
-  w.discurso.title = panelGetVal("#pd_title").trim(); w.discurso.number = panelGetVal("#pd_number").trim(); w.discurso.duration = panelGetVal("#pd_duration").trim(); w.discurso.textRef = panelGetVal("#pd_textRef").trim(); w.discurso.note = panelGetVal("#pd_note");
-  w.atalaya.dateLabel = panelGetVal("#pa_dateLabel").trim(); w.atalaya.title = panelGetVal("#pa_title").trim(); w.atalaya.themeText = panelGetVal("#pa_themeText").trim();
-  // perlas
-  const pl=[]; app.querySelectorAll("[data-panel-perla]").forEach((el,i)=>{ const ref=el.querySelector(".pp_ref").value.trim(); const com=el.querySelector(".pp_com").value; const sum=el.querySelector(".pp_sum").checked; if(ref||com) pl.push({ref:ref,comment:com,summary:!!sum}); });
-  w.perlas = pl;
-  const vl=[]; app.querySelectorAll("[data-panel-vida]").forEach(el=>{ const lab=el.querySelector(".pv_lab").value.trim(); const txt=el.querySelector(".pv_txt").value; if(lab||txt) vl.push({label:lab,text:txt}); });
-  w.vida.sections = vl;
-  const elist=[]; app.querySelectorAll("[data-panel-estudio]").forEach(el=>{ const n=el.querySelector(".pe_n").value.trim(); const q=el.querySelector(".pe_q").value; const a=el.querySelector(".pe_a").value; const ex=el.querySelector(".pe_ex").value; if(q||a) elist.push({n:n?parseInt(n,10)||n:n,q:q,a:a,extra:ex}); });
-  w.estudio.items = elist;
-  const alist=[]; app.querySelectorAll("[data-panel-atalaya]").forEach(el=>{ const num=el.querySelector(".pa_num").value.trim(); const q=el.querySelector(".pa_q").value; const a=el.querySelector(".pa_a").value; const eq=el.querySelector(".pa_eq").value; const ea=el.querySelector(".pa_ea").value; if(q||a) alist.push({num:num?parseInt(num,10)||num:num,q:q,a:a,extraQ:eq,extraA:ea}); });
-  w.atalaya.paragraphs = alist;
-  DATA.weeks = WEEKS;
-  return w;
-}
-function panelSaveDaily(){
-  const d = (DATA.daily||[])[panelDailyIdx]; if(!d) return;
-  d.date = panelGetVal("#pdaily_date"); d.label = panelGetVal("#pdaily_label").trim(); d.weekday = panelGetVal("#pdaily_weekday").trim(); d.ref = panelGetVal("#pdaily_ref").trim(); d.verse = panelGetVal("#pdaily_verse"); d.comment = panelGetVal("#pdaily_comment"); d.example = panelGetVal("#pdaily_example"); d.lessons = panelGetVal("#pdaily_lessons"); d.link = panelGetVal("#pdaily_link").trim();
-}
-function panelLoadDaily(){
-  const d = (DATA.daily||[])[panelDailyIdx] || {};
-  panelSetVal("#pdaily_date", d.date); panelSetVal("#pdaily_label", d.label); panelSetVal("#pdaily_weekday", d.weekday); panelSetVal("#pdaily_ref", d.ref); panelSetVal("#pdaily_verse", d.verse); panelSetVal("#pdaily_comment", d.comment); panelSetVal("#pdaily_example", d.example); panelSetVal("#pdaily_lessons", d.lessons); panelSetVal("#pdaily_link", d.link);
-}
-function panelRenderPerlas(){
-  const w=panelEnsureWeekShape(panelWeek()); const box=$("#panelPerlasList"); if(!box) return;
-  box.innerHTML = (w.perlas||[]).map((p,i)=>'<div class="panelitem" data-panel-perla="'+i+'"><button class="del" data-del-perla="'+i+'">Quitar</button><label class="panellabel">Referencia</label><input class="panelinput pp_ref" value="'+esc(p.ref||'')+'"><label class="panellabel">Comentario</label><textarea class="paneltextarea pp_com">'+esc(p.comment||'')+'</textarea><label style="font-size:14px"><input type="checkbox" class="pp_sum"'+(p.summary?' checked':'')+'> Resumen</label></div>').join("") || '<p class="panelhint">Sin perlas todavía. Agrega una.</p>';
-  box.querySelectorAll("[data-del-perla]").forEach(b=>b.addEventListener("click",()=>{ panelSaveWeek(); w.perlas.splice(parseInt(b.dataset.delPerla,10),1); panelRenderPerlas(); }));
-}
-function panelRenderVida(){
-  const w=panelEnsureWeekShape(panelWeek()); const box=$("#panelVidaList"); if(!box) return;
-  box.innerHTML = (w.vida.sections||[]).map((s,i)=>'<div class="panelitem" data-panel-vida="'+i+'"><button class="del" data-del-vida="'+i+'">Quitar</button><label class="panellabel">Etiqueta</label><input class="panelinput pv_lab" value="'+esc(s.label||'')+'"><label class="panellabel">Texto</label><textarea class="paneltextarea pv_txt">'+esc(s.text||'')+'</textarea></div>').join("") || '<p class="panelhint">Sin partes todavía.</p>';
-  box.querySelectorAll("[data-del-vida]").forEach(b=>b.addEventListener("click",()=>{ panelSaveWeek(); w.vida.sections.splice(parseInt(b.dataset.delVida,10),1); panelRenderVida(); }));
-}
-function panelRenderEstudio(){
-  const w=panelEnsureWeekShape(panelWeek()); const box=$("#panelEstudioList"); if(!box) return;
-  box.innerHTML = (w.estudio.items||[]).map((it,i)=>'<div class="panelitem" data-panel-estudio="'+i+'"><button class="del" data-del-estudio="'+i+'">Quitar</button><label class="panellabel">Número</label><input class="panelinput pe_n" value="'+esc(it.n==null?'':it.n)+'"><label class="panellabel">Pregunta</label><textarea class="paneltextarea pe_q">'+esc(it.q||'')+'</textarea><label class="panellabel">Respuesta / desarrollo</label><textarea class="paneltextarea pe_a">'+esc(it.a||'')+'</textarea><label class="panellabel">Extra</label><textarea class="paneltextarea pe_ex">'+esc(it.extra||'')+'</textarea></div>').join("") || '<p class="panelhint">Sin preguntas todavía.</p>';
-  box.querySelectorAll("[data-del-estudio]").forEach(b=>b.addEventListener("click",()=>{ panelSaveWeek(); w.estudio.items.splice(parseInt(b.dataset.delEstudio,10),1); panelRenderEstudio(); }));
-}
-function panelRenderAtalaya(){
-  const w=panelEnsureWeekShape(panelWeek()); const box=$("#panelAtalayaList"); if(!box) return;
-  box.innerHTML = (w.atalaya.paragraphs||[]).map((p,i)=>'<div class="panelitem" data-panel-atalaya="'+i+'"><button class="del" data-del-atalaya="'+i+'">Quitar</button><label class="panellabel">Párrafo</label><input class="panelinput pa_num" value="'+esc(p.num==null?'':p.num)+'"><label class="panellabel">Pregunta</label><textarea class="paneltextarea pa_q">'+esc(p.q||'')+'</textarea><label class="panellabel">Respuesta</label><textarea class="paneltextarea pa_a">'+esc(p.a||'')+'</textarea><label class="panellabel">Pregunta extra</label><textarea class="paneltextarea pa_eq">'+esc(p.extraQ||'')+'</textarea><label class="panellabel">Respuesta extra</label><textarea class="paneltextarea pa_ea">'+esc(p.extraA||'')+'</textarea></div>').join("") || '<p class="panelhint">Sin párrafos todavía.</p>';
-  box.querySelectorAll("[data-del-atalaya]").forEach(b=>b.addEventListener("click",()=>{ panelSaveWeek(); w.atalaya.paragraphs.splice(parseInt(b.dataset.delAtalaya,10),1); panelRenderAtalaya(); }));
-}
-
-function panelIllOptions(){
-  const sel=$("#panelIllSelect"); if(!sel) return;
-  sel.innerHTML = (DATA.illustrations||[]).map((x,i)=>'<option value="'+i+'"'+(i===panelIllIdx?' selected':'')+'>'+esc((x.num!=null?x.num:(i+1))+' — '+(x.title||'Sin título'))+'</option>').join("");
-}
-function panelPensOptions(){
-  const sel=$("#panelPensSelect"); if(!sel) return;
-  const arr=(DATA.pensamientos||[]).slice().sort((a,b)=>(a.orden||0)-(b.orden||0));
-  // keep original index mapping via orden lookup
-  sel.innerHTML = arr.map(p=>{ const idx=(DATA.pensamientos||[]).findIndex(x=>x.orden===p.orden); return '<option value="'+idx+'"'+(idx===panelPensIdx?' selected':'')+'>'+esc((p.orden||'')+' — '+(p.tipo||'Pensamiento'))+'</option>'; }).join("");
-}
-function panelLoadIll(){
-  panelIllOptions();
-  const x=(DATA.illustrations||[])[panelIllIdx]||{};
-  panelSetVal("#pill_num", x.num); panelSetVal("#pill_title", x.title); panelSetVal("#pill_bibleText", x.bibleText); panelSetVal("#pill_teaching", x.teaching); panelSetVal("#pill_example", x.example); panelSetVal("#pill_explanation", x.explanation); panelSetVal("#pill_application", x.application);
-  const img=(x.images&&x.images[0])||{};
-  panelSetVal("#pill_imgSrc", img.src); panelSetVal("#pill_imgAlt", img.alt);
-}
-function panelSaveIll(){
-  const x=(DATA.illustrations||[])[panelIllIdx]; if(!x) return;
-  x.num = panelGetVal("#pill_num") ? parseInt(panelGetVal("#pill_num"),10) : x.num;
-  x.title = panelGetVal("#pill_title").trim(); x.bibleText = panelGetVal("#pill_bibleText").trim(); x.teaching = panelGetVal("#pill_teaching"); x.example = panelGetVal("#pill_example"); x.explanation = panelGetVal("#pill_explanation"); x.application = panelGetVal("#pill_application");
-  const src=panelGetVal("#pill_imgSrc").trim(); const alt=panelGetVal("#pill_imgAlt");
-  if(src){ x.images=[{src:src, alt:alt}]; }
-}
-function panelLoadPens(){
-  panelPensOptions();
-  const x=(DATA.pensamientos||[])[panelPensIdx]||{};
-  panelSetVal("#ppens_orden", x.orden); panelSetVal("#ppens_tipo", x.tipo); panelSetVal("#ppens_referencia", x.referencia); panelSetVal("#ppens_texto", x.texto); panelSetVal("#ppens_descripcion", x.descripcion); panelSetVal("#ppens_image", x.image);
-}
-function panelSavePens(){
-  const x=(DATA.pensamientos||[])[panelPensIdx]; if(!x) return;
-  x.orden = panelGetVal("#ppens_orden") ? parseInt(panelGetVal("#ppens_orden"),10) : x.orden;
-  x.tipo = panelGetVal("#ppens_tipo").trim(); x.referencia = panelGetVal("#ppens_referencia").trim(); x.texto = panelGetVal("#ppens_texto"); x.descripcion = panelGetVal("#ppens_descripcion"); x.image = panelGetVal("#ppens_image").trim() || null;
-}
-
-function panelAutoFill(){
-  const txt = panelGetVal("#panelPaste"); if(!txt.trim()){ panelStatus("Pega primero el texto de Dola o ChatGPT."); return; }
-  const w = panelEnsureWeekShape(panelWeek());
-  const low = txt.toLowerCase();
-  function sectionAfter(keyword){
-    const idx = low.indexOf(keyword);
-    if(idx===-1) return "";
-    const rest = txt.slice(idx+keyword.length);
-    const stops = ["tesoros de la biblia","busquemos perlas","nuestra vida cristiana","seamos mejores maestros","estudio bíblico","estudio biblico","discurso público","discurso publico","estudio de la atalaya","atalaya","texto diario"];
-    let end = rest.length;
-    const rlow = rest.toLowerCase();
-    stops.forEach(s=>{ if(s===keyword) return; const j=rlow.indexOf(s); if(j>5 && j<end) end=j; });
-    return rest.slice(0,end).trim();
-  }
-  let filled=0;
-  const tes = sectionAfter("tesoros de la biblia") || sectionAfter("tesoros");
-  if(tes){ w.tesoros.development = tes; const first = tes.split("\n").map(x=>x.trim()).find(x=>x.length>3 && x.length<140); if(first && !w.tesoros.title) w.tesoros.title = first.replace(/^[^:]*:\s*/,""); filled++; }
-  const per = sectionAfter("busquemos perlas") || sectionAfter("perlas");
-  if(per){
-    const refRe = /(Génesis|Éxodo|Levítico|Números|Deuteronomio|Josué|Jueces|Rut|1 Samuel|2 Samuel|1 Reyes|2 Reyes|1 Crónicas|2 Crónicas|Esdras|Nehemías|Ester|Job|Salmo|Salmos|Proverbios|Eclesiastés|Cantares|Isaías|Jeremías|Lamentaciones|Ezequiel|Daniel|Oseas|Joel|Amós|Abdías|Jonás|Miqueas|Nahúm|Habacuc|Sofonías|Hageo|Zacarías|Malaquías|Mateo|Marcos|Lucas|Juan|Hechos|Romanos|1 Corintios|2 Corintios|Gálatas|Efesios|Filipenses|Colosenses|1 Tesalonicenses|2 Tesalonicenses|1 Timoteo|2 Timoteo|Tito|Filemón|Hebreos|Santiago|1 Pedro|2 Pedro|1 Juan|2 Juan|3 Juan|Judas|Apocalipsis)\s+\d+:\d+(?:[-–]\d+)?/g;
-    const matches=[...per.matchAll(refRe)];
-    if(matches.length){
-      const arr=[]; matches.forEach((m,i)=>{ const start=m.index; const end=(i+1<matches.length?matches[i+1].index:per.length); const comment=per.slice(start+m[0].length,end).trim(); arr.push({ref:m[0],comment:comment,summary:false}); });
-      w.perlas=arr; filled++;
-    } else { w.perlas.push({ref:"",comment:per,summary:false}); filled++; }
-  }
-  const vidaSec = sectionAfter("vida cristiana") || sectionAfter("seamos mejores maestros");
-  if(vidaSec){ if(!w.vida.sections.length) w.vida.sections.push({label:"",text:vidaSec}); else w.vida.sections[0].text=vidaSec; filled++; }
-  const est = sectionAfter("estudio bíblico") || sectionAfter("estudio biblico");
-  if(est){ if(!w.estudio.items.length) w.estudio.items.push({n:1,q:"",a:est,extra:""}); else w.estudio.items[0].a=est; filled++; }
-  const dis = sectionAfter("discurso público") || sectionAfter("discurso publico");
-  if(dis){ w.discurso.note = dis; const first=dis.split("\n").map(x=>x.trim()).find(x=>x.length>3&&x.length<140); if(first&&!w.discurso.title) w.discurso.title=first; filled++; }
-  const ata = sectionAfter("estudio de la atalaya") || sectionAfter("atalaya");
-  if(ata){ if(!w.atalaya.paragraphs.length) w.atalaya.paragraphs.push({num:1,q:"",a:ata,extraQ:"",extraA:""}); else w.atalaya.paragraphs[0].a=ata; const first=ata.split("\n").map(x=>x.trim()).find(x=>x.length>3&&x.length<140); if(first&&!w.atalaya.title) w.atalaya.title=first; filled++; }
-  const illSec = sectionAfter("ilustración") || sectionAfter("ilustracion");
-  if(illSec){ const x=(DATA.illustrations||[])[panelIllIdx]; if(x){ x.example = illSec; const first=illSec.split("\n").map(z=>z.trim()).find(z=>z.length>3&&z.length<140); if(first&&!x.title) x.title=first; filled++; } }
-  const pensSec = sectionAfter("pensamiento para meditar") || sectionAfter("pensamiento");
-  if(pensSec){ const x=(DATA.pensamientos||[])[panelPensIdx]; if(x){ x.texto=pensSec; filled++; } }
-  panelLoadWeek(); panelLoadIll(); panelLoadPens();
-  panelStatus(filled?("Listo: rellené "+filled+" sección(es). Revisa y corrige antes de publicar."):"No reconocí secciones claras. Revisa el texto pegado o llena los campos a mano.");
-}
-function panelExport(){
-  panelApplyUploadedImages(); panelSaveWeek(); panelSaveDaily(); panelSaveIll(); panelSavePens();
-  const out = {week: DATA.week, daily: DATA.daily, illustrations: DATA.illustrations, verses: DATA.verses, weeks: WEEKS, pensamientos: DATA.pensamientos};
-  const blob = new Blob(["const DATA = "+JSON.stringify(out,null,2)+";\n"], {type:"text/javascript"});
-  const url = URL.createObjectURL(blob);
-  const a=document.createElement("a"); a.href=url; a.download="data.js"; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
-  panelStatus("data.js exportado. Envíalo para publicarlo en el mismo enlace.");
-}
-
-/* ===== Panel v2: pestañas, pegado por asignación, imágenes ===== */
-let panelUploadedImages = {}; // prefix -> {src, pos}
-function panelShowTab(tab){
-  panelTab = tab;
-  app.querySelectorAll("[data-paneltab]").forEach(b=>b.classList.toggle("on", b.dataset.paneltab===tab));
-  app.querySelectorAll("[data-tabpanel]").forEach(d=>d.classList.toggle("on", d.dataset.tabpanel===tab));
-}
-function splitParagraphs(txt){
-  if(!txt) return [];
-  const t=String(txt).replace(/\\([.)])/g,"$1").trim();
-  // Separar por párrafos numerados o por líneas en blanco
-  if(/\n\s*\d+\s*[.)]/.test(t)){
-    const parts=t.split(/\n\s*(?=\d+\s*[.)])/).map(x=>x.trim()).filter(Boolean);
-    if(parts.length>1) return parts;
-  }
-  return t.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
-}
-function firstLines(txt, n){
-  return String(txt||"").split("\n").map(x=>x.trim()).filter(Boolean).slice(0,n||2);
-}
-// Quita encabezados de sección (p. ej. "TESOROS DE LA BIBLIA") al inicio.
-// Si el encabezado viene pegado al título en la misma línea, devuelve el resto.
-function stripSectionHeader(txt, headers){
-  let t=String(txt||"").replace(/\\([.)])/g,"$1").trim();
-  const lines=t.split("\n");
-  const isHeader=(l)=>headers.some(h=>l.trim().toLowerCase()===h.toLowerCase() || l.trim().toLowerCase().startsWith(h.toLowerCase()+" "));
-  if(lines.length && isHeader(lines[0])){
-    const first=lines[0].trim();
-    const h=headers.find(x=>first.toLowerCase().startsWith(x.toLowerCase()));
-    const rest=h?first.slice(h.length).trim():"";
-    if(rest) lines[0]=rest; else lines.shift();
-    t=lines.join("\n").trim();
-  }
-  return t;
-}
-function parseTesorosPaste(txt){
-  const w=panelEnsureWeekShape(panelWeek());
-  // 1) Quitar encabezado de sección y escapes "\." que vienen de Dola/ChatGPT
-  let clean=stripSectionHeader(txt,["TESOROS DE LA BIBLIA","Tesoros de la Biblia"]);
-  // 2) Campos etiquetados, si vienen
-  const labeled=(label)=>{ const m=clean.match(new RegExp(label+"\\s*:\\s*([^\\n]+)","i")); return m?m[1].trim():""; };
-  const objMatch=clean.match(/objetivo\s*:\s*([\s\S]*?)(?:\n\s*(?:desarrollo|lectura|duración|duracion)\s*:|$)/i);
-  const devMatch=clean.match(/desarrollo\s*:\s*([\s\S]*)$/i);
-  // 3) Lectura: SOLO etiqueta "Lectura:" o una línea que sea únicamente la referencia.
-  //    Nunca una línea de prosa que mencione un libro (eso repetía el título).
-  let reading=labeled("Lectura");
-  if(!reading){
-    const refOnly=clean.split("\n").map(x=>x.trim()).find(l=>/^(?:1 |2 |3 )?(?:Génesis|Éxodo|Levítico|Números|Deuteronomio|Josué|Jueces|Rut|1 Samuel|2 Samuel|1 Reyes|2 Reyes|1 Crónicas|2 Crónicas|Esdras|Nehemías|Ester|Job|Salmo|Salmos|Proverbios|Eclesiastés|Cantares|Isaías|Jeremías|Lamentaciones|Ezequiel|Daniel|Oseas|Joel|Amós|Abdías|Jonás|Miqueas|Nahúm|Habacuc|Sofonías|Hageo|Zacarías|Malaquías|Mateo|Marcos|Lucas|Juan|Hechos|Romanos|1 Corintios|2 Corintios|Gálatas|Efesios|Filipenses|Colosenses|1 Tesalonicenses|2 Tesalonicenses|1 Timoteo|2 Timoteo|Tito|Filemón|Hebreos|Santiago|1 Pedro|2 Pedro|1 Juan|2 Juan|3 Juan|Judas|Apocalipsis)\s+\d+(?:\s*[-–:]\s*\d+(?::\d+)?)?$/.test(l));
-    if(refOnly) reading=refOnly;
-  }
-  // 4) Duración: etiqueta, "(10 mins.)" o línea con minutos
-  let duration=labeled("Duración")||labeled("Duracion");
-  if(!duration){
-    const dm=clean.match(/\(\s*(\d+)\s*mins?\.?\s*\)/i) || clean.match(/(\d+)\s*minutos?/i);
-    if(dm) duration=dm[1]+" minutos";
-  }
-  // 5) Título: etiqueta "Título:" o primera línea útil (no encabezado, no referencia, no duración, no numerada)
-  let title=labeled("Título")||labeled("Titulo");
-  const consumed=new Set();
-  if(reading) consumed.add(reading);
-  if(duration) consumed.add(duration);
-  const titleLine=clean.split("\n").map(x=>x.trim()).filter(Boolean).find(l=>!consumed.has(l) && !/^(lectura|duración|duracion|objetivo|desarrollo)\s*:/i.test(l) && !/^\d+\s*[.)]/.test(l) && l.length<160 && !/minutos?|mins?\.?/i.test(l) && !/^(?:1 |2 )?(?:Ezequiel|Jueces|Salmo|Mateo|Lucas|Juan|Hechos|Romanos)\s+\d/.test(l));
-  if(!title && titleLine) title=titleLine.replace(/^\*\*|\*\*$/g,"").trim();
-  // 6) Desarrollo: contenido tras "Desarrollo:" si existe; si no, el texto sin
-  //    encabezado/título/lectura/duración/objetivo. Nunca el texto crudo completo.
-  let body;
-  if(devMatch) body=devMatch[1].trim();
-  else {
-    const skip=new Set(consumed);
-    if(titleLine) skip.add(titleLine);
-    body=clean.split("\n").filter(l=>{
-      const t=l.trim();
-      if(!t) return true;
-      if(skip.has(t)) return false;
-      if(/^(lectura|duración|duracion|objetivo|desarrollo|título|titulo)\s*:/i.test(t)) return false;
-      return true;
-    }).join("\n").trim();
-    if(objMatch && body.includes(objMatch[1].trim())) body=body.replace(objMatch[1].trim(),"").trim();
-    // Si la primera línea restante es el título pegado sin salto, quitarlo
-    if(title && body.startsWith(title)) body=body.slice(title.length).trim();
-  }
-  // 7) Asignar limpiando datos de la semana anterior cuando el pegado no trae el campo
-  w.tesoros.title=title||"";
-  w.tesoros.reading=reading||"";
-  w.tesoros.duration=duration||"";
-  w.tesoros.objective="";
-  w.tesoros.development=splitParagraphs(body).join("\n\n");
-  panelLoadWeek();
-  const falta=[];
-  if(!w.tesoros.title) falta.push("título");
-  if(!w.tesoros.reading) falta.push("lectura");
-  panelStatus(falta.length?("Tesoros separado. Revisa: falta "+falta.join(", ")+" (no se dejó texto de otra semana)."):"Tesoros separado por párrafos. Revisa y corrige.");
-}
-function parsePerlasPaste(txt){
-  const w=panelEnsureWeekShape(panelWeek());
-  const refRe=/(Génesis|Éxodo|Levítico|Números|Deuteronomio|Josué|Jueces|Rut|1 Samuel|2 Samuel|1 Reyes|2 Reyes|1 Crónicas|2 Crónicas|Esdras|Nehemías|Ester|Job|Salmo|Salmos|Proverbios|Eclesiastés|Cantares|Isaías|Jeremías|Lamentaciones|Ezequiel|Daniel|Oseas|Joel|Amós|Abdías|Jonás|Miqueas|Nahúm|Habacuc|Sofonías|Hageo|Zacarías|Malaquías|Mateo|Marcos|Lucas|Juan|Hechos|Romanos|1 Corintios|2 Corintios|Gálatas|Efesios|Filipenses|Colosenses|1 Tesalonicenses|2 Tesalonicenses|1 Timoteo|2 Timoteo|Tito|Filemón|Hebreos|Santiago|1 Pedro|2 Pedro|1 Juan|2 Juan|3 Juan|Judas|Apocalipsis)\s+\d+:\d+(?:[-–]\d+)?/g;
-  const matches=[...txt.matchAll(refRe)];
-  if(matches.length){
-    const arr=[]; matches.forEach((m,i)=>{ const start=m.index; const end=(i+1<matches.length?matches[i+1].index:txt.length); const comment=txt.slice(start+m[0].length,end).trim(); arr.push({ref:m[0],comment:comment,summary:false}); });
-    w.perlas=arr;
-  } else {
-    w.perlas=[{ref:"",comment:txt,summary:false}];
-  }
-  panelLoadWeek();
-  panelStatus("Perlas separadas: "+w.perlas.length+". Revisa.");
-}
-function parseVidaPaste(txt){
-  const w=panelEnsureWeekShape(panelWeek());
-  const lines=firstLines(txt,6);
-  if(lines[0] && lines[0].length<140) w.vida.title=lines[0];
-  if(lines[1] && lines[1].length<140 && !/minutos/i.test(lines[1])) w.vida.subtitle=lines[1];
-  const dur=lines.find(l=>/minutos/i.test(l)); if(dur) w.vida.duration=dur.match(/\d+\s*minutos?/i)?.[0]||dur;
-  const paras=splitParagraphs(txt);
-  // Si hay apartados conocidos, dividir por ellos
-  const heads=["Iniciar conversación","Hacer discípulos","Explicar sus creencias","Necesidades locales","Estudio bíblico","Discurso"];
-  let sections=[];
-  paras.forEach(pa=>{
-    const head=heads.find(h=>pa.toLowerCase().includes(h.toLowerCase()));
-    sections.push({label:head||"",text:pa});
-  });
-  if(sections.length) w.vida.sections=sections;
-  panelLoadWeek();
-  panelStatus("Vida separada en "+sections.length+" parte(s). Revisa etiquetas.");
-}
-function parseEstudioPaste(txt){
-  const w=panelEnsureWeekShape(panelWeek());
-  const lines=firstLines(txt,6);
-  if(lines[0] && lines[0].length<140) w.estudio.chapter=lines[0];
-  if(lines[1] && /capítulo|tema|adoración/i.test(lines[1])) w.estudio.chapter=lines[1];
-  // Preguntas: buscar patrones "1." "Pregunta" "¿"
-  const items=[];
-  // Dividir por números de pregunta o por "Pregunta"
-  const qSplit=txt.split(/(?:\n\s*(?:Pregunta\s*)?\d+\s*[.)]\s*|\n\s*Pregunta\s+\d+\s*[:.]\s*)/i).map(x=>x.trim()).filter(Boolean);
-  if(qSplit.length>1){
-    qSplit.forEach((chunk,i)=>{
-      const qMatch=chunk.match(/^([^\n?]{5,200}\?)/);
-      let q=qMatch?qMatch[1].trim():"";
-      let rest=q?chunk.slice(q.length).trim():chunk;
-      // Extra: "Investigue un poco más:"
-      let extra="";
-      const exMatch=rest.match(/investigue un poco más\s*:\s*([\s\S]*?)(?:\n|$)/i);
-      if(exMatch){ extra=exMatch[1].trim(); rest=rest.replace(exMatch[0],"").trim(); }
-      items.push({n:i+1,q:q,a:rest,extra:extra});
-    });
-  } else {
-    items.push({n:1,q:"",a:txt,extra:""});
-  }
-  w.estudio.items=items;
-  panelLoadWeek();
-  panelStatus("Estudio separado en "+items.length+" pregunta(s). Revisa.");
-}
-function parseDiscursoPaste(txt){
-  const w=panelEnsureWeekShape(panelWeek());
-  const lines=firstLines(txt,6);
-  if(lines[0] && lines[0].length<160) w.discurso.title=lines[0];
-  const numLine=lines.find(l=>/n\.?°?\s*\d+|conferencia pública/i.test(l));
-  if(numLine){ const m=numLine.match(/\d+/); if(m) w.discurso.number=m[0]; }
-  const dur=lines.find(l=>/minutos/i.test(l)); if(dur) w.discurso.duration=dur.match(/\d+\s*minutos?/i)?.[0]||dur;
-  const refLine=lines.find(l=>/(Salmo|Mateo|Juan|Hechos|Romanos|1 |2 |Isaías|Daniel)\s+\d+/i.test(l));
-  if(refLine) w.discurso.textRef=refLine;
-  w.discurso.note=txt;
-  panelLoadWeek();
-  panelStatus("Discurso separado. Revisa título y nota.");
-}
-function parseAtalayaPaste(txt){
-  const w=panelEnsureWeekShape(panelWeek());
-  const lines=firstLines(txt,6);
-  if(lines[0] && lines[0].length<140) w.atalaya.title=lines[0];
-  const dateLine=lines.find(l=>/de\s+\d{4}|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre/i.test(l));
-  if(dateLine) w.atalaya.dateLabel=dateLine;
-  const themeLine=lines.find(l=>/«.*»|\(.*\d+:\d+.*\)/);
-  if(themeLine) w.atalaya.themeText=themeLine;
-  // Párrafos numerados
-  const paras=[];
-  const pSplit=txt.split(/\n\s*(?=\d+\s*[.)])/).map(x=>x.trim()).filter(Boolean);
-  const chunks = pSplit.length>1 ? pSplit : splitParagraphs(txt);
-  chunks.forEach((chunk,i)=>{
-    const numMatch=chunk.match(/^(\d+)\s*[.)]\s*/);
-    const num=numMatch?parseInt(numMatch[1],10):(i+1);
-    let body=numMatch?chunk.slice(numMatch[0].length):chunk;
-    // Pregunta: primera oración con ?
-    const qMatch=body.match(/^([^\n]{5,220}\?)/);
-    let q=qMatch?qMatch[1].trim():"";
-    let rest=q?body.slice(q.length).trim():body;
-    let extraQ="", extraA="";
-    const exMatch=rest.match(/pregunta adicional\s*:\s*([^\n]+\?)\s*([\s\S]*)$/i);
-    if(exMatch){ extraQ=exMatch[1].trim(); extraA=exMatch[2].trim(); rest=rest.slice(0,exMatch.index).trim(); }
-    paras.push({num:num,q:q,a:rest,extraQ:extraQ,extraA:extraA});
-  });
-  if(paras.length) w.atalaya.paragraphs=paras;
-  panelLoadWeek();
-  panelStatus("Atalaya separada en "+paras.length+" párrafo(s) con pregunta/respuesta. Revisa adicionales.");
-}
-function parseDiarioPaste(txt){
-  txt = txt.replace(/ENLACE A JW\.ORG\s*/gi,"").replace(/TEMA O CATEGORÍA\s*/gi,"Tema: ").replace(/TEMA O CATEGORIA\s*/gi,"Tema: ");
-  // Fecha: YYYY-MM-DD o desde URL /YYYY/MM/DD
-  let dateStr="";
-  const dm1=txt.match(/(\d{4})-(\d{2})-(\d{2})/);
-  const dm2=txt.match(/\/(\d{4})\/(\d{1,2})\/(\d{1,2})(?:\s|$|\?)/);
-  if(dm1) dateStr=dm1[0];
-  else if(dm2) dateStr=dm2[1]+"-"+String(dm2[2]).padStart(2,"0")+"-"+String(dm2[3]).padStart(2,"0");
-  // Enlace
-  const linkMatch=txt.match(/https?:\/\/[^\s]+/);
-  const link=linkMatch?linkMatch[0].trim():"";
-  // Buscar entrada por fecha si existe
-  let idx=panelDailyIdx;
-  if(dateStr){
-    const found=(DATA.daily||[]).findIndex(x=>x.date===dateStr);
-    if(found>=0){ idx=found; panelDailyIdx=found; }
-  }
-  const d=(DATA.daily||[])[idx]||{date:dateStr,label:"",weekday:"",ref:"",verse:"",comment:"",example:"",lessons:"",link:""};
-  if(dateStr) d.date=dateStr;
-  if(link) d.link=link;
-  const refMatch=txt.match(/((?:1 |2 |3 )?(?:Génesis|Éxodo|Salmo|Proverbios|Isaías|Mateo|Marcos|Lucas|Juan|Hechos|Romanos|1 Corintios|2 Corintios|Gálatas|Efesios|Filipenses|Colosenses|1 Tesalonicenses|2 Tesalonicenses|1 Timoteo|2 Timoteo|Tito|Hebreos|Santiago|1 Pedro|2 Pedro|1 Juan|Judas|Apocalipsis|Josué|Jueces|Rut|Job|Ezequiel|Daniel|Oseas|Joel|Amós|Jonás|Miqueas|Nahúm|Habacuc|Sofonías|Hageo|Zacarías|Malaquías|Levítico|Números|Deuteronomio|1 Samuel|2 Samuel|1 Reyes|2 Reyes|1 Crónicas|2 Crónicas|Esdras|Nehemías|Ester|Eclesiastés|Cantares|Jeremías|Lamentaciones|Abdías)\s+\d+:\d+(?:[-–]\d+)?)/);
-  if(refMatch) d.ref=refMatch[1];
-  function after(label){
-    const re=new RegExp(label+"\\s*:\\s*([\\s\\S]*?)(?=\\n\\s*(?:Versículo|Texto|Comentario|Ejemplo|Lecciones|Referencia|Fecha|Enlace|Tema|TEMA O CATEGORÍA)\\s*:|$)", "i");
-    const m=txt.match(re); return m?m[1].trim():"";
-  }
-  const verse=after("Versículo")||after("Texto");
-  if(verse) d.verse=verse;
-  let temaRaw=after("Tema");
-  if(temaRaw && refMatch){
-    const ri=temaRaw.indexOf(refMatch[0]);
-    if(ri>0) temaRaw=temaRaw.slice(0,ri).trim();
-  }
-  const tema=temaRaw ? temaRaw.split(/\n\s*\n/)[0].trim() : "";
-  const com=after("Comentario");
-  if(com) d.comment=com;
-  else if(tema) d.comment=tema;
-  const ex=after("Ejemplo"); if(ex) d.example=ex;
-  const les=after("Lecciones"); if(les) d.lessons=les;
-  // Fallback: si no hay etiquetas, usar bloques por encabezados en mayúsculas
-  if(!d.verse || !d.comment){
-    const clean=txt.replace(link,"").trim();
-    const parts=clean.split(/\n\s*(?=[A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑ\s]{3,}\n)/);
-    // Heurística simple: primer bloque con referencia es versículo, resto comentario
-    if(!d.verse && refMatch){
-      const afterRef=clean.slice(clean.indexOf(refMatch[0])+refMatch[0].length).trim();
-      if(afterRef) d.verse=afterRef.split(/\n\s*\n/)[0].trim();
-    }
-    if(!d.comment && tema) d.comment=tema;
-  }
-  if(!DATA.daily[idx]) DATA.daily[idx]=d;
-  panelLoadDaily();
-  panelStatus("Texto diario separado. Fecha: "+(d.date||"sin fecha")+" · Ref: "+(d.ref||"sin referencia")+". Revisa los campos.");
-}
-function parseIlustracionPaste(txt){
-  const x=(DATA.illustrations||[])[panelIllIdx]; if(!x) return;
-  const lines=firstLines(txt,8);
-  if(lines[0] && lines[0].length<140) x.title=lines[0];
-  const refMatch=txt.match(/((?:1 |2 )?(?:Génesis|Éxodo|Salmo|Proverbios|Mateo|Lucas|Juan|Hechos|Romanos|Efesios|Hebreos|Santiago|Isaías|Jeremías|Ezequiel|Daniel)\s+\d+:\d+(?:[-–]\d+)?)/);
-  if(refMatch) x.bibleText=refMatch[1];
-  function after(label){ const m=txt.match(new RegExp(label+"\\s*:\\s*([\\s\\S]*?)(?:\\n\\s*(?:Enseñanza|Ejemplo|Explicación|Aplicación|Texto bíblico|Título)\\s*:|$)","i")); return m?m[1].trim():""; }
-  x.teaching=after("Enseñanza")||x.teaching;
-  x.example=after("Ejemplo")||x.example;
-  x.explanation=after("Explicación")||x.explanation;
-  x.application=after("Aplicación")||x.application;
-  if(!x.example && lines.length>2) x.example=lines.slice(2).join("\n\n");
-  panelLoadIll();
-  panelStatus("Ilustración separada. Revisa campos.");
-}
-function parsePensamientoPaste(txt){
-  const x=(DATA.pensamientos||[])[panelPensIdx]; if(!x) return;
-  const lines=firstLines(txt,6);
-  if(lines[0] && lines[0].length<60) x.tipo=lines[0];
-  const refMatch=txt.match(/((?:1 |2 )?(?:Génesis|Salmo|Proverbios|Mateo|Lucas|Juan|Hechos|Romanos|Efesios|Hebreos|Santiago|Isaías|Jeremías|Ezequiel|Daniel)\s+\d+:\d+(?:[-–]\d+)?)/);
-  if(refMatch) x.referencia=refMatch[1];
-  x.texto=txt;
-  panelLoadPens();
-  panelStatus("Pensamiento separado. Revisa texto.");
-}
-
-function panelParseDatesFromText(txt){
-  const w=panelWeek();
-  if(!w) return false;
-  let changed=false;
-  const months={enero:1,febrero:2,marzo:3,abril:4,mayo:5,junio:6,julio:7,agosto:8,septiembre:9,octubre:10,noviembre:11,diciembre:12};
-  // Rango: "30 de noviembre al 6 de diciembre de 2026" o "23 al 29 de noviembre de 2026"
-  const rangeMatch=txt.match(/(\d{1,2})\s*(?:de\s+([a-záéíóú]+))?\s+al\s+(\d{1,2})\s+de\s+([a-záéíóú]+)\s+de\s+(\d{4})/i);
-  if(rangeMatch){
-    const year=parseInt(rangeMatch[5],10);
-    const endMonth=months[rangeMatch[4].toLowerCase()]||1;
-    const startMonth=rangeMatch[2]? (months[rangeMatch[2].toLowerCase()]||endMonth) : endMonth;
-    const startDay=parseInt(rangeMatch[1],10), endDay=parseInt(rangeMatch[3],10);
-    const pad=n=>String(n).padStart(2,"0");
-    const startISO=year+"-"+pad(startMonth)+"-"+pad(startDay);
-    const endISO=year+"-"+pad(endMonth)+"-"+pad(endDay);
-    // Actualizar campos de semana si existen en DOM
-    const rangeEl=$("#pw_range"), startEl=$("#pw_start"), endEl=$("#pw_end");
-    if(rangeEl) rangeEl.value=rangeMatch[0];
-    if(startEl) startEl.value=startISO;
-    if(endEl) endEl.value=endISO;
-    w.range=rangeMatch[0]; w.startDate=startISO; w.endDate=endISO;
-    changed=true;
-  } else {
-    // Fecha suelta: "28 de noviembre de 2026" o "2026-11-28"
-    const isoMatch=txt.match(/(\d{4})-(\d{2})-(\d{2})/);
-    if(isoMatch){
-      const dEl=$("#pdaily_date"); if(dEl && !dEl.value) dEl.value=isoMatch[0];
-      changed=true;
-    } else {
-      const singleMatch=txt.match(/(\d{1,2})\s+de\s+([a-záéíóú]+)\s+de\s+(\d{4})/i);
-      if(singleMatch){
-        const day=parseInt(singleMatch[1],10), mon=months[singleMatch[2].toLowerCase()]||1, yr=parseInt(singleMatch[3],10);
-        const pad=n=>String(n).padStart(2,"0");
-        const iso=yr+"-"+pad(mon)+"-"+pad(day);
-        const dEl=$("#pdaily_date"); if(dEl && !dEl.value) dEl.value=iso;
-        // Si es Atalaya, poner como dateLabel
-        const paEl=$("#pa_dateLabel"); if(paEl && !paEl.value) paEl.value=singleMatch[0];
-        changed=true;
-      }
-    }
-  }
-  return changed;
-}
-function panelUpdateDateBadges(){
-  const w=panelWeek(); if(!w) return;
-  const label=(w.range||"") + (w.startDate?(" · "+w.startDate):"") + (w.endDate?(" al "+w.endDate):"");
-  app.querySelectorAll(".panel-date-badge").forEach(el=>{ el.textContent="📅 Semana: "+label; });
-}
-
-function panelAutoFillFor(pasteId){
-  const el=$( "#"+pasteId); if(!el) return;
-  const txt=el.value.trim(); if(!txt){ panelStatus("Pega primero el texto en ese cuadro."); return; }
-  panelSaveWeek(); panelSaveDaily(); panelSaveIll(); panelSavePens();
-  const _dateChanged=panelParseDatesFromText(txt);
-  if(pasteId==="paste_tesoros") parseTesorosPaste(txt);
-  else if(pasteId==="paste_perlas") parsePerlasPaste(txt);
-  else if(pasteId==="paste_vida") parseVidaPaste(txt);
-  else if(pasteId==="paste_estudio") parseEstudioPaste(txt);
-  else if(pasteId==="paste_discurso") parseDiscursoPaste(txt);
-  else if(pasteId==="paste_atalaya") parseAtalayaPaste(txt);
-  else if(pasteId==="paste_diario") parseDiarioPaste(txt);
-  else if(pasteId==="paste_ilustracion") parseIlustracionPaste(txt);
-  else if(pasteId==="paste_pensamiento") parsePensamientoPaste(txt);
-  else panelStatus("No reconozco ese cuadro.");
-  panelUpdateDateBadges();
-  if(_dateChanged) panelStatus("Fechas separadas y asignadas a la semana. Revisa los campos.");
-}
-function panelHandleImage(prefix){
-  const fileEl=$("#pimg_file_"+prefix); const statusEl=$("#pimg_status_"+prefix); const prevEl=$("#pimg_preview_"+prefix);
-  if(!fileEl || !fileEl.files || !fileEl.files[0]) return;
-  const file=fileEl.files[0];
-  if(file.size>2*1024*1024){ if(statusEl) statusEl.textContent="La imagen es muy grande (máx 2 MB)."; return; }
-  const reader=new FileReader();
-  reader.onload=()=>{
-    panelUploadedImages[prefix]={src:reader.result, pos: ($("#pimg_pos_"+prefix)?$("#pimg_pos_"+prefix).value:"arriba")};
-    if(prevEl){ prevEl.src=reader.result; prevEl.style.display="block"; }
-    if(statusEl) statusEl.textContent="Imagen lista. Se guardará al exportar/publicar.";
-    panelRefreshChecklist();
-  };
-  reader.readAsDataURL(file);
-}
-function panelApplyUploadedImages(){
-  const w=panelEnsureWeekShape(panelWeek());
-  // Leer posiciones actuales de los selects si existen
-  function posOf(prefix, fallback){
-    const el=$("#pimg_pos_"+prefix);
-    if(el) return el.value;
-    return fallback||"arriba";
-  }
-  if(panelUploadedImages.tesoros){ w.tesoros.image=panelUploadedImages.tesoros.src; w.tesoros.imagePos=posOf("tesoros", panelUploadedImages.tesoros.pos); }
-  if(panelUploadedImages.vida){ w.vida.image=panelUploadedImages.vida.src; w.vida.imagePos=posOf("vida", panelUploadedImages.vida.pos); const pp=parseImagePos(w.vida.imagePos); if(pp.type==="despues") w.vida.imageAfterSection=pp.n-1; else if(pp.type==="antes") w.vida.imageAfterSection=Math.max(0,pp.n-2); else delete w.vida.imageAfterSection; }
-  if(panelUploadedImages.estudio){ w.estudio.image=panelUploadedImages.estudio.src; w.estudio.imagePos=posOf("estudio", panelUploadedImages.estudio.pos); }
-  if(panelUploadedImages.atalaya){ w.atalaya.image=panelUploadedImages.atalaya.src; w.atalaya.imagePos=posOf("atalaya", panelUploadedImages.atalaya.pos); }
-  if(panelUploadedImages.ilustracion){ const x=(DATA.illustrations||[])[panelIllIdx]; if(x){ x.images=[{src:panelUploadedImages.ilustracion.src, alt:x.title||""}]; } }
-  // Si la imagen ya estaba en data y solo cambió la posición, actualizarla también
-  ["tesoros","vida","estudio","atalaya"].forEach(prefix=>{
-    const el=$("#pimg_pos_"+prefix); if(!el) return;
-    const pos=el.value;
-    if(prefix==="tesoros" && w.tesoros.image && !panelUploadedImages.tesoros) w.tesoros.imagePos=pos;
-    if(prefix==="vida" && w.vida.image && !panelUploadedImages.vida){ w.vida.imagePos=pos; const pp=parseImagePos(pos); if(pp.type==="despues") w.vida.imageAfterSection=pp.n-1; else if(pp.type==="antes") w.vida.imageAfterSection=Math.max(0,pp.n-2); else delete w.vida.imageAfterSection; }
-    if(prefix==="estudio" && w.estudio.image && !panelUploadedImages.estudio) w.estudio.imagePos=pos;
-    if(prefix==="atalaya" && w.atalaya.image && !panelUploadedImages.atalaya) w.atalaya.imagePos=pos;
-  });
-}
-function panelRemoveImage(prefix){
-  delete panelUploadedImages[prefix];
-  const w=panelEnsureWeekShape(panelWeek());
-  if(prefix==="tesoros"){ w.tesoros.image=""; w.tesoros.imagePos="arriba"; }
-  if(prefix==="vida"){ w.vida.image=""; w.vida.imagePos="arriba"; delete w.vida.imageAfterSection; }
-  if(prefix==="estudio"){ w.estudio.image=""; w.estudio.imagePos="arriba"; }
-  if(prefix==="atalaya"){ w.atalaya.image=""; w.atalaya.imagePos="arriba"; }
-  const prev=$("#pimg_preview_"+prefix); if(prev){ prev.style.display="none"; prev.src=""; }
-  const st=$("#pimg_status_"+prefix); if(st) st.textContent="Imagen quitada.";
-  panelRefreshChecklist();
-}
-/* ===== Checklist y master parser ===== */
-function panelChecklistItems(){
-  const w=panelEnsureWeekShape(panelWeek());
-  const items=[];
-  function st(name, ok, warn){
-    if(ok) items.push({name:name, cls:"ok", icon:"✅", txt:name+" listo"});
-    else if(warn) items.push({name:name, cls:"warn", icon:"⚠️", txt:name+" falta algo"});
-    else items.push({name:name, cls:"empty", icon:"❌", txt:name+" vacío"});
-  }
-  st("Tesoros", !!(w.tesoros.title && w.tesoros.development && w.tesoros.development.length>50), !!(w.tesoros.title||w.tesoros.development));
-  st("Perlas", (w.perlas||[]).length>0, false);
-  st("Vida", (w.vida.sections||[]).length>0 && (w.vida.sections||[]).some(s=>s.text&&s.text.length>20), (w.vida.sections||[]).length>0);
-  st("Estudio", (w.estudio.items||[]).length>0 && (w.estudio.items||[]).some(i=>i.a&&i.a.length>20), (w.estudio.items||[]).length>0);
-  st("Discurso", !!(w.discurso.title && w.discurso.title.length>3 && !/todavía no hay/i.test(w.discurso.title)), !!(w.discurso.title));
-  st("Atalaya", (w.atalaya.paragraphs||[]).length>0 && (w.atalaya.paragraphs||[]).some(p=>p.a&&p.a.length>20), (w.atalaya.paragraphs||[]).length>0);
-  // Texto diario de la semana
-  const inWeek=(DATA.daily||[]).filter(d=>d.date>= (w.startDate||"") && d.date<=(w.endDate||"9999-12-31"));
-  st("Texto diario", inWeek.length>=3, inWeek.length>0);
-  return items;
-}
-let panelSeparated=false;
-function panelRefreshChecklist(){
-  const items=panelChecklistItems();
-  const box=$("#panelChecklist");
-  if(box){
-    if(!panelSeparated){ box.innerHTML=""; box.style.display="none"; }
-    else { box.innerHTML=items.map(i=>'<span class="'+i.cls+'">'+i.icon+' '+esc(i.txt)+'</span>').join(""); box.style.display=""; }
-  }
-  const boxF=$("#panelChecklistFinal"); if(boxF) boxF.innerHTML=items.map(i=>'<span class="'+i.cls+'">'+i.icon+' '+esc(i.txt)+'</span>').join("");
-  // Mostrar enlaces/referencias por asignación
-  const w=panelEnsureWeekShape(panelWeek());
-  function setBox(id, html){ const el=$(id); if(el) el.innerHTML=html; }
-  setBox("#pt_links", linksHTML(w.tesoros.links)); setBox("#pt_refs", refsHTML(w.tesoros.refs));
-  setBox("#perlas_links", linksHTML(w.links)); setBox("#perlas_refs", refsHTML(w.refs));
-  setBox("#pv_links", linksHTML(w.vida.links)); setBox("#pv_refs", refsHTML(w.vida.refs));
-  setBox("#pe_links", linksHTML(w.estudio.links)); setBox("#pe_refs", refsHTML(w.estudio.refs));
-  setBox("#pd_links", linksHTML(w.discurso.links)); setBox("#pd_refs", refsHTML(w.discurso.refs));
-  setBox("#pa_links", linksHTML(w.atalaya.links)); setBox("#pa_refs", refsHTML(w.atalaya.refs));
-}
-function panelMasterParse(txt){
-  txt=String(txt||"").trim();
-  if(!txt){ panelStatus("Pega primero todo el material en el cuadro grande."); return; }
-  panelSaveWeek(); panelSaveDaily(); panelSaveIll(); panelSavePens();
-  panelParseDatesFromText(txt);
-  const w=panelEnsureWeekShape(panelWeek());
-  // Extraer enlaces y referencias globales
-  const allLinks=extractLinks(txt);
-  const allRefs=extractRefs(txt);
-  w.links=allLinks; w.refs=allRefs;
-  // Dividir por encabezados
-  const headings=[
-    {key:"tesoros", re:/TESOROS DE LA BIBLIA|TESOROS/gi},
-    {key:"perlas", re:/BUSQUEMOS PERLAS ESCONDIDAS|BUSQUEMOS PERLAS|PERLAS ESCONDIDAS/gi},
-    {key:"vida", re:/NUESTRA VIDA CRISTIANA|VIDA CRISTIANA/gi},
-    {key:"estudio", re:/ESTUDIO BÍBLICO DE LA CONGREGACIÓN|ESTUDIO BÍBLICO|ESTUDIO DEL LIBRO/gi},
-    {key:"discurso", re:/DISCURSO PÚBLICO/gi},
-    {key:"atalaya", re:/ESTUDIO DE LA ATALAYA|LA ATALAYA|ATALAYA/gi},
-    {key:"diario", re:/TEXTO DIARIO/gi},
-    {key:"ilustracion", re:/ILUSTRACIÓN|ILUSTRACION/gi},
-    {key:"pensamiento", re:/PENSAMIENTO PARA MEDITAR|PENSAMIENTO/gi}
-  ];
-  const marks=[];
-  headings.forEach(h=>{
-    let m; h.re.lastIndex=0;
-    while((m=h.re.exec(txt))){
-      // Evitar duplicados muy cercanos y evitar "SEAMOS MEJORES MAESTROS" como encabezado separado
-      if(m[0].toLowerCase().indexOf("seamos mejores")!==-1) continue;
-      if(!marks.some(x=>Math.abs(x.index-m.index)<10)) marks.push({key:h.key, index:m.index, len:m[0].length});
-    }
-  });
-  marks.sort((a,b)=>a.index-b.index);
-  // Filtrar encabezados duplicados de la misma clave a menos de 300 caracteres (p. ej. menciones en el texto)
-  const filteredMarks=[];
-  marks.forEach(mk=>{
-    const prev=filteredMarks[filteredMarks.length-1];
-    if(prev && prev.key===mk.key && (mk.index-prev.index)<300) return;
-    filteredMarks.push(mk);
-  });
-  marks.length=0; marks.push(...filteredMarks);
-  const sections={};
-  marks.forEach((mk,i)=>{
-    const end=(i+1<marks.length?marks[i+1].index:txt.length);
-    const chunk=txt.slice(mk.index+mk.len, end).trim();
-    if(!sections[mk.key]) sections[mk.key]=chunk;
-    else sections[mk.key]+="\n\n"+chunk;
-  });
-  let done=[];
-  function attachLinksRefs(obj, chunk){
-    if(!obj) return;
-    const links=extractLinks(chunk);
-    const refs=extractRefs(chunk);
-    if(links.length) obj.links=links;
-    if(refs.length) obj.refs=refs;
-  }
-  // Si no se detectaron encabezados, tratar todo como Tesoros/Vida según contenido
-  if(!marks.length){
-    // Heurística: si parece texto diario, ir a diario
-    if(/https?:\/\/wol\.jw\.org.*\/dt\//i.test(txt) || /TEMA O CATEGORÍA/i.test(txt)){
-      parseDiarioPaste(txt); done.push("Texto diario");
-    } else {
-      parseTesorosPaste(txt); done.push("Tesoros");
-    }
-  } else {
-    if(sections.tesoros){ parseTesorosPaste(sections.tesoros); attachLinksRefs(w.tesoros, sections.tesoros); done.push("Tesoros"); }
-    if(sections.perlas){ parsePerlasPaste(sections.perlas); done.push("Perlas"); }
-    if(sections.vida){ parseVidaPaste(sections.vida); attachLinksRefs(w.vida, sections.vida); done.push("Vida"); }
-    if(sections.estudio){ parseEstudioPaste(sections.estudio); attachLinksRefs(w.estudio, sections.estudio); done.push("Estudio"); }
-    if(sections.discurso){ parseDiscursoPaste(sections.discurso); attachLinksRefs(w.discurso, sections.discurso); done.push("Discurso"); }
-    if(sections.atalaya){ parseAtalayaPaste(sections.atalaya); attachLinksRefs(w.atalaya, sections.atalaya); done.push("Atalaya"); }
-    if(sections.diario){
-      // Dividir por bloques de fecha/enlace si hay varios días
-      const blocks=sections.diario.split(/(?=ENLACE A JW\.ORG|https?:\/\/wol\.jw\.org.*\/dt\/|\d{4}-\d{2}-\d{2})/gi).map(x=>x.trim()).filter(Boolean);
-      if(blocks.length>1){
-        blocks.forEach(b=>{ parseDiarioPaste(b); });
-      } else {
-        parseDiarioPaste(sections.diario);
-      }
-      done.push("Texto diario");
-    }
-    if(sections.ilustracion){ parseIlustracionPaste(sections.ilustracion); done.push("Ilustración"); }
-    if(sections.pensamiento){ parsePensamientoPaste(sections.pensamiento); done.push("Pensamiento"); }
-  }
-  panelLoadWeek(); panelLoadDaily(); panelLoadIll(); panelLoadPens();
-  if(done.length) panelSeparated=true;
-  panelRefreshChecklist(); panelUpdateDateBadges();
-  const _n=$("#wizNext"); if(_n && panelStep===0) _n.style.display = panelSeparated ? "" : "none";
-  panelStatus(done.length?("Separado: "+done.join(", ")+". Revisa la lista y toca Siguiente."):"No reconocí secciones. Revisa que los títulos vengan en mayúsculas (TESOROS, PERLAS, VIDA, ESTUDIO, ATALAYA...).");
-}
-function panelBind(){
-  panelLoadWeek(); panelLoadDaily(); panelLoadIll(); panelLoadPens(); panelUpdateDateBadges(); panelRefreshChecklist(); panelWizardGo(panelStep); const _wp=$("#wizPrev"); if(_wp) _wp.addEventListener("click",()=>panelWizardGo(panelStep-1)); const _wn=$("#wizNext"); if(_wn) _wn.addEventListener("click",()=>{ if(panelStep>=PANEL_STEPS.length-1){ panelWizardGo(panelStep); } else panelWizardGo(panelStep+1); }); const _wt=$("#panelWeekToggle"); if(_wt) _wt.addEventListener("click",(e)=>{e.preventDefault(); const bx=$("#panelWeekBox"); if(bx) bx.style.display = bx.style.display==="none" ? "" : "none";});
-  const masterBtn=$("#panelMasterBtn");
-  if(masterBtn) masterBtn.addEventListener("click",()=>{ const el=$("#paste_master"); panelMasterParse(el?el.value:""); });
-  app.querySelectorAll("[data-autofill]").forEach(b=>b.addEventListener("click",()=>panelAutoFillFor(b.dataset.autofill)));
-  ["tesoros","vida","estudio","atalaya","ilustracion"].forEach(prefix=>{
-    const f=$("#pimg_file_"+prefix); if(f) f.addEventListener("change",()=>panelHandleImage(prefix));
-    const posEl=$("#pimg_pos_"+prefix); if(posEl) posEl.addEventListener("change",()=>{ panelApplyUploadedImages(); panelRefreshChecklist(); });
-  });
-  app.querySelectorAll("[data-remove-img]").forEach(b=>b.addEventListener("click",()=>panelRemoveImage(b.dataset.removeImg)));
-  const ws=$("#panelWeekSelect"); if(ws) ws.addEventListener("change",()=>{ panelSaveWeek(); panelSaveDaily(); panelWi=parseInt(ws.value,10)||0; panelLoadWeek(); panelUpdateDateBadges(); panelRefreshChecklist(); panelStatus("Semana cargada."); });
-  const nw=$("#panelNewWeek"); if(nw) nw.addEventListener("click",()=>{ panelSaveWeek(); panelSaveDaily(); const tpl=JSON.parse(JSON.stringify(panelEnsureWeekShape(panelWeek()))); tpl.range=""; tpl.startDate=""; tpl.endDate=""; tpl.perlas=[]; tpl.tesoros={title:"",reading:"",duration:"",objective:"",development:"",image:"",imageCaption:""}; tpl.vida={title:"",subtitle:"",duration:"",sections:[],image:""}; tpl.estudio={book:"",chapter:"",reading:"",intro:"",items:[],image:""}; tpl.discurso={title:"",number:"",duration:"",textRef:"",note:""}; tpl.atalaya={dateLabel:"",title:"",themeText:"",paragraphs:[]}; WEEKS.push(tpl); panelWi=WEEKS.length-1; render(); });
-  const pv=$("#panelPreviewWeek"); if(pv) pv.addEventListener("click",()=>{ startAdminPreview("perlas"); });
-  const aprev=$("#panelAdminPreview"); if(aprev) aprev.addEventListener("click",()=>{ startAdminPreview("perlas"); });
-  const af=$("#panelAutoFill"); if(af) af.addEventListener("click",panelAutoFill);
-  const ap=$("#panelAddPerla"); if(ap) ap.addEventListener("click",()=>{ panelSaveWeek(); panelWeek().perlas.push({ref:"",comment:"",summary:false}); panelRenderPerlas(); panelRefreshChecklist(); });
-  const av=$("#panelAddVida"); if(av) av.addEventListener("click",()=>{ panelSaveWeek(); panelWeek().vida.sections.push({label:"",text:""}); panelRenderVida(); panelRefreshChecklist(); });
-  const ae=$("#panelAddEstudio"); if(ae) ae.addEventListener("click",()=>{ panelSaveWeek(); const w=panelWeek(); w.estudio.items.push({n:(w.estudio.items.length+1),q:"",a:"",extra:""}); panelRenderEstudio(); panelRefreshChecklist(); });
-  const aa=$("#panelAddAtalaya"); if(aa) aa.addEventListener("click",()=>{ panelSaveWeek(); const w=panelWeek(); w.atalaya.paragraphs.push({num:(w.atalaya.paragraphs.length+1),q:"",a:"",extraQ:"",extraA:""}); panelRenderAtalaya(); panelRefreshChecklist(); });
-  const ds=$("#panelDailySelect"); if(ds) ds.addEventListener("change",()=>{ panelSaveDaily(); panelDailyIdx=parseInt(ds.value,10)||0; panelLoadDaily(); });
-  const nd=$("#panelNewDaily"); if(nd) nd.addEventListener("click",()=>{ panelSaveDaily(); DATA.daily.unshift({date:"",label:"",weekday:"",ref:"",verse:"",comment:"",example:"",lessons:"",images:[],link:""}); panelDailyIdx=0; render(); });
-  const sd=$("#panelSaveDraft"); if(sd) sd.addEventListener("click",()=>{ panelApplyUploadedImages(); panelSaveWeek(); panelSaveDaily(); panelSaveIll(); panelSavePens(); store.set("ar1_panel_draft",{weeks:WEEKS,daily:DATA.daily,illustrations:DATA.illustrations,pensamientos:DATA.pensamientos,when:Date.now()}); panelStatus("Borrador guardado en este dispositivo."); panelRefreshChecklist(); });
-  const ld=$("#panelLoadDraft"); if(ld) ld.addEventListener("click",()=>{ const d=store.get("ar1_panel_draft",null); if(!d||!Array.isArray(d.weeks)){ panelStatus("No hay borrador guardado."); return; } DATA.weeks=d.weeks; DATA.daily=d.daily||DATA.daily; if(Array.isArray(d.illustrations)) DATA.illustrations=d.illustrations; if(Array.isArray(d.pensamientos)) DATA.pensamientos=d.pensamientos; WEEKS.splice(0,WEEKS.length,...DATA.weeks); panelWi=Math.min(panelWi,WEEKS.length-1); render(); });
-  const al=$("#panelApplyLocal"); if(al) al.addEventListener("click",()=>{ panelApplyUploadedImages(); panelSaveWeek(); panelSaveDaily(); panelSaveIll(); panelSavePens(); store.set("ar1_panel_published",{weeks:WEEKS,daily:DATA.daily,illustrations:DATA.illustrations,pensamientos:DATA.pensamientos,when:Date.now()}); panelStatus("Aplicado en este dispositivo. Recargando…"); setTimeout(()=>location.reload(),600); });
-  const ex=$("#panelExport"); if(ex) ex.addEventListener("click",panelExport);
-  const wa=$("#panelWhatsApp"); if(wa) wa.addEventListener("click",()=>{ panelSaveWeek(); const w=panelWeek(); const msg="Hola, quiero publicar una semana en Ayudas para las Reuniones. Semana: "+(w.range||"")+". Ya preparé el contenido en el panel y puedo enviar el archivo data.js."; window.open((SUPPORT_WHATSAPP_LINK||"")+"?text="+encodeURIComponent(msg),"_blank"); });
-  const cl=$("#panelClearLocal"); if(cl) cl.addEventListener("click",()=>{ localStorage.removeItem("ar1_panel_published"); panelStatus("Cambios locales quitados. Recargando…"); setTimeout(()=>location.reload(),600); });
-  const st=$("#panelSaveTop"); if(st) st.addEventListener("click",()=>{ panelApplyUploadedImages(); panelSaveWeek(); panelSaveDaily(); panelSaveIll(); panelSavePens(); store.set("ar1_panel_draft",{weeks:WEEKS,daily:DATA.daily,illustrations:DATA.illustrations,pensamientos:DATA.pensamientos,when:Date.now()}); panelStatus("Guardado en este dispositivo."); panelRefreshChecklist(); });
-  const at=$("#panelApplyTop"); if(at) at.addEventListener("click",()=>{ panelApplyUploadedImages(); panelSaveWeek(); panelSaveDaily(); panelSaveIll(); panelSavePens(); store.set("ar1_panel_published",{weeks:WEEKS,daily:DATA.daily,illustrations:DATA.illustrations,pensamientos:DATA.pensamientos,when:Date.now()}); panelStatus("Aplicado en este dispositivo. Recargando…"); setTimeout(()=>location.reload(),600); });
-  const dt=$("#panelDeleteTop"); if(dt) dt.addEventListener("click",()=>{ if(!confirm("¿Borrar borrador y cambios locales del panel?")) return; localStorage.removeItem("ar1_panel_draft"); localStorage.removeItem("ar1_panel_published"); panelStatus("Borrado. Recargando…"); setTimeout(()=>location.reload(),600); });
-  const dd=$("#panelDeleteDraft"); if(dd) dd.addEventListener("click",()=>{ localStorage.removeItem("ar1_panel_draft"); panelStatus("Borrador borrado."); });
-  const dw=$("#panelDeleteWeek"); if(dw) dw.addEventListener("click",()=>{ if(WEEKS.length<=1){ panelStatus("No se puede borrar la única semana."); return; } if(!confirm("¿Borrar esta semana del panel?")) return; panelSaveWeek(); panelSaveDaily(); WEEKS.splice(panelWi,1); panelWi=Math.max(0,panelWi-1); render(); });
-  const illSel=$("#panelIllSelect"); if(illSel) illSel.addEventListener("change",()=>{ panelSaveIll(); panelIllIdx=parseInt(illSel.value,10)||0; panelLoadIll(); });
-  const newIll=$("#panelNewIll"); if(newIll) newIll.addEventListener("click",()=>{ panelSaveIll(); panelSavePens(); const n=(DATA.illustrations||[]).length+1; DATA.illustrations.push({num:n,title:"",bibleText:"",teaching:"",example:"",explanation:"",application:"",images:[]}); panelIllIdx=DATA.illustrations.length-1; render(); });
-  const viewIll=$("#panelViewIll"); if(viewIll) viewIll.addEventListener("click",()=>{ panelSaveIll(); location.hash="#/ilustraciones"; });
-  const pensSel=$("#panelPensSelect"); if(pensSel) pensSel.addEventListener("change",()=>{ panelSavePens(); panelPensIdx=parseInt(pensSel.value,10)||0; panelLoadPens(); });
-  const newPens=$("#panelNewPens"); if(newPens) newPens.addEventListener("click",()=>{ panelSavePens(); panelSaveIll(); const maxOrd=(DATA.pensamientos||[]).reduce((m,x)=>Math.max(m,x.orden||0),0); DATA.pensamientos.push({orden:maxOrd+1,tipo:"Reflexión",referencia:null,texto:"",descripcion:null,image:null}); panelPensIdx=DATA.pensamientos.length-1; render(); });
-  const viewPens=$("#panelViewPens"); if(viewPens) viewPens.addEventListener("click",()=>{ panelSavePens(); location.hash="#/pensamiento"; });
-}
-
 /* ================= Enrutado ================= */
 const app = $("#app");
-
-/* ================= Buscador ================= */
-function normTxt(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
-function snippetAround(text, q){
-  const t = String(text||"").replace(/\s+/g," ").trim();
-  if(!t) return "";
-  const n = normTxt(t), nq = normTxt(q);
-  const idx = n.indexOf(nq);
-  if(idx===-1) return t.slice(0,160) + (t.length>160?"…":"");
-  const start = Math.max(0, idx-60), end = Math.min(t.length, idx+q.length+100);
-  return (start>0?"…":"") + t.slice(start,end) + (end<t.length?"…":"");
-}
-function buscarHTML(){
-  return head("Buscar") +
-    '<div class="searchbox"><input id="qInput" type="search" placeholder="Busca una palabra, referencia o tema…" autocomplete="off" enterkeyhint="search"></div>' +
-    '<div id="qRes"><div class="empty">Escribe para buscar en textos diarios, semanas, ilustraciones y pensamientos.</div></div>';
-}
-function doSearch(q){
-  const resEl = $("#qRes"); if(!resEl) return;
-  const query = String(q||"").trim();
-  if(query.length<2){ resEl.innerHTML = '<div class="empty">Escribe al menos 2 letras.</div>'; return; }
-  const nq = normTxt(query);
-  const out = [];
-  const add = (cat,title,text,route) => {
-    const hay = normTxt((title||"")+" "+(text||""));
-    if(hay.includes(nq)) out.push({cat,title: title||cat, snip: snippetAround(text||title||"", query), route});
-  };
-  (DATA.daily||[]).forEach(d => add("Texto diario", d.label+" · "+d.ref, (d.verse||"")+" "+(d.comment||"")+" "+(d.example||"")+" "+(d.lessons||""), "#/texto/"+d.date));
-  (WEEKS||[]).forEach((w,wi) => {
-    if(!wkVisible(w)) return;
-    if(w.tesoros) add("Tesoros de la Biblia", w.tesoros.title, (w.tesoros.objective||"")+" "+(w.tesoros.development||""), wkRoute("tesoros",wi));
-    (w.perlas||[]).forEach(p => add("Perlas escondidas", p.ref, p.comment, wkRoute("perlas",wi)));
-    if(w.vida) add("Nuestra vida cristiana", w.vida.title, (w.vida.sections||[]).map(s=>s.text).join(" "), wkRoute("vida",wi));
-    if(w.estudio) (w.estudio.items||[]).forEach(it => add("Estudio bíblico", w.estudio.chapter+" · Pregunta "+(it.n||""), (it.q||"")+" "+(it.a||""), wkRoute("estudio",wi)));
-    if(w.atalaya) (w.atalaya.paragraphs||[]).forEach(p => add("Estudio de La Atalaya", w.atalaya.title+" · Párrafo "+p.num, (p.q||"")+" "+(p.a||""), wkRoute("atalaya",wi)));
-  });
-  (DATA.illustrations||[]).forEach((x,i) => add("Ilustraciones", (x.num?"N.º "+x.num+" — ":"")+x.title, (x.bibleText||"")+" "+(x.teaching||"")+" "+(x.example||"")+" "+(x.explanation||"")+" "+(x.application||""), "#/ilustracion/"+i));
-  (DATA.pensamientos||[]).forEach(p => add("Pensamiento para meditar", p.tipo||"Pensamiento", (p.texto||"")+" "+(p.referencia||""), "#/pensamiento"));
-  if(!out.length){ resEl.innerHTML = '<div class="empty">No se encontraron resultados para “'+esc(query)+'”.</div>'; return; }
-  const show = out.slice(0,30);
-  resEl.innerHTML = '<div class="meta" style="margin:0 0 10px">'+show.length+' resultado'+(show.length===1?'':'s')+(out.length>30?' de '+out.length:'')+'</div><div class="card">' +
-    show.map(r => '<button class="row sres" data-go="'+esc(r.route)+'"><span><span class="k">'+esc(r.cat)+'</span><span class="t">'+esc(r.title)+'</span><span class="s">'+esc(r.snip)+'</span></span><span class="arr">›</span></button>').join("") + '</div>';
-  resEl.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { location.hash = b.dataset.go; }));
-}
-
-
 function render(){
   hideBar(); closeVerse();
   imgSeq = 0;
   const h = location.hash || "#/";
   const parts = h.replace(/^#\/?/, "").split("/");
   const r = parts[0] || "";
-  // Vista previa: solo se mantiene en secciones de lectura; al salir, vuelve a la semana actual
-  const _readerSections = ["tesoros","perlas","vida","estudio","discurso","atalaya"];
-  if (adminPreviewActive() && _readerSections.indexOf(r) === -1) adminPreviewClear();
   let html = "", bind = null;
   if (r === "" ) { html = homeHTML(); }
   else if (r === "tesoros"){ const wi = parts[1] === undefined ? CUR : resolveWi(parseInt(parts[1], 10)); html = tesorosHTML(wi); bind = () => bindScreen("tesoros" + wkSuffix(wi),"Tesoros de la Biblia",wkRoute("tesoros", wi)); }
@@ -2716,9 +1443,7 @@ function render(){
   else if (r === "estudio"){ const wi = parts[1] === undefined ? CUR : resolveWi(parseInt(parts[1], 10)); html = estudioHTML(wi); bind = () => bindScreen("estudio" + wkSuffix(wi),"Estudio bíblico de la congregación",wkRoute("estudio", wi)); }
   else if (r === "discurso"){ const wi = parts[1] === undefined ? CUR : resolveWi(parseInt(parts[1], 10)); html = discursoHTML(wi); bind = () => bindScreen("discurso" + wkSuffix(wi),"Discurso público",wkRoute("discurso", wi)); }
   else if (r === "atalaya"){ const wi = parts[1] === undefined ? CUR : resolveWi(parseInt(parts[1], 10)); html = atalayaHTML(wi); bind = () => bindScreen("atalaya" + wkSuffix(wi),"Estudio de La Atalaya",wkRoute("atalaya", wi)); }
-  else if (r === "panel"){ html = panelHTML(); bind = panelBind; }
   else if (r === "textos"){ html = textosHTML(); }
-  else if (r === "buscar"){ html = buscarHTML(); bind = () => { const inp = $("#qInput"); if(inp){ inp.focus(); let t; inp.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => doSearch(inp.value), 250); }); inp.addEventListener("keydown", e => { if(e.key==="Enter") doSearch(inp.value); }); } }; }
   else if (r === "texto"){ const d = DATA.daily.find(x => x.date === parts[1]); html = d ? textoHTML(d) : textosHTML(); if (d) bind = () => bindScreen("texto-" + d.date, "Texto diario — " + d.label, "#/texto/" + d.date); }
   else if (r === "ilustraciones"){ html = ilustracionesHTML(); }
   else if (r === "ilustracion"){ const i = parseInt(parts[1], 10); const x = DATA.illustrations[i]; html = x ? ilustracionHTML(x, i) : ilustracionesHTML(); if (x) bind = () => bindScreen("ilus-" + i, "Ilustración — " + x.title, "#/ilustracion/" + i); }
@@ -2728,13 +1453,6 @@ function render(){
         const sugs = store.get("ar1_sugs", []); sugs.push({text: txt, when: Date.now()});
         store.set("ar1_sugs", sugs); render();
         const ok = $("#sugOk"); if (ok) ok.textContent = "¡Gracias! Tu sugerencia quedó guardada.";
-      });
-      const wa = $("#sugWa");
-      if(wa) wa.addEventListener("click", (e) => {
-        e.preventDefault();
-        const ta = $("#sugTa"); const txt = ta ? ta.value.trim() : "";
-        const msg = txt ? ("Sugerencia para Ayudas para las Reuniones: " + txt) : "Sugerencia para Ayudas para las Reuniones: ";
-        window.open((SUPPORT_WHATSAPP_LINK||"") + "?text=" + encodeURIComponent(msg), "_blank");
       });
     }; }
   else if (r === "pensamiento"){ html = pensamientoHTML(); bind = () => {
@@ -2748,57 +1466,16 @@ function render(){
       app.querySelectorAll("[data-accent]").forEach(b => b.addEventListener("click", () => {
         store.set("ar1_accent", b.dataset.accent); applyAccent(); render();
       }));
-      app.querySelectorAll("[data-fontsize]").forEach(b => b.addEventListener("click", () => {
-        store.set("ar1_fontsize", b.dataset.fontsize); applyFontSize(); render();
-      }));
-      const panelBtn = $("#panelBtn"); if(panelBtn) panelBtn.addEventListener("click", () => { location.hash = "#/panel"; });
-      const expBtn = $("#expBtn");
-      if(expBtn) expBtn.addEventListener("click", () => {
-        const dump = {};
-        try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k && k.indexOf("ar1_")===0) dump[k]=localStorage.getItem(k); } }catch(e){}
-        const blob = new Blob([JSON.stringify({app:"Ayudas para las Reuniones", exported:new Date().toISOString(), data:dump}, null, 2)], {type:"application/json"});
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a"); a.href=url; a.download="ayudas-respaldo.json"; document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(()=>URL.revokeObjectURL(url), 1000);
-        const ok = $("#datOk"); if(ok) ok.textContent = "Respaldo descargado.";
-      });
-      const impBtn = $("#impBtn"), impFile = $("#impFile");
-      if(impBtn && impFile){
-        impBtn.addEventListener("click", () => impFile.click());
-        impFile.addEventListener("change", () => {
-          const f = impFile.files && impFile.files[0]; if(!f) return;
-          const rd = new FileReader();
-          rd.onload = () => {
-            try{
-              const j = JSON.parse(rd.result);
-              const dump = j.data || j;
-              let n=0;
-              Object.keys(dump).forEach(k => { if(k.indexOf("ar1_")===0){ localStorage.setItem(k, dump[k]); n++; } });
-              const ok = $("#datOk"); if(ok) ok.textContent = "Datos restaurados ("+n+"). Recargando…";
-              setTimeout(()=>location.reload(), 800);
-            }catch(e){ const ok = $("#datOk"); if(ok) ok.textContent = "No se pudo importar ese archivo."; }
-          };
-          rd.readAsText(f);
-        });
-      }
     }; }
   else { html = homeHTML(); }
-  app.innerHTML = (adminPreviewActive() && _readerSections.indexOf(r) !== -1 ? adminPreviewBannerHTML() : "") + html;
+  app.innerHTML = html;
   $("#backBtn").style.display = (r === "") ? "none" : "";
-  app.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { if (adminPreviewActive()) { const m = String(b.dataset.go||"").match(/^#\/(tesoros|perlas|vida|estudio|discurso|atalaya)(?:\/(\d+))?/); const p = adminPreviewGet(); if (m) { const tWi = m[2] === undefined ? CUR : parseInt(m[2], 10); if (tWi !== p.wi) adminPreviewClear(); } } location.hash = b.dataset.go; }));
-  app.querySelectorAll("[data-admin-preview-exit]").forEach(b => b.addEventListener("click", () => { exitAdminPreview(); }));
-  app.querySelectorAll("[data-admin-preview-go]").forEach(b => b.addEventListener("click", () => { const p = adminPreviewGet(); if(!p) return; adminPreviewSet(p.wi, b.dataset.adminPreviewGo); location.hash = "#/" + b.dataset.adminPreviewGo + "/" + p.wi; }));
+  app.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { location.hash = b.dataset.go; }));
   app.querySelectorAll("[data-pubaudio]").forEach(b => b.addEventListener("click", () => {
     const w2 = WEEKS[parseInt(b.dataset.wi, 10)];
     if (!w2) return;
     if (b.dataset.pubaudio === "atalaya") playPubAudio(w2.audioAtalaya, "La Atalaya — " + w2.range);
     else playPubAudio(w2.audioGuia, "Guía de actividades — " + w2.range);
-  }));
-  app.querySelectorAll("[data-libroaudio]").forEach(b => b.addEventListener("click", () => {
-    const w2 = WEEKS[parseInt(b.dataset.wi, 10)];
-    if (!w2 || !w2.audioLibro) return;
-    if (w2.audioLibro.url) playPubAudio({pub:"", issue:"", track:"", url:w2.audioLibro.url, title:w2.audioLibro.title, duration:w2.audioLibro.duration}, "El libro — " + w2.range);
-    else playPubAudio(w2.audioLibro, "El libro — " + w2.range);
   }));
   app.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => { homeTab = b.dataset.tab; store.set("ar1_tab", homeTab); render(); }));
   app.querySelectorAll("[data-news]").forEach(b => b.addEventListener("click", () => { newsAll = true; render(); }));
@@ -2806,24 +1483,13 @@ function render(){
   paintAllBlocks(app);
   window.scrollTo(0, 0);
 }
-$("#backBtn").addEventListener("click", () => { if (adminPreviewActive()) { exitAdminPreview(); return; } if (history.length > 1) history.back(); else location.hash = "#/"; });
-$("#ttlHome").addEventListener("click", () => { if (adminPreviewActive()) { exitAdminPreview(); return; } location.hash = "#/"; });
+$("#backBtn").addEventListener("click", () => { if (history.length > 1) history.back(); else location.hash = "#/"; });
+$("#ttlHome").addEventListener("click", () => { location.hash = "#/"; });
 $("#favBtn").addEventListener("click", () => { location.hash = "#/favoritos"; });
 $("#setBtn").addEventListener("click", () => { location.hash = "#/ajustes"; });
 window.addEventListener("hashchange", render);
-  const sb = $("#searchBtn"); if(sb) sb.addEventListener("click", () => { location.hash = "#/buscar"; });
 applyAccent();
-applyFontSize();
 render();
 </script>
-
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); });
-}
-</script>
-
-<!-- ttsbar removido: se usa voz original de jw.org -->
-
 </body>
 </html>
