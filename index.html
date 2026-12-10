@@ -179,15 +179,55 @@ body.pubopen #bottomnav{display:none}
 /* Párrafo destacado del relato (línea marcada con "> " en el texto):
    línea vertical dorada a la izquierda, como en el libro. */
 .blk.hl{border-left:4px solid #b48a1e;padding-left:16px;font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.6}
+/* Menú ⋮ (tres puntos), estilo JW Library. */
+#topmenu{position:fixed;top:56px;right:10px;z-index:80;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px rgba(10,20,40,.22);min-width:240px;padding:6px;display:none}
+#topmenu.open{display:block}
+#topmenu button{display:block;width:100%;text-align:left;background:none;border:0;padding:12px 12px;font-size:15.5px;font-weight:600;color:var(--ink);cursor:pointer;border-radius:9px}
+#topmenu button:active{background:#f1eef7}
+#topmenu button.on{color:var(--accent)}
+#topmenu .tm-note{padding:10px 12px;font-size:14.5px;color:var(--muted);line-height:1.45}
+#topmenu .tm-fonts{display:flex;gap:8px;padding:6px 12px 10px}
+#topmenu .tm-fonts button{flex:1;text-align:center;border:1.5px solid var(--line);border-radius:10px;padding:8px 4px}
+#topmenu .tm-fonts button.on{border-color:var(--accent);color:var(--accent)}
+/* Audífono junto al título del estudio (reproduce el capítulo del libro). */
+.title-audio{background:none;border:0;padding:2px 4px;cursor:pointer;color:var(--navy);vertical-align:-5px;display:inline-flex}
+.title-audio svg{width:26px;height:26px;display:block}
+/* Encabezado del capítulo estilo libro: cinta + número/nombre/página. */
+.chband{height:26px;margin:2px -16px 0}
+.chhead{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid;padding:10px 0 8px}
+.chnum{background:#f6d9d9;padding:2px 9px;font-weight:800;font-size:21px;line-height:1.2}
+.chname{font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:21px}
+.chpage{margin-left:auto;font-size:17px;color:var(--muted);font-weight:600}
+/* Panel de multimedia del capítulo. */
+.mmodal{position:fixed;inset:0;z-index:90;background:rgba(10,20,40,.45);display:flex;align-items:flex-end;justify-content:center}
+.mmodal[hidden]{display:none}
+.mmodal .mcard{background:#fff;border-radius:18px 18px 0 0;width:100%;max-width:720px;max-height:82vh;overflow:auto;padding:16px 16px 26px}
+.mmodal h2{font-size:18px;margin:4px 0 10px}
+.mmodal .mthumbs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.mmodal .mthumbs button{border:1.5px solid var(--line);border-radius:12px;padding:0;overflow:hidden;cursor:pointer;background:#fff;width:46%}
+.mmodal .mthumbs img{display:block;width:100%;height:auto}
+.mmodal .mthumbs span{display:block;padding:8px 10px;font-size:14.5px;font-weight:600;text-align:left}
+.mmodal .listenbtn{width:100%;margin:8px 0 0}
+/* Aviso corto (p. ej. «Enlace copiado.»). */
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(8px);background:#222;color:#fff;padding:10px 16px;border-radius:999px;font-size:15px;font-weight:600;z-index:120;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:86vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* Pantalla completa: la lectura ocupa toda la pantalla. */
+:fullscreen #bottomnav{display:none}
+/* Impresión del estudio: solo el contenido. */
+@media print{
+  header,#bottomnav,#pubbar,#topmenu,.mmodal,.title-audio,.listenbtn,.weeknav,.notebox,#backBtn{display:none !important}
+  main{padding:0;max-width:none}
+  body{background:#fff}
+}
 </style>
 </head>
 <body>
 <header>
   <button class="icobtn" id="backBtn" aria-label="Atrás" style="display:none">←</button>
   <div class="ttl" id="ttlHome"><span class="home-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span><span class="ttl-txt">Ayudas para las Reuniones</span></div>
-  <button class="icobtn" id="favBtn" aria-label="Favoritos" title="Favoritos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
-  <button class="icobtn" id="setBtn" aria-label="Ajustes" title="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  <button class="icobtn" id="menuBtn" aria-label="Opciones" title="Opciones"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>
 </header>
+<div id="topmenu" role="menu" aria-label="Opciones"></div>
 <main id="app"></main>
 
 <nav id="bottomnav" aria-label="Secciones principales">
@@ -985,18 +1025,12 @@ function toggleFav(id, title, route){
   else FAVS.push({id, title, route});
   store.set("ar1_favs", FAVS);
 }
-function screenBar(id, title, route){
-  return '<div class="screenbar"><span class="sp"></span>' +
-    '<button class="bmk' + (isFav(id) ? " on" : "") + '" id="bmkBtn">' + (isFav(id) ? "🔖 Guardado" : "🔖 Guardar") + "</button></div>";
-}
 function noteBox(id){
   return '<div class="notebox"><label for="noteTa">Mi nota</label>' +
     '<textarea id="noteTa" placeholder="Escribe tu nota personal…">' + esc(NOTES[id] || "") + "</textarea>" +
     '<div class="saved" id="noteSaved"></div></div>';
 }
 function bindScreen(id, title, route){
-  const b = $("#bmkBtn");
-  if (b) b.addEventListener("click", () => { toggleFav(id, title, route); b.classList.toggle("on", isFav(id)); b.textContent = isFav(id) ? "🔖 Guardado" : "🔖 Guardar"; });
   const ta = $("#noteTa");
   if (ta) ta.addEventListener("input", () => {
     NOTES[id] = ta.value; store.set("ar1_notes", NOTES);
@@ -1107,8 +1141,8 @@ function homeHTML(){
     newsHTML() +
     '<div class="foot">Fuentes oficiales: JW.ORG y la Biblioteca en Línea Watchtower</div>';
 }
-function head(title, sub){
-  return "<h1 class=\"screen\">" + esc(title) + "</h1>" + (sub ? '<div class="meta">' + sub + "</div>" : "");
+function head(title, sub, extra){
+  return "<h1 class=\"screen\">" + esc(title) + (extra || "") + "</h1>" + (sub ? '<div class="meta">' + sub + "</div>" : "");
 }
 function chips(arr){ return arr.map(c => '<span class="chip">' + c + "</span>").join(""); }
 
@@ -1193,8 +1227,7 @@ function atalayaBtnHTML(wk, wi){
    muestran una nota sencilla, sin errores, con la lista de semanas. */
 function sinContenidoHTML(section, wi, icon, title, smallFn){
   const wk = WEEKS[wi], id = section + wkSuffix(wi);
-  return screenBar(id, title, wkRoute(section, wi)) +
-    head(title, chips([wk.range])) +
+  return head(title, chips([wk.range])) +
     (section !== "atalaya" ? guiaBtnHTML(wk, wi) : "") +
     '<div class="empty">Sin contenido para esta semana.</div>' +
     weeksListHTML(section, wi, icon, smallFn) +
@@ -1204,8 +1237,7 @@ function tesorosHTML(wi){
   wi = resolveWi(wi);
   const wk = WEEKS[wi], t = wk.tesoros, p = wkPrefix(wi), id = "tesoros" + wkSuffix(wi);
   if (!t) return sinContenidoHTML("tesoros", wi, "📖", "Tesoros de la Biblia", w2 => w2.tesoros ? w2.tesoros.title : "Sin contenido");
-  return screenBar(id, "Tesoros de la Biblia", wkRoute("tesoros", wi)) +
-    head("Tesoros de la Biblia", chips([wk.range, "Lectura: " + t.reading, t.duration])) +
+  return head("Tesoros de la Biblia", chips([wk.range, "Lectura: " + t.reading, t.duration])) +
     guiaBtnHTML(wk, wi) +
     "<h1 class=\"screen\" style=\"font-size:20px\">" + esc(t.title) + "</h1>" +
     (t.image ? oneImg(t.image, t.imageCaption, t.title) : "") +
@@ -1274,8 +1306,7 @@ function perlasHTML(wi){
   }).join("");
   /* Párrafo de cierre de la semana, al final, en la misma tarjeta .pearl. */
   if (wk.perlasClosing) items += '<div class="pearl">' + blocks(wk.perlasClosing, base + "cierre") + "</div>";
-  return screenBar("perlas","Busquemos perlas escondidas","#/perlas") +
-    head("Busquemos perlas escondidas", chips([wk.range, list.length + " perlas"])) + guiaBtnHTML(wk, wi) + items +
+  return head("Busquemos perlas escondidas", chips([wk.range, list.length + " perlas"])) + guiaBtnHTML(wk, wi) + items +
     weeksListHTML("perlas", wi, "💎", w2 => (w2.perlas ? w2.perlas.length : 0) + " perlas") +
     noteBox("perlas");
 }
@@ -1283,8 +1314,7 @@ function vidaHTML(wi){
   wi = resolveWi(wi);
   const wk = WEEKS[wi], v = wk.vida, p = wkPrefix(wi), id = "vida" + wkSuffix(wi);
   if (!v) return sinContenidoHTML("vida", wi, "👥", "Nuestra vida cristiana", w2 => w2.vida ? w2.vida.title : "Sin contenido");
-  let h = screenBar(id, "Nuestra vida cristiana", wkRoute("vida", wi)) +
-    head("Nuestra vida cristiana", chips([wk.range, v.subtitle, v.duration])) +
+  let h = head("Nuestra vida cristiana", chips([wk.range, v.subtitle, v.duration])) +
     guiaBtnHTML(wk, wi) +
     "<h1 class=\"screen\" style=\"font-size:20px\">" + esc(v.title) + "</h1>";
   if (v.image && v.imageAfterSection == null) h += oneImg(v.image, v.imageCaption, v.imageAlt || v.title);
@@ -1318,16 +1348,17 @@ function estudioHTML(wi){
     if (it.image && it.sub) h += imgHTML(it.image, it.group || e0.chapter);
     return h;
   }).join("");
-  return screenBar(id, "Estudio bíblico de la congregación", wkRoute("estudio", wi)) +
-    head("Estudio bíblico de la congregación", chips([wk.range])) +
-    guiaBtnHTML(wk, wi) +
-    libroBtnHTML(wk, wi) +
-    "<h1 class=\"screen\" style=\"font-size:20px\">" + esc(e0.book) + " — " + esc(e0.chapter) + "</h1>" +
+  const audioBtn = (e0.audioLibro) ? '<button class="title-audio" data-pubaudio="libro" data-wi="' + wi + '" aria-label="Escuchar el capítulo">' + ICO_HEADPHONES + "</button>" : "";
+  const titleH1 = (e0.title) ? "<h1 class=\"screen\" style=\"font-size:24px\">" + esc(e0.title) + "</h1>" : "<h1 class=\"screen\" style=\"font-size:20px\">" + esc(e0.book) + " — " + esc(e0.chapter) + "</h1>";
+  return head("Estudio bíblico de la congregación", chips([wk.range]), audioBtn) +
+    chHeadHTML(e0) +
+    titleH1 +
     (e0.intro ? blocks(e0.intro, p + "est-intro") : "") +
     (e0.image ? imgHTML(e0.image, e0.chapter) : "") +
     (e0.reading ? "<h2 class=\"sec\">Lea el relato bíblico</h2>" + blocks(e0.reading, p + "est-lectura") : "") + items +
     weekNavHTML("estudio", wi) +
-    noteBox(id);
+    noteBox(id) +
+    mediaModalHTML(wk, wi);
 }
 function discursoHTML(wi){
   wi = resolveWi(wi);
@@ -1342,8 +1373,7 @@ function discursoHTML(wi){
   const metaChips = [];
   if (d.number) metaChips.push("Conferencia pública n.º " + d.number);
   if (d.duration) metaChips.push(d.duration);
-  return screenBar(id, "Discurso público", wkRoute("discurso", wi)) +
-    head("Discurso público", chips([wk.range])) +
+  return head("Discurso público", chips([wk.range])) +
     guiaBtnHTML(wk, wi) +
     (rows ? '<div class="kv">' + rows + "</div>" : "") +
     (metaChips.length ? '<div class="meta">' + chips(metaChips) + "</div>" : "") +
@@ -1375,8 +1405,7 @@ function atalayaHTML(wi){
     }
     return h;
   }).join("");
-  return screenBar(id, "Estudio de La Atalaya", wkRoute("atalaya", wi)) +
-    head("Estudio de La Atalaya", chips([a0.dateLabel])) +
+  return head("Estudio de La Atalaya", chips([a0.dateLabel])) +
     "<h1 class=\"screen\" style=\"font-size:20px\">" + esc(a0.title) + "</h1>" +
     atalayaBtnHTML(wk, wi) +
     blocks(a0.themeText, bp + "ata-tema") + ps +
@@ -1398,8 +1427,7 @@ function textoHTML(d){
     if (imgs.length > 1 && d.example) extraImgs = imgs.slice(1).map(s => imgFig(s, d.ref)).join("");
     else if (imgs.length > 1) mainImg += imgs.slice(1).map(s => imgFig(s, d.ref)).join("");
   }
-  let h = screenBar(id, "Texto diario — " + d.label, "#/texto/" + d.date) +
-    head(d.label, chips([d.weekday])) +
+  let h = head(d.label, chips([d.weekday])) +
     blocks(d.verse, id + "-verse") +
     '<div class="pref" style="font-weight:700;font-size:19px">' + linkify(esc(d.ref)) + "</div>" +
     (d.link ? '<div style="margin:12px 0 4px"><a class="jwlink" href="' + esc(d.link) + '" target="_blank" rel="noopener">Ver en JW.org</a></div>' : "") +
@@ -1421,8 +1449,7 @@ function ilustracionHTML(x, i){
   const id = "ilus-" + i;
   const field = (label, text, key) => text ? "<h2 class=\"sec\">" + label + "</h2>" + blocks(text, id + "-" + key) : "";
   const fullTitle = (x.num ? "N.º " + x.num + " — " : "") + x.title;
-  return screenBar(id, "Ilustración — " + x.title, "#/ilustracion/" + i) +
-    head(fullTitle) +
+  return head(fullTitle) +
     "<h2 class=\"sec\">TÍTULO</h2>" + blocks(fullTitle.toUpperCase(), id + "-tit") +
     (x.images ? x.images.map(s => imgFig(s, x.title)).join("") : "") +
     field("EJEMPLO", x.example, "eje") +
@@ -1447,7 +1474,7 @@ function sugerenciasHTML(){
     '<p id="sugOk" style="color:var(--accent);font-weight:700"></p>' + list;
 }
 function favoritosHTML(){
-  if (!FAVS.length) return head("Favoritos") + '<div class="empty">Todavía no tienes favoritos.<br>Toca «Guardar» en cualquier pantalla para agregarla aquí.</div>';
+  if (!FAVS.length) return head("Favoritos") + '<div class="empty">Todavía no tienes favoritos.<br>Toca «Marcadores» en el menú ⋮ de cualquier pantalla para agregarla aquí.</div>';
   const rows = FAVS.map(f =>
     '<button class="row" data-go="' + esc(f.route) + '"><span class="ric">🔖</span><span>' + esc(f.title) + '</span><span class="arr">›</span></button>').join("");
   return head("Favoritos") + '<div class="card">' + rows + "</div>";
@@ -1509,6 +1536,158 @@ function reunionesHTML(){
 
 /* ================= Enrutado ================= */
 const app = $("#app");
+/* ================= Menú ⋮ (tres puntos), estilo JW Library ================= */
+/* Pantalla actual (para «Marcadores» e «Historial»). */
+let curFav = {id:"scr:inicio", title:"Ayudas para las Reuniones", route:""};
+let pendingMedia = false;
+let toastTimer = null;
+function toast(msg){
+  let t = document.getElementById("toast");
+  if (!t){ t = document.createElement("div"); t.id = "toast"; document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+function recordHist(title, route){
+  try{
+    const list = store.get("ar1_hist", []);
+    if (list.length && list[0].route === route) return;
+    list.unshift({title:title, route:route, ts:Date.now()});
+    store.set("ar1_hist", list.slice(0, 12));
+  }catch(e){}
+}
+function historialHTML(){
+  const list = store.get("ar1_hist", []);
+  if (!list.length) return head("Historial") + '<div class="empty">Todavía no hay historial.</div>';
+  const rows = list.map(en => {
+    const d = new Date(en.ts);
+    const fecha = d.toLocaleDateString("es-MX", {day:"numeric", month:"short"}) + " · " + d.toLocaleTimeString("es-MX", {hour:"2-digit", minute:"2-digit"});
+    return '<button class="row" data-go="' + esc(en.route) + '"><span class="ric">🕐</span><span>' + esc(en.title) + "<small>" + esc(fecha) + '</small></span><span class="arr">›</span></button>';
+  }).join("");
+  return head("Historial", chips([list.length + (list.length === 1 ? " visita" : " visitas")])) + '<div class="card">' + rows + "</div>";
+}
+function menuItemsHTML(){
+  const saved = isFav(curFav.id);
+  return '<button data-m="marcadores">' + (saved ? "✓ Marcadores" : "Marcadores") + "</button>" +
+    '<button data-m="idiomas">Idiomas</button>' +
+    '<button data-m="nota">Añadir nota</button>' +
+    '<button data-m="media">Multimedia</button>' +
+    '<button data-m="historial">Historial</button>' +
+    '<button data-m="compartir">Compartir enlace</button>' +
+    '<button data-m="impresa">Edición impresa</button>' +
+    '<button data-m="letra">Formato de la letra</button>' +
+    '<button data-m="pantalla">Pantalla completa</button>';
+}
+function bindMenuButtons(m){
+  m.querySelectorAll("[data-m]").forEach(b => b.addEventListener("click", () => menuAction(b.dataset.m)));
+}
+function toggleMenu(){
+  const m = document.getElementById("topmenu"); if (!m) return;
+  if (m.classList.contains("open")){ closeMenu(); return; }
+  m.innerHTML = menuItemsHTML();
+  bindMenuButtons(m);
+  m.classList.add("open");
+}
+function closeMenu(){ const m = document.getElementById("topmenu"); if (m) m.classList.remove("open"); }
+function applyFontSize(){
+  const k = store.get("ar1_fontsize", "m");
+  const z = k === "s" ? 0.92 : k === "l" ? 1.12 : 1;
+  const a = document.getElementById("app"); if (a) a.style.zoom = z;
+}
+function setFontSize(k){ store.set("ar1_fontsize", k); applyFontSize(); }
+function copyText(t){
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+  const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta); return Promise.resolve();
+}
+function shareAction(){
+  const url = location.href;
+  if (navigator.share){
+    navigator.share({title: document.title, text: "Estudio bíblico de la congregación", url: url}).catch(() => {});
+  } else {
+    copyText(url).then(() => toast("Enlace copiado.")).catch(() => toast("Enlace copiado."));
+  }
+}
+function fullscreenAction(){
+  if (document.fullscreenElement){ document.exitFullscreen().catch(() => {}); }
+  else if (document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen().catch(() => {}); }
+}
+function addNoteAction(){
+  const ta = document.getElementById("noteTa");
+  if (!ta){ toast("Esta pantalla no tiene nota."); return; }
+  ta.scrollIntoView({behavior:"smooth", block:"center"});
+  ta.focus();
+}
+function openMediaAction(){
+  const modal = document.getElementById("mediaModal");
+  if (modal){ modal.hidden = false; return; }
+  pendingMedia = true;
+  location.hash = "#/estudio";
+}
+function menuAction(act){
+  const m = document.getElementById("topmenu");
+  if (act === "marcadores"){
+    toggleFav(curFav.id, curFav.title, curFav.route);
+    if (m){ m.innerHTML = menuItemsHTML(); bindMenuButtons(m); }
+    return;
+  }
+  if (act === "idiomas"){
+    if (m){
+      m.innerHTML = '<div class="tm-note">Este contenido solo está disponible en español por ahora.</div><button data-m="volver">Volver</button>';
+      bindMenuButtons(m);
+    }
+    return;
+  }
+  if (act === "volver"){
+    if (m){ m.innerHTML = menuItemsHTML(); bindMenuButtons(m); }
+    return;
+  }
+  if (act === "letra"){
+    if (m){
+      const cur = store.get("ar1_fontsize", "m");
+      const btn = (k, size, label) => '<button data-fs="' + k + '" class="' + (cur === k ? "on" : "") + '" style="font-size:' + size + 'px" title="' + label + '">A</button>';
+      m.innerHTML = '<div class="tm-note">Tamaño de la letra</div><div class="tm-fonts">' +
+        btn("s", 13, "Pequeña") + btn("m", 17, "Mediana") + btn("l", 22, "Grande") + "</div>" +
+        '<button data-m="volver">Volver</button>';
+      m.querySelectorAll("[data-fs]").forEach(b => b.addEventListener("click", () => { setFontSize(b.dataset.fs); menuAction("letra"); }));
+      bindMenuButtons(m);
+    }
+    return;
+  }
+  closeMenu();
+  if (act === "nota") addNoteAction();
+  else if (act === "media") openMediaAction();
+  else if (act === "historial") location.hash = "#/historial";
+  else if (act === "compartir") shareAction();
+  else if (act === "impresa") window.print();
+  else if (act === "pantalla") fullscreenAction();
+}
+/* Panel de multimedia del capítulo (se renderiza dentro del estudio). */
+function mediaModalHTML(wk, wi){
+  const e0 = wk.estudio; if (!e0) return "";
+  const imgs = (e0.items || []).filter(it => it.image);
+  const thumbs = imgs.map((it, j) =>
+    '<button data-media-img="' + esc(it.image) + '"><img src="' + esc(it.image) + '" alt="" loading="lazy"><span>Imagen ' + String.fromCharCode(65 + j) + "</span></button>").join("");
+  return '<div class="mmodal" id="mediaModal" hidden><div class="mcard">' +
+    "<h2>Multimedia del capítulo</h2>" +
+    (thumbs ? '<div class="mthumbs">' + thumbs + "</div>" : "") +
+    (e0.audioLibro ? '<button class="listenbtn" data-pubaudio="libro" data-wi="' + wi + '">' + ICO_HEADPHONES + "<span>Escuchar el capítulo</span></button>" : "") +
+    (wk.audioGuia ? '<button class="listenbtn" data-pubaudio="guia" data-wi="' + wi + '">' + ICO_HEADPHONES + "<span>Escuchar la guía</span></button>" : "") +
+    '<button class="primary" data-media-close style="margin-top:12px">Cerrar</button>' +
+    "</div></div>";
+}
+/* Encabezado del capítulo estilo libro (cinta + número/nombre/página). */
+function chHeadHTML(e0){
+  if (!e0 || e0.num == null || !e0.name || !e0.color) return "";
+  const c = esc(e0.color);
+  return '<div class="chband" style="background:' + c + '"></div>' +
+    '<div class="chhead" style="border-color:' + c + '">' +
+    '<span class="chnum" style="color:' + c + '">' + esc(String(e0.num)) + "</span>" +
+    '<span class="chname" style="color:' + c + '">' + esc(e0.name) + "</span>" +
+    (e0.page != null ? '<span class="chpage">' + esc(String(e0.page)) + "</span>" : "") +
+    "</div>";
+}
 function render(){
   hideBar(); closeVerse();
   imgSeq = 0;
@@ -1527,6 +1706,7 @@ function render(){
   else if (r === "biblia"){ html = proximaHTML("Biblia"); }
   else if (r === "biblioteca"){ html = proximaHTML("Biblioteca"); }
   else if (r === "estudio-personal"){ html = favoritosHTML(); }
+  else if (r === "historial"){ html = historialHTML(); }
   else if (r === "textos"){ html = textosHTML(); }
   else if (r === "texto"){ const d = DATA.daily.find(x => x.date === parts[1]); html = d ? textoHTML(d) : textosHTML(); if (d) bind = () => bindScreen("texto-" + d.date, "Texto diario — " + d.label, "#/texto/" + d.date); }
   else if (r === "ilustraciones"){ html = ilustracionesHTML(); }
@@ -1553,6 +1733,11 @@ function render(){
     }; }
   else { html = homeHTML(); }
   app.innerHTML = html;
+  /* Pantalla actual (para «Marcadores» e «Historial») + registro de visitas. */
+  const h1 = app.querySelector("h1.screen");
+  const routeKey = h.replace(/^#\/?/, "") || "inicio";
+  curFav = {id:"scr:" + routeKey, title: h1 ? h1.textContent.trim() : "Ayudas para las Reuniones", route: h || "#/"};
+  if (r !== "historial") recordHist(curFav.title, curFav.route);
   /* Barra inferior: marca la pestaña activa según la ruta. */
   const navKey = r === "" ? "inicio"
     : ["tesoros","perlas","vida","estudio","discurso","atalaya","reuniones"].indexOf(r) >= 0 ? "reuniones"
@@ -1568,19 +1753,29 @@ function render(){
     if (b.dataset.pubaudio === "atalaya") playPubAudio(w2.audioAtalaya, "La Atalaya — " + w2.range);
     else if (b.dataset.pubaudio === "libro") playPubAudio(w2.estudio && w2.estudio.audioLibro, "Seamos valientes — " + (w2.estudio ? w2.estudio.chapter : w2.range));
     else playPubAudio(w2.audioGuia, "Guía de actividades — " + w2.range);
+    const md = b.closest(".mmodal"); if (md) md.hidden = true;
   }));
   app.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => { homeTab = b.dataset.tab; store.set("ar1_tab", homeTab); render(); }));
   app.querySelectorAll("[data-news]").forEach(b => b.addEventListener("click", () => { newsAll = true; render(); }));
+  app.querySelectorAll(".mmodal").forEach(m => m.addEventListener("click", (e) => { if (e.target === m) m.hidden = true; }));
+  app.querySelectorAll("[data-media-close]").forEach(b => b.addEventListener("click", () => { const md = document.getElementById("mediaModal"); if (md) md.hidden = true; }));
+  app.querySelectorAll("[data-media-img]").forEach(b => b.addEventListener("click", () => {
+    const md = document.getElementById("mediaModal"); if (md) md.hidden = true;
+    const img = app.querySelector('.cimg[src="' + b.dataset.mediaImg + '"]');
+    if (img) img.scrollIntoView({behavior:"smooth", block:"center"});
+  }));
   if (bind) bind();
   paintAllBlocks(app);
   window.scrollTo(0, 0);
+  if (pendingMedia){ pendingMedia = false; const md = document.getElementById("mediaModal"); if (md) md.hidden = false; }
 }
 $("#backBtn").addEventListener("click", () => { if (history.length > 1) history.back(); else location.hash = "#/"; });
 $("#ttlHome").addEventListener("click", () => { location.hash = "#/"; });
-$("#favBtn").addEventListener("click", () => { location.hash = "#/favoritos"; });
-$("#setBtn").addEventListener("click", () => { location.hash = "#/ajustes"; });
+$("#menuBtn").addEventListener("click", (e) => { e.stopPropagation(); toggleMenu(); });
+document.addEventListener("click", (e) => { const m = $("#topmenu"); if (m && m.classList.contains("open") && !m.contains(e.target)) closeMenu(); });
 window.addEventListener("hashchange", render);
 applyAccent();
+applyFontSize();
 render();
 </script>
 </body>
