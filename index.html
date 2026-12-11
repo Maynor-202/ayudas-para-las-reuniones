@@ -146,7 +146,8 @@ a.pubref{color:#2a6ebb;font-weight:700;text-decoration:underline;cursor:pointer}
 .pubhead{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;position:sticky;top:0;background:#fff;padding:8px 0}
 .pubthumb{width:64px;height:64px;border-radius:4px;flex:none;background:#5b2d8e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
 .pubthumbimg{width:64px;height:64px;object-fit:cover;border-radius:4px;flex:none}
-.songrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #e3e6ee;padding:12px 2px;font-size:16.5px;font-weight:700;color:#2a6ebb;cursor:pointer}
+.songrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #e3e6ee;padding:12px 2px;font-size:16.5px;font-weight:700;color:var(--ink);cursor:pointer}
+.songblue{color:#2a6ebb}
 .songrow .arr{margin-left:auto;color:#9aa3b2;font-size:20px;font-weight:400}
 .pubtitle{color:#2a6ebb;font-weight:800;font-size:18px;line-height:1.3}
 .pubtitle a{color:#2a6ebb;text-decoration:none}
@@ -1309,7 +1310,8 @@ function sinContenidoHTML(section, wi, icon, title, smallFn){
 function songHTML(t, wi){
   if (!t || !t.song) return "";
   const s = t.song;
-  return '<button class="songrow" data-go="#/cancion/' + wi + '">\u266b ' + esc(s.label) + '</button>';
+  const label = esc(s.label).replace(/^(Canción \d+)/, '<span class="songblue">$1</span>');
+  return '<button class="songrow" data-go="#/cancion/' + wi + '">\u266b ' + label + '</button>';
 }
 function songPageHTML(wi){
   wi = resolveWi(wi);
