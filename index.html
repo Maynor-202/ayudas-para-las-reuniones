@@ -143,8 +143,11 @@ a.wol{display:inline-block;background:var(--accent);color:#fff;text-decoration:n
 /* Referencias a publicaciones: enlaces azules como en wol.jw.org. */
 a.pubref{color:#2a6ebb;font-weight:700;text-decoration:underline;cursor:pointer}
 /* Ventana «Referencias a publicaciones»: como wol.jw.org, tamaño fijo con scroll interno. */
-.pubhead{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+.pubhead{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;position:sticky;top:0;background:#fff;padding:8px 0}
 .pubthumb{width:64px;height:64px;border-radius:4px;flex:none;background:#5b2d8e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.pubthumbimg{width:64px;height:64px;object-fit:cover;border-radius:4px;flex:none}
+.songrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #e3e6ee;padding:12px 2px;font-size:16.5px;font-weight:700;color:var(--ink);cursor:pointer}
+.songrow .arr{margin-left:auto;color:#9aa3b2;font-size:20px;font-weight:400}
 .pubtitle{color:#2a6ebb;font-weight:800;font-size:18px;line-height:1.3}
 .pubtitle a{color:#2a6ebb;text-decoration:none}
 .pubname{color:#2a6ebb;font-size:15px;margin-top:4px}
@@ -410,11 +413,11 @@ function linkify(escapedText){
    (it "Jefté" párr. 2), (w16.04 5-9). Se convierten en enlaces azules que abren la
    ventana flotante «Referencias a publicaciones», igual que en wol.jw.org. --- */
 const PUBREFS = {
-  "rr 54 párr. 9": {pub:"Adoración pura de Jehová: ¡por fin restaurada!", title:"\u201cVe las cosas malas y d\u2026\u201d", q:"9, 10. ¿Cómo nos sirve de advertencia lo que hicieron aquellos idólatras en el templo?", body:"9 Y a nosotros, ¿cómo nos sirve de advertencia lo que hicieron aquellos idólatras en el templo? Si queremos darle a Jehová devoción exclusiva, tenemos que obedecer este mandato: \u201cHuyan de la idolatría\u201d (1 Cor. 10:14).", note:"El párrafo continúa en la publicación oficial.", wol:"https://wol.jw.org/es/wol/l/r4/lp-s?q=" + encodeURIComponent("rr 54 párr. 9")},
+  "rr 54 párr. 9": {img:"https://wol.jw.org/es/wol/mp/r4/lp-s/rr/2020/102", pub:"Adoración pura de Jehová: ¡por fin restaurada!", title:"\u201cVe las cosas malas y d\u2026\u201d", q:"9, 10. ¿Cómo nos sirve de advertencia lo que hicieron aquellos idólatras en el templo?", body:"9 Y a nosotros, ¿cómo nos sirve de advertencia lo que hicieron aquellos idólatras en el templo? Si queremos darle a Jehová devoción exclusiva, tenemos que obedecer este mandato: \u201cHuyan de la idolatría\u201d (1 Cor. 10:14).", note:"El párrafo continúa en la publicación oficial.", wol:"https://wol.jw.org/es/wol/l/r4/lp-s?q=" + encodeURIComponent("rr 54 párr. 9")},
   "w04 15/5 6 párrs. 2, 3": {pub:"La Atalaya", title:"La Atalaya, 15 de mayo de 2004, página 6, párrafos 2 y 3", q:"", body:"", note:"El texto de estos párrafos no está guardado en la app. Ábrelo en JW.org con el enlace de arriba.", wol:"https://wol.jw.org/es/wol/l/r4/lp-s?q=" + encodeURIComponent("w04 15/5 6")},
-  "w22.11 5 párrs. 10, 11": {pub:"La Atalaya", title:"Jehová nos ayuda a cumplir nuestro ministerio", q:"10, 11. ¿Qué ayuda necesitamos para cumplir nuestro ministerio, y cómo nos ayudará el espíritu santo?", body:"10 Antes de empezar a predicar, el espíritu santo le dio a Ezequiel las fuerzas que necesitaba. Como Ezequiel, nosotros no podríamos predicar si no fuera por la ayuda del espíritu santo. Satanás lucha contra nosotros para detener la predicación, pero con nuestra predicación lo estamos venciendo. Cada vez que predicamos es una derrota para Satanás. Así que el hecho de que podamos predicar a pesar de la oposición demuestra que el espíritu santo nos está dando fuerzas y que tenemos la aprobación de Jehová. 11 El hecho de que Jehová endureciera el rostro y la frente de Ezequiel nos garantiza algo más: que el espíritu santo nos puede ayudar a superar cualquier obstáculo que se presente en nuestro ministerio. Entonces, ¿qué debemos hacer para seguir recibiendo el espíritu de Dios? Pedirlo en oración con insistencia, con la seguridad de que Jehová nos escuchará.", note:"Texto de los párrafos 10 y 11. El artículo completo está en JW.org con el enlace de arriba.", wol:"https://wol.jw.org/es/wol/d/r4/lp-s/2022640"},
-  "bt 134 párr. 7": {pub:"Demos un testimonio cabal sobre el Reino de Dios", title:"“Razonó con ellos usando las Escrituras”", q:"7. ¿Por qué es tan importante que usemos la Biblia en nuestro ministerio?", body:"7 La Palabra de Dios actúa con poder. Por eso, los cristianos de la actualidad nos basamos en ella siempre, como hicieron Jesús, Pablo y los demás apóstoles. En nuestro ministerio, nosotros también leemos de la Biblia para razonar con la gente, explicarles lo que esta enseña y demostrarles que lo que decimos se basa en las Escrituras. Cuando la usamos constantemente, pueden ver que no les llevamos ideas de nuestra propia cosecha, sino las enseñanzas de Dios.", note:"Texto del párrafo 7. El capítulo completo está en JW.org con el enlace de arriba.", wol:"https://wol.jw.org/es/wol/d/r4/lp-s/1102009061"},
-  "w18.05 19 párrs. 8, 9": {pub:"La Atalaya", title:"Por qué seguimos “llevando mucho fruto”", q:"8, 9. ¿Qué otra razón tenemos para predicar, y por qué nos impulsa a seguir predicando lo que dicen Ezequiel 3:18, 19 y 18:23?", body:"8 Una tercera razón por la que seguimos predicando es que deseamos advertir a la gente. La Biblia dice que Noé fue “predicador de justicia”. Es obvio que el mensaje que predicó incluía la advertencia de que se acercaba una destrucción. Aunque las personas eran indiferentes, Noé cumplió fielmente con la tarea de darles una advertencia. 9 Hoy día, predicamos el Reino para darles a las personas la oportunidad de conocer cuál es la voluntad de Dios para los seres humanos. Al igual que Jehová, deseamos con sinceridad que escuchen el mensaje y sigan viviendo. Al mismo tiempo, predicar de casa en casa y en lugares públicos nos permite advertir al mayor número de personas posible que el Reino de Dios vendrá para poner fin a este mundo malo.", note:"Texto de los párrafos 8 y 9. El artículo completo está en JW.org con el enlace de arriba.", wol:"https://wol.jw.org/es/wol/d/r4/lp-s/2018404"}
+  "w22.11 5 párrs. 10, 11": {img:"https://wol.jw.org/es/wol/mp/r4/lp-s/w22/2022/737", pub:"La Atalaya", title:"Jehová nos ayuda a cumplir nuestro ministerio", q:"10, 11. ¿Qué ayuda necesitamos para cumplir nuestro ministerio, y cómo nos ayudará el espíritu santo?", body:"10 Antes de empezar a predicar, el espíritu santo le dio a Ezequiel las fuerzas que necesitaba. Como Ezequiel, nosotros no podríamos predicar si no fuera por la ayuda del espíritu santo. Satanás lucha contra nosotros para detener la predicación, pero con nuestra predicación lo estamos venciendo. Cada vez que predicamos es una derrota para Satanás. Así que el hecho de que podamos predicar a pesar de la oposición demuestra que el espíritu santo nos está dando fuerzas y que tenemos la aprobación de Jehová. 11 El hecho de que Jehová endureciera el rostro y la frente de Ezequiel nos garantiza algo más: que el espíritu santo nos puede ayudar a superar cualquier obstáculo que se presente en nuestro ministerio. Entonces, ¿qué debemos hacer para seguir recibiendo el espíritu de Dios? Pedirlo en oración con insistencia, con la seguridad de que Jehová nos escuchará.", note:"Texto de los párrafos 10 y 11. El artículo completo está en JW.org con el enlace de arriba.", wol:"https://wol.jw.org/es/wol/d/r4/lp-s/2022640"},
+  "bt 134 párr. 7": {img:"https://wol.jw.org/es/wol/mp/r4/lp-s/bt/2023/213", pub:"Demos un testimonio cabal sobre el Reino de Dios", title:"“Razonó con ellos usando las Escrituras”", q:"7. ¿Por qué es tan importante que usemos la Biblia en nuestro ministerio?", body:"7 La Palabra de Dios actúa con poder. Por eso, los cristianos de la actualidad nos basamos en ella siempre, como hicieron Jesús, Pablo y los demás apóstoles. En nuestro ministerio, nosotros también leemos de la Biblia para razonar con la gente, explicarles lo que esta enseña y demostrarles que lo que decimos se basa en las Escrituras. Cuando la usamos constantemente, pueden ver que no les llevamos ideas de nuestra propia cosecha, sino las enseñanzas de Dios.", note:"Texto del párrafo 7. El capítulo completo está en JW.org con el enlace de arriba.", wol:"https://wol.jw.org/es/wol/d/r4/lp-s/1102009061"},
+  "w18.05 19 párrs. 8, 9": {img:"https://wol.jw.org/es/wol/mp/r4/lp-s/w18/2018/462", pub:"La Atalaya", title:"Por qué seguimos “llevando mucho fruto”", q:"8, 9. ¿Qué otra razón tenemos para predicar, y por qué nos impulsa a seguir predicando lo que dicen Ezequiel 3:18, 19 y 18:23?", body:"8 Una tercera razón por la que seguimos predicando es que deseamos advertir a la gente. La Biblia dice que Noé fue “predicador de justicia”. Es obvio que el mensaje que predicó incluía la advertencia de que se acercaba una destrucción. Aunque las personas eran indiferentes, Noé cumplió fielmente con la tarea de darles una advertencia. 9 Hoy día, predicamos el Reino para darles a las personas la oportunidad de conocer cuál es la voluntad de Dios para los seres humanos. Al igual que Jehová, deseamos con sinceridad que escuchen el mensaje y sigan viviendo. Al mismo tiempo, predicar de casa en casa y en lugares públicos nos permite advertir al mayor número de personas posible que el Reino de Dios vendrá para poner fin a este mundo malo.", note:"Texto de los párrafos 8 y 9. El artículo completo está en JW.org con el enlace de arriba.", wol:"https://wol.jw.org/es/wol/d/r4/lp-s/2018404"}
 };
 function linkifyPub(escapedText){
   let out = escapedText;
@@ -436,12 +439,13 @@ function openPub(disp){
   document.querySelector("#vcardHead .vtitle").textContent = "Referencias a publicaciones";
   document.querySelector("#vcard").setAttribute("aria-label", "Referencias a publicaciones");
   const code = (key.split(" ")[0] || "").toUpperCase();
-  $("#sheetRef").innerHTML = '<div class="pubhead"><div class="pubthumb">' + esc(code) + '</div><div style="min-width:0"><div class="pubtitle"><a target="_blank" rel="noopener" href="' + esc(wol) + '">' + esc(title) + ' \u203a</a></div><div class="pubname">' + esc(pub) + '</div></div></div>';
+  const thumb = (p && p.img) ? '<img class="pubthumbimg" src="' + esc(p.img) + '" alt="">' : '<div class="pubthumb">' + esc(code) + '</div>';
+  $("#sheetRef").innerHTML = '<div class="pubhead">' + thumb + '<div style="min-width:0"><div class="pubtitle"><a target="_blank" rel="noopener" href="' + esc(wol) + '">' + esc(title) + ' \u203a</a></div><div class="pubname">' + esc(pub) + '</div></div></div>';
   if (p && p.q) $("#sheetText").innerHTML = '<div class="pubq">' + esc(p.q) + '</div>' + (p.body ? '<div>' + linkify(esc(p.body)) + '</div>' : "");
   else if (p && p.body) $("#sheetText").innerHTML = '<div>' + linkify(esc(p.body)) + '</div>';
   else $("#sheetText").innerHTML = "";
-  $("#sheetSrc").textContent = (p && p.note) ? p.note : "El texto de esta referencia no está guardado en la app. Ábrelo en JW.org con el enlace de arriba.";
-  $("#sheetLink").innerHTML = '<a class="wolmini" target="_blank" rel="noopener" href="' + esc(wol) + '">Ver en JW.org</a>';
+  $("#sheetSrc").textContent = "";
+  $("#sheetLink").innerHTML = "";
   $("#sheetWrap").classList.add("open"); resetCardPos();
 }
 function normRef(canon){
@@ -1297,12 +1301,22 @@ function sinContenidoHTML(section, wi, icon, title, smallFn){
     weeksListHTML(section, wi, icon, smallFn) +
     noteBox(id);
 }
-function songHTML(t){
+/* Canción oculta: en Tesoros solo se ve la fila "Canción N y oración".
+   Al tocarla se abre su propia página con el tema, el audio y la letra,
+   para que no ocupe espacio debajo de la introducción. */
+function songHTML(t, wi){
   if (!t || !t.song) return "";
   const s = t.song;
+  return '<button class="songrow" data-go="#/cancion/' + wi + '"><span>\u266b ' + esc(s.label) + '</span><span class="arr">›</span></button>';
+}
+function songPageHTML(wi){
+  wi = resolveWi(wi);
+  const wk = WEEKS[wi], t = wk.tesoros;
+  if (!t || !t.song) return sinContenidoHTML("tesoros", wi, "\u266b", "Canción", () => "");
+  const s = t.song;
   const audio = s.audio ? '<audio class="songaudio" controls preload="none" data-pub="' + esc(s.audio.pub) + '" data-issue="' + esc(s.audio.issue) + '" data-track="' + s.audio.track + '"' + (s.audio.fallback ? ' data-fallback="' + esc(s.audio.fallback) + '"' : "") + '></audio>' : "";
-  return '<div class="songblock"><div class="songhead">\u266b ' + esc(s.label) + '</div>' +
-    '<div class="songtitle">' + esc(s.title) + (s.ref ? ' <span class="songref">' + esc(s.ref) + '</span>' : "") + '</div>' +
+  return head("Canción", chips([wk.range])) +
+    '<div class="songblock"><div class="songtitle">' + esc(s.title) + (s.ref ? ' <span class="songref">' + esc(s.ref) + '</span>' : "") + '</div>' +
     audio +
     (s.lyrics ? '<div class="songlyrics">' + esc(s.lyrics) + '</div>' : "") + '</div>';
 }
@@ -1311,7 +1325,7 @@ function tesorosHTML(wi){
   const wk = WEEKS[wi], t = wk.tesoros, p = wkPrefix(wi), id = "tesoros" + wkSuffix(wi);
   if (!t) return sinContenidoHTML("tesoros", wi, "📖", "Tesoros de la Biblia", w2 => w2.tesoros ? w2.tesoros.title : "Sin contenido");
   return head("Tesoros de la Biblia", chips([wk.range, "Lectura: " + t.reading, t.duration])) +
-    songHTML(t) +
+    songHTML(t, wi) +
     '<hr class="jwline">' +
     "<h1 class=\"screen\" style=\"font-size:20px\">" + esc(t.title) + "</h1>" +
     (t.image ? oneImg(t.image, t.imageCaption, t.title) : "") +
@@ -1777,6 +1791,7 @@ function render(){
   else if (r === "estudio"){ const wi = parts[1] === undefined ? CUR : resolveWi(parseInt(parts[1], 10)); html = estudioHTML(wi); bind = () => bindScreen("estudio" + wkSuffix(wi),"Estudio bíblico de la congregación",wkRoute("estudio", wi)); }
   else if (r === "discurso"){ const wi = parts[1] === undefined ? CUR : resolveWi(parseInt(parts[1], 10)); html = discursoHTML(wi); bind = () => bindScreen("discurso" + wkSuffix(wi),"Discurso público",wkRoute("discurso", wi)); }
   else if (r === "atalaya"){ const wi = parts[1] === undefined ? CUR : resolveWi(parseInt(parts[1], 10)); html = atalayaHTML(wi); bind = () => bindScreen("atalaya" + wkSuffix(wi),"Estudio de La Atalaya",wkRoute("atalaya", wi)); }
+  else if (r === "cancion"){ const wi = parts[1] === undefined ? CUR : resolveWi(parseInt(parts[1], 10)); html = songPageHTML(wi); }
   else if (r === "reuniones"){ html = reunionesHTML(); }
   else if (r === "biblia"){ html = proximaHTML("Biblia"); }
   else if (r === "biblioteca"){ html = proximaHTML("Biblioteca"); }
