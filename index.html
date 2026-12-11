@@ -48,8 +48,8 @@ main{max-width:720px;margin:0 auto;padding:16px 16px 100px}
 .thought{padding:16px}
 .thought .k{color:var(--muted);font-weight:700;letter-spacing:.05em;font-size:13px;text-transform:uppercase}
 .thought .q{font-size:18.5px;font-style:italic;margin:10px 0 8px}
-img.cimg{display:block;width:100%;height:auto;border-radius:16px}
-figure.cfig{margin:12px 0}
+img.cimg{display:block;width:100%;height:auto;border-radius:0}
+figure.cfig{margin:12px -16px}
 figure.cfig figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
 .jwlink{display:inline-block;padding:9px 16px;border:1.5px solid var(--accent);color:var(--accent);border-radius:999px;font-weight:600;font-size:14.5px;text-decoration:none;background:#fff}
 .jwlink:active{background:#f1e9f6}
@@ -131,7 +131,7 @@ a.wolmini{color:var(--accent);font-weight:700;text-decoration:none;font-size:15p
 a.wol{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:11px 16px;border-radius:10px}
 
 /* Línea fina divisoria estilo JW Library (reemplaza al botón «Escuchar la guía»). */
-.jwline{border:0;border-top:1px solid #c9cedb;margin:2px 0 14px}
+.jwline{border:0;border-top:3px solid #c9cedb;margin:2px 0 14px}
 /* Canción al principio de Tesoros: letra y reproductor dentro de la app. */
 .songblock{margin:0 0 4px}
 .songhead{font-weight:800;font-size:16px}
@@ -411,13 +411,18 @@ function linkify(escapedText){
    ventana flotante «Referencias a publicaciones», igual que en wol.jw.org. --- */
 const PUBREFS = {
   "rr 54 párr. 9": {pub:"Adoración pura de Jehová: ¡por fin restaurada!", title:"\u201cVe las cosas malas y d\u2026\u201d", q:"9, 10. ¿Cómo nos sirve de advertencia lo que hicieron aquellos idólatras en el templo?", body:"9 Y a nosotros, ¿cómo nos sirve de advertencia lo que hicieron aquellos idólatras en el templo? Si queremos darle a Jehová devoción exclusiva, tenemos que obedecer este mandato: \u201cHuyan de la idolatría\u201d (1 Cor. 10:14).", note:"El párrafo continúa en la publicación oficial.", wol:"https://wol.jw.org/es/wol/l/r4/lp-s?q=" + encodeURIComponent("rr 54 párr. 9")},
-  "w04 15/5 6 párrs. 2, 3": {pub:"La Atalaya", title:"La Atalaya, 15 de mayo de 2004, página 6, párrafos 2 y 3", q:"", body:"", note:"El texto de estos párrafos no está guardado en la app. Ábrelo en JW.org con el enlace de arriba.", wol:"https://wol.jw.org/es/wol/l/r4/lp-s?q=" + encodeURIComponent("w04 15/5 6")}
+  "w04 15/5 6 párrs. 2, 3": {pub:"La Atalaya", title:"La Atalaya, 15 de mayo de 2004, página 6, párrafos 2 y 3", q:"", body:"", note:"El texto de estos párrafos no está guardado en la app. Ábrelo en JW.org con el enlace de arriba.", wol:"https://wol.jw.org/es/wol/l/r4/lp-s?q=" + encodeURIComponent("w04 15/5 6")},
+  "w22.11 5 párrs. 10, 11": {pub:"La Atalaya", title:"Jehová nos ayuda a cumplir nuestro ministerio", q:"10, 11. ¿Qué ayuda necesitamos para cumplir nuestro ministerio, y cómo nos ayudará el espíritu santo?", body:"10 Antes de empezar a predicar, el espíritu santo le dio a Ezequiel las fuerzas que necesitaba. Como Ezequiel, nosotros no podríamos predicar si no fuera por la ayuda del espíritu santo. Satanás lucha contra nosotros para detener la predicación, pero con nuestra predicación lo estamos venciendo. Cada vez que predicamos es una derrota para Satanás. Así que el hecho de que podamos predicar a pesar de la oposición demuestra que el espíritu santo nos está dando fuerzas y que tenemos la aprobación de Jehová. 11 El hecho de que Jehová endureciera el rostro y la frente de Ezequiel nos garantiza algo más: que el espíritu santo nos puede ayudar a superar cualquier obstáculo que se presente en nuestro ministerio. Entonces, ¿qué debemos hacer para seguir recibiendo el espíritu de Dios? Pedirlo en oración con insistencia, con la seguridad de que Jehová nos escuchará.", note:"Texto de los párrafos 10 y 11. El artículo completo está en JW.org con el enlace de arriba.", wol:"https://wol.jw.org/es/wol/d/r4/lp-s/2022640"},
+  "bt 134 párr. 7": {pub:"Demos un testimonio cabal sobre el Reino de Dios", title:"“Razonó con ellos usando las Escrituras”", q:"7. ¿Por qué es tan importante que usemos la Biblia en nuestro ministerio?", body:"7 La Palabra de Dios actúa con poder. Por eso, los cristianos de la actualidad nos basamos en ella siempre, como hicieron Jesús, Pablo y los demás apóstoles. En nuestro ministerio, nosotros también leemos de la Biblia para razonar con la gente, explicarles lo que esta enseña y demostrarles que lo que decimos se basa en las Escrituras. Cuando la usamos constantemente, pueden ver que no les llevamos ideas de nuestra propia cosecha, sino las enseñanzas de Dios.", note:"Texto del párrafo 7. El capítulo completo está en JW.org con el enlace de arriba.", wol:"https://wol.jw.org/es/wol/d/r4/lp-s/1102009061"},
+  "w18.05 19 párrs. 8, 9": {pub:"La Atalaya", title:"Por qué seguimos “llevando mucho fruto”", q:"8, 9. ¿Qué otra razón tenemos para predicar, y por qué nos impulsa a seguir predicando lo que dicen Ezequiel 3:18, 19 y 18:23?", body:"8 Una tercera razón por la que seguimos predicando es que deseamos advertir a la gente. La Biblia dice que Noé fue “predicador de justicia”. Es obvio que el mensaje que predicó incluía la advertencia de que se acercaba una destrucción. Aunque las personas eran indiferentes, Noé cumplió fielmente con la tarea de darles una advertencia. 9 Hoy día, predicamos el Reino para darles a las personas la oportunidad de conocer cuál es la voluntad de Dios para los seres humanos. Al igual que Jehová, deseamos con sinceridad que escuchen el mensaje y sigan viviendo. Al mismo tiempo, predicar de casa en casa y en lugares públicos nos permite advertir al mayor número de personas posible que el Reino de Dios vendrá para poner fin a este mundo malo.", note:"Texto de los párrafos 8 y 9. El artículo completo está en JW.org con el enlace de arriba.", wol:"https://wol.jw.org/es/wol/d/r4/lp-s/2018404"}
 };
 function linkifyPub(escapedText){
   let out = escapedText;
   out = out.replace(/\b(rr\s+\d+\s+p\u00e1rr\.\s*\d+)\)/g, (m, ref) => '<a class="pubref" data-pub="' + esc(ref.replace(/\s+/g," ")) + '">' + ref + '</a>)');
   out = out.replace(/\b(w\d{2}\s+\d{1,2}\/\d{1,2}\s+\d+\s+p\u00e1rrs?\.\s*[\d,\s]+?)\)/g, (m, ref) => '<a class="pubref" data-pub="' + esc(ref.replace(/\s+/g," ").trim()) + '">' + ref.trim() + '</a>)');
   out = out.replace(/\b(it\s+&quot;[^&]+?&quot;\s+p\u00e1rr\.\s*\d+)\)/g, (m, ref) => '<a class="pubref" data-pub="' + esc(ref.replace(/&quot;/g,'"').replace(/\s+/g," ")) + '">' + ref + '</a>)');
+  out = out.replace(/\b(w\d{2}\.\d{2}\s+\d+\s+p\u00e1rrs?\.\s*[\d,\s]+?)\)/g, (m, ref) => '<a class="pubref" data-pub="' + esc(ref.replace(/\s+/g," ").trim()) + '">' + ref.trim() + '</a>)');
+  out = out.replace(/\b(bt\s+\d+\s+p\u00e1rr\.\s*\d+)\)/g, (m, ref) => '<a class="pubref" data-pub="' + esc(ref.replace(/\s+/g," ").trim()) + '">' + ref.trim() + '</a>)');
   out = out.replace(/\b(w\d{2}\.\d{2}\s+[\d\-\u2013]+)\)/g, (m, ref) => '<a class="pubref" data-pub="' + esc(ref.replace(/\s+/g," ")) + '">' + ref + '</a>)');
   return out;
 }
