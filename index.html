@@ -106,7 +106,7 @@ button.primary:active{background:var(--accent-dark)}
 #sheetWrap{position:fixed;inset:0;z-index:60;display:none;pointer-events:none}
 #sheetWrap.open{display:block}
 #sheetBg{position:absolute;inset:0;background:rgba(10,16,30,.22)}
-#vcard{position:absolute;left:50%;top:14%;transform:translateX(-50%);width:min(92vw,440px);max-height:84vh;display:flex;flex-direction:column;background:#fff;border-radius:8px;box-shadow:0 18px 50px rgba(10,16,30,.35),0 4px 14px rgba(10,16,30,.18);overflow:hidden;pointer-events:auto}
+#vcard{position:absolute;left:50%;top:14%;transform:translateX(-50%);width:min(92vw,440px);max-height:70vh;display:flex;flex-direction:column;background:#fff;border-radius:8px;box-shadow:0 18px 50px rgba(10,16,30,.35),0 4px 14px rgba(10,16,30,.18);overflow:hidden;pointer-events:auto}
 #vcard.drag{box-shadow:0 26px 64px rgba(10,16,30,.42),0 6px 18px rgba(10,16,30,.2)}
 #vcardHead{background:#4d4d4d;color:#fff;display:flex;align-items:stretch;gap:10px;padding:0 0 0 16px;min-height:50px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;flex:none}
 #vcardHead:active{cursor:grabbing}
@@ -129,6 +129,27 @@ button.primary:active{background:var(--accent-dark)}
 #sheetLink{margin-left:auto;display:flex}
 a.wolmini{color:var(--accent);font-weight:700;text-decoration:none;font-size:15px;white-space:nowrap;padding:6px 2px}
 a.wol{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:11px 16px;border-radius:10px}
+
+/* Línea fina divisoria estilo JW Library (reemplaza al botón «Escuchar la guía»). */
+.jwline{border:0;border-top:1px solid #c9cedb;margin:2px 0 14px}
+/* Canción al principio de Tesoros: letra y reproductor dentro de la app. */
+.songblock{margin:0 0 4px}
+.songhead{font-weight:800;font-size:16px}
+.songhead .songnote{color:var(--muted);font-weight:600}
+.songtitle{font-weight:700;font-size:15.5px;margin:6px 0 8px}
+.songtitle .songref{color:var(--muted);font-weight:600}
+.songaudio{width:100%;margin:0 0 10px}
+.songlyrics{font-size:15.5px;line-height:1.55;white-space:pre-line}
+/* Referencias a publicaciones: enlaces azules como en wol.jw.org. */
+a.pubref{color:#2a6ebb;font-weight:700;text-decoration:underline;cursor:pointer}
+/* Ventana «Referencias a publicaciones»: como wol.jw.org, tamaño fijo con scroll interno. */
+.pubhead{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+.pubthumb{width:64px;height:64px;border-radius:4px;flex:none;background:#5b2d8e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.pubtitle{color:#2a6ebb;font-weight:800;font-size:18px;line-height:1.3}
+.pubtitle a{color:#2a6ebb;text-decoration:none}
+.pubname{color:#2a6ebb;font-size:15px;margin-top:4px}
+.pubq{font-weight:700;font-size:16.5px;line-height:1.45;margin:10px 0}
+.pubnote{font-size:13.5px;color:#8a8f9c;margin-top:10px}
 #sheetSrc{font-size:13px;color:#8a8f9c}
 #sheetSrc:not(:empty){margin-top:10px}
 #hlact{position:fixed;z-index:70;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 7px;display:none;align-items:center;gap:3px;box-shadow:0 4px 16px rgba(20,30,60,.18);min-height:40px;box-sizing:border-box;touch-action:none}
@@ -383,6 +404,40 @@ function linkify(escapedText){
     const canon = canonRef(book, ch, v1, rngCh, rngV, listV);
     return '<a class="ref" data-ref="' + esc(canon) + '" data-disp="' + esc(m) + '">' + m + "</a>";
   });
+}
+
+/* --- Referencias a publicaciones (wol.jw.org): (rr 54 párr. 9), (w04 15/5 6 párrs. 2, 3),
+   (it "Jefté" párr. 2), (w16.04 5-9). Se convierten en enlaces azules que abren la
+   ventana flotante «Referencias a publicaciones», igual que en wol.jw.org. --- */
+const PUBREFS = {
+  "rr 54 párr. 9": {pub:"Adoración pura de Jehová: ¡por fin restaurada!", title:"\u201cVe las cosas malas y d\u2026\u201d", q:"9, 10. ¿Cómo nos sirve de advertencia lo que hicieron aquellos idólatras en el templo?", body:"9 Y a nosotros, ¿cómo nos sirve de advertencia lo que hicieron aquellos idólatras en el templo? Si queremos darle a Jehová devoción exclusiva, tenemos que obedecer este mandato: \u201cHuyan de la idolatría\u201d (1 Cor. 10:14).", note:"El párrafo continúa en la publicación oficial.", wol:"https://wol.jw.org/es/wol/l/r4/lp-s?q=" + encodeURIComponent("rr 54 párr. 9")},
+  "w04 15/5 6 párrs. 2, 3": {pub:"La Atalaya", title:"La Atalaya, 15 de mayo de 2004, página 6, párrafos 2 y 3", q:"", body:"", note:"El texto de estos párrafos no está guardado en la app. Ábrelo en JW.org con el enlace de arriba.", wol:"https://wol.jw.org/es/wol/l/r4/lp-s?q=" + encodeURIComponent("w04 15/5 6")}
+};
+function linkifyPub(escapedText){
+  let out = escapedText;
+  out = out.replace(/\b(rr\s+\d+\s+p\u00e1rr\.\s*\d+)\)/g, (m, ref) => '<a class="pubref" data-pub="' + esc(ref.replace(/\s+/g," ")) + '">' + ref + '</a>)');
+  out = out.replace(/\b(w\d{2}\s+\d{1,2}\/\d{1,2}\s+\d+\s+p\u00e1rrs?\.\s*[\d,\s]+?)\)/g, (m, ref) => '<a class="pubref" data-pub="' + esc(ref.replace(/\s+/g," ").trim()) + '">' + ref.trim() + '</a>)');
+  out = out.replace(/\b(it\s+&quot;[^&]+?&quot;\s+p\u00e1rr\.\s*\d+)\)/g, (m, ref) => '<a class="pubref" data-pub="' + esc(ref.replace(/&quot;/g,'"').replace(/\s+/g," ")) + '">' + ref + '</a>)');
+  out = out.replace(/\b(w\d{2}\.\d{2}\s+[\d\-\u2013]+)\)/g, (m, ref) => '<a class="pubref" data-pub="' + esc(ref.replace(/\s+/g," ")) + '">' + ref + '</a>)');
+  return out;
+}
+function openPub(disp){
+  stopVerseAudio(); vAudioData = null; vaudBtn.hidden = true;
+  const key = String(disp || "").replace(/\s+/g," ").trim();
+  const p = PUBREFS[key];
+  const title = p ? p.title : key;
+  const pub = p ? p.pub : "Publicación";
+  const wol = p ? p.wol : ("https://wol.jw.org/es/wol/l/r4/lp-s?q=" + encodeURIComponent(key));
+  document.querySelector("#vcardHead .vtitle").textContent = "Referencias a publicaciones";
+  document.querySelector("#vcard").setAttribute("aria-label", "Referencias a publicaciones");
+  const code = (key.split(" ")[0] || "").toUpperCase();
+  $("#sheetRef").innerHTML = '<div class="pubhead"><div class="pubthumb">' + esc(code) + '</div><div style="min-width:0"><div class="pubtitle"><a target="_blank" rel="noopener" href="' + esc(wol) + '">' + esc(title) + ' \u203a</a></div><div class="pubname">' + esc(pub) + '</div></div></div>';
+  if (p && p.q) $("#sheetText").innerHTML = '<div class="pubq">' + esc(p.q) + '</div>' + (p.body ? '<div>' + linkify(esc(p.body)) + '</div>' : "");
+  else if (p && p.body) $("#sheetText").innerHTML = '<div>' + linkify(esc(p.body)) + '</div>';
+  else $("#sheetText").innerHTML = "";
+  $("#sheetSrc").textContent = (p && p.note) ? p.note : "El texto de esta referencia no está guardado en la app. Ábrelo en JW.org con el enlace de arriba.";
+  $("#sheetLink").innerHTML = '<a class="wolmini" target="_blank" rel="noopener" href="' + esc(wol) + '">Ver en JW.org</a>';
+  $("#sheetWrap").classList.add("open"); resetCardPos();
 }
 function normRef(canon){
   return String(canon == null ? "" : canon).replace(/\s+/g," ").replace(/,\s*/g,",").trim();
@@ -644,6 +699,8 @@ function fetchVerseOnline(canon, seq, bg){
   });
 }
 function openVerse(canon, disp){
+  document.querySelector("#vcardHead .vtitle").textContent = "Pasaje bíblico citado";
+  document.querySelector("#vcard").setAttribute("aria-label", "Pasaje bíblico citado");
   const seq = ++verseReqSeq;
   stopVerseAudio();
   vAudioData = null; vaudBtn.hidden = true;
@@ -696,7 +753,7 @@ function blocks(text, prefix){
       BLOCKTEXT[bid] = line;
       const isHead = !isHl && line.length > 3 && HEADLINE_RE.test(line) && /[A-ZÁÉÍÓÚÑ]/.test(line);
       const tag = isHl ? 'p class="blk hl"' : (isHead ? 'h4 class="subh blk"' : 'p class="blk"');
-      out.push("<" + tag + ' data-bid="' + bid + '">' + linkify(esc(line)) + (isHead ? "</h4>" : "</p>"));
+      out.push("<" + tag + ' data-bid="' + bid + '">' + linkifyPub(linkify(esc(line))) + (isHead ? "</h4>" : "</p>"));
     });
   });
   return out.join("");
@@ -749,7 +806,7 @@ function wrapRange(el, s, e, color){
 function paintBlock(el){
   const bid = el.dataset.bid;
   if (BLOCKTEXT[bid] == null) return;
-  el.innerHTML = linkify(esc(BLOCKTEXT[bid]));
+  el.innerHTML = linkifyPub(linkify(esc(BLOCKTEXT[bid])));
   const list = (HL[bid] || []).slice().sort((a,b) => a.s - b.s);
   list.forEach(h => wrapRange(el, h.s, h.e, h.c));
 }
@@ -1013,6 +1070,8 @@ document.addEventListener("click", e => {
   }
   const a = t.closest ? t.closest("a.ref") : null;
   if (a){ e.preventDefault(); openVerse(a.dataset.ref, a.dataset.disp); return; }
+  const pa = t.closest ? t.closest("a.pubref") : null;
+  if (pa){ e.preventDefault(); openPub(pa.dataset.pub); return; }
   hideBar();
 });
 
@@ -1233,12 +1292,22 @@ function sinContenidoHTML(section, wi, icon, title, smallFn){
     weeksListHTML(section, wi, icon, smallFn) +
     noteBox(id);
 }
+function songHTML(t){
+  if (!t || !t.song) return "";
+  const s = t.song;
+  const audio = s.audio ? '<audio class="songaudio" controls preload="none" data-pub="' + esc(s.audio.pub) + '" data-issue="' + esc(s.audio.issue) + '" data-track="' + s.audio.track + '"' + (s.audio.fallback ? ' data-fallback="' + esc(s.audio.fallback) + '"' : "") + '></audio>' : "";
+  return '<div class="songblock"><div class="songhead">\u266b ' + esc(s.label) + '</div>' +
+    '<div class="songtitle">' + esc(s.title) + (s.ref ? ' <span class="songref">' + esc(s.ref) + '</span>' : "") + '</div>' +
+    audio +
+    (s.lyrics ? '<div class="songlyrics">' + esc(s.lyrics) + '</div>' : "") + '</div>';
+}
 function tesorosHTML(wi){
   wi = resolveWi(wi);
   const wk = WEEKS[wi], t = wk.tesoros, p = wkPrefix(wi), id = "tesoros" + wkSuffix(wi);
   if (!t) return sinContenidoHTML("tesoros", wi, "📖", "Tesoros de la Biblia", w2 => w2.tesoros ? w2.tesoros.title : "Sin contenido");
   return head("Tesoros de la Biblia", chips([wk.range, "Lectura: " + t.reading, t.duration])) +
-    guiaBtnHTML(wk, wi) +
+    songHTML(t) +
+    '<hr class="jwline">' +
     "<h1 class=\"screen\" style=\"font-size:20px\">" + esc(t.title) + "</h1>" +
     (t.image ? oneImg(t.image, t.imageCaption, t.title) : "") +
     (t.objective ? "<h2 class=\"sec\">Objetivo</h2>" + blocks(t.objective, p + "tesoros-obj") : "") +
@@ -1747,6 +1816,12 @@ function render(){
   document.querySelectorAll("#bottomnav a").forEach(a => a.classList.toggle("on", a.dataset.nav === navKey));
   $("#backBtn").style.display = (r === "") ? "none" : "";
   app.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { location.hash = b.dataset.go; }));
+  app.querySelectorAll("audio[data-pub]").forEach(au => {
+    const fb = au.dataset.fallback || "";
+    fetch("/api/audio?pub=" + encodeURIComponent(au.dataset.pub) + "&issue=" + encodeURIComponent(au.dataset.issue) + "&track=" + encodeURIComponent(au.dataset.track)).then(r => r.json().catch(() => null)).then(j => {
+      if (j && j.url) au.src = j.url; else if (fb) au.src = fb;
+    }).catch(() => { if (fb) au.src = fb; });
+  });
   app.querySelectorAll("[data-pubaudio]").forEach(b => b.addEventListener("click", () => {
     const w2 = WEEKS[parseInt(b.dataset.wi, 10)];
     if (!w2) return;
