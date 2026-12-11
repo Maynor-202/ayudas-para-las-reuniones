@@ -5,7 +5,7 @@
 // Uso: GET /api/audio?pub=mwb&issue=202611&track=4
 // Respuesta: { title, url, duration }
 
-const PUBS = { mwb: true, w: true, wcg: true };
+const PUBS = { mwb: true, w: true, wcg: true, sjjm: true };
 
 module.exports = async function handler(req, res) {
   const pub = req.query && req.query.pub ? String(req.query.pub) : "";
@@ -14,7 +14,7 @@ module.exports = async function handler(req, res) {
 
   // Libros (p. ej. wcg «Seamos valientes al andar con Dios»): issue «0», sin «00».
   // Periódicos (mwb, w): issue de 6 dígitos AAAAMM y se le agrega «00».
-  const issueOk = pub === "wcg" ? (issue === "0" || issue === "") : /^\d{6}$/.test(issue);
+  const issueOk = (pub === "wcg" || pub === "sjjm") ? (issue === "0" || issue === "") : /^\d{6}$/.test(issue);
   if (!PUBS[pub] || !issueOk || !Number.isInteger(track) || track < 1 || track > 400) {
     res.status(400).json({ error: "bad_params" });
     return;
@@ -24,7 +24,7 @@ module.exports = async function handler(req, res) {
     "https://app.jw-cdn.org/apis/pub-media/GETPUBMEDIALINKS?output=json&alllangs=0&langwritten=S&txtCMSLang=S&fileformat=MP3&pub=" +
     pub +
     "&issue=" +
-    (pub === "wcg" ? "0" : issue + "00");
+    ((pub === "wcg" || pub === "sjjm") ? "0" : issue + "00");
 
   const ctrl = new AbortController();
   const timer = setTimeout(function () { ctrl.abort(); }, 12000);
