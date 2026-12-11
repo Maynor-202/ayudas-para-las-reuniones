@@ -1353,6 +1353,7 @@ else { /* El dispositivo marca una fecha anterior a todas las semanas. */
    así los enlaces internos por índice siguen funcionando. */
 function resolveWi(wi){
   if (wi == null || isNaN(wi) || wi < 0 || wi >= WEEKS.length) return CUR;
+  if (wi === swipeAllow) return wi;
   return wkVisible(WEEKS[wi]) ? wi : CUR;
 }
 function perlasHTML(wi){
@@ -1853,6 +1854,39 @@ $("#backBtn").addEventListener("click", () => { if (history.length > 1) history.
 $("#ttlHome").addEventListener("click", () => { location.hash = "#/"; });
 $("#menuBtn").addEventListener("click", (e) => { e.stopPropagation(); toggleMenu(); });
 document.addEventListener("click", (e) => { const m = $("#topmenu"); if (m && m.classList.contains("open") && !m.contains(e.target)) closeMenu(); });
+/* Deslizar entre semanas: en las secciones de la semana (Tesoros, Perlas,
+   Vida cristiana, Estudio, Discurso público, Atalaya), deslizar la pantalla
+   a la izquierda pasa a la semana siguiente y a la derecha vuelve a la
+   anterior. No quita nada: la flecha para salir y el menú de abajo siguen
+   igual. La semana siguiente se puede ver aunque todavía no empiece,
+   porque ya está subida; resolveWi solo la permite cuando se llega por
+   este deslizamiento. */
+const WEEK_SECTIONS = ["tesoros","perlas","vida","estudio","discurso","atalaya"];
+let swipeAllow = null;
+let swipeX = null, swipeY = null;
+document.addEventListener("touchstart", (e) => {
+  if (e.touches.length !== 1) { swipeX = null; return; }
+  if (e.target.closest("input,textarea,select,audio,button,a,#vcard,#sheetWrap")) { swipeX = null; return; }
+  swipeX = e.touches[0].clientX; swipeY = e.touches[0].clientY;
+}, {passive:true});
+document.addEventListener("touchend", (e) => {
+  if (swipeX === null) return;
+  const dx = e.changedTouches[0].clientX - swipeX, dy = e.changedTouches[0].clientY - swipeY;
+  swipeX = null;
+  if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+  const parts = (location.hash || "#/").replace(/^#\/?/, "").split("/");
+  const section = parts[0];
+  if (WEEK_SECTIONS.indexOf(section) < 0) return;
+  const order = WEEKS.map((w, i) => i).sort((a, b) => (WEEKS[a].startDate || "") < (WEEKS[b].startDate || "") ? -1 : 1);
+  const cur = parts[1] === undefined ? CUR : resolveWi(parseInt(parts[1], 10));
+  const pos = order.indexOf(cur);
+  if (pos < 0) return;
+  const target = dx < 0 ? order[pos + 1] : order[pos - 1];
+  if (target === undefined) return;
+  swipeAllow = target;
+  location.hash = wkRoute(section, target);
+  window.scrollTo(0, 0);
+}, {passive:true});
 window.addEventListener("hashchange", render);
 applyAccent();
 applyFontSize();
