@@ -148,6 +148,20 @@ a.pubref{color:#2a6ebb;font-weight:700;text-decoration:underline;cursor:pointer}
 .pubthumbimg{width:64px;height:64px;object-fit:cover;border-radius:4px;flex:none}
 .songrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #e3e6ee;padding:12px 2px;font-size:16.5px;font-weight:700;color:var(--ink);cursor:pointer}
 .songblue{color:#2a6ebb}
+.dailycard{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px;cursor:pointer;box-shadow:0 1px 3px rgba(20,35,70,.05)}
+.dailydate{color:var(--accent);font-weight:800;font-size:17px}
+.dailytext{text-align:center;font-size:19px;line-height:1.45;margin-top:10px;color:var(--ink)}
+.favscroll{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px}
+.favtile{flex:0 0 auto;width:118px;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.favtile .thumb{height:118px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:42px;font-weight:800}
+.favtile .t{display:block;font-size:14px;margin-top:6px;line-height:1.3;color:var(--ink)}
+.cardbtn{display:block;width:100%;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.pensdate{font-weight:800;font-size:16.5px;margin-bottom:10px}
+.pensapl{color:var(--muted);font-size:15.5px;line-height:1.5;margin-top:8px}
+.dldate{font-weight:700;font-size:17px;margin:4px 0 14px}
+.dlquote{font-size:19px;line-height:1.5;margin:0 0 14px}
+.dlsrc{color:var(--muted);font-size:14.5px;margin:0 0 8px}
+.dlmed{font-size:16px;line-height:1.5;margin:0 0 16px}
 .songrow .arr{margin-left:auto;color:#9aa3b2;font-size:20px;font-weight:400}
 .pubtitle{color:#2a6ebb;font-weight:800;font-size:18px;line-height:1.3}
 .pubtitle a{color:#2a6ebb;text-decoration:none}
@@ -311,20 +325,17 @@ body.pubopen #bottomnav{display:none}
 "use strict";
 /* ================= Configuración ================= */
 const SUPPORT_WHATSAPP_LINK = "https://wa.me/527224248895"; // Enlace de WhatsApp para «Apoyo voluntario» (déjalo vacío para ocultar el botón de contacto).
-/* ============ Pensamiento para meditar: rotación semanal ============
-   Los 13 pensamientos viven en DATA.pensamientos (orden 1–13). La
-   rotación es la de Base44: el lunes 2026-11-23 está activo el Orden 4
-   y cada lunes avanza uno, volviendo al 1 después del 13. Se calcula
-   con la fecha local del dispositivo, como el resto de la app. */
-function pensOrdenEn(fechaISO){
-  const a = String(fechaISO).split("-").map(Number);
-  const dias = Math.round((Date.UTC(a[0], a[1] - 1, a[2]) - Date.UTC(2026, 10, 23)) / 86400000);
-  const sem = Math.floor(dias / 7);
-  return ((3 + sem) % 13 + 13) % 13 + 1;
-}
+/* ============ Pensamiento para meditar: uno nuevo cada mañana ============
+   Los pensamientos viven en DATA.pensamientos en orden alterno: un día
+   bíblico y al otro día una reflexión (no bíblica). El del 11 dic 2026
+   es bíblico (Salmo 90:12) y cada día avanza uno, volviendo al inicio
+   al terminar la lista. Se calcula con la fecha local del dispositivo. */
 function pensActivo(){
-  const o = pensOrdenEn(TODAY);
-  return DATA.pensamientos.find(p => p.orden === o) || DATA.pensamientos[0];
+  const list = DATA.pensamientos || [];
+  if (!list.length) return null;
+  const a = String(TODAY).split("-").map(Number);
+  const dias = Math.round((Date.UTC(a[0], a[1] - 1, a[2]) - Date.UTC(2026, 11, 11)) / 86400000);
+  return list[((dias % list.length) + list.length) % list.length];
 }
 /* Texto del pensamiento ya escapado y con sus comillas: los textos que
    ya traen «» (frases cortas) se muestran tal cual; los demás se
@@ -335,14 +346,17 @@ function pensQuote(t){
   return "«" + esc(/[.!?…]$/.test(s) ? s : s + ".") + "»";
 }
 function pensCardHTML(p, feat){
-  const isAct = p.orden === pensActivo().orden;
+  const act = pensActivo();
+  const isAct = act && p.orden === act.orden;
   return '<div class="card thought' + (p.image ? "" : " penssoft") + '">' +
+    (p.fechaLabel ? '<div class="pensdate">Reflexión | ' + esc(p.fechaLabel) + "</div>" : "") +
     (p.image ? imgHTML(p.image, p.descripcion || "Un pensamiento para meditar") : "") +
     (feat ? '<div class="k">✦ Un pensamiento para meditar</div>' : "") +
     '<div class="q">' + pensQuote(p.texto) + "</div>" +
     (p.referencia ? '<div class="pensref">' + esc(p.referencia) + "</div>" : "") +
+    (p.aplicacion ? '<div class="pensapl">' + esc(p.aplicacion) + "</div>" : "") +
     '<span class="tag">' + esc(p.tipo) + "</span>" +
-    (isAct ? ' <span class="tag penswk">Esta semana</span>' : "") +
+    (isAct ? ' <span class="tag penswk">Hoy</span>' : "") +
     "</div>";
 }
 /* ================= Utilidades ================= */
@@ -1124,7 +1138,6 @@ const TABS = {
     ["#/atalaya","📚","Estudio de La Atalaya", (W.atalaya && W.atalaya.title) || "Sin contenido"]
   ]},
   mas: {label:"Más opciones", icon:"▦", rows:[
-    ["#/textos","📖","Texto diario","Sin contenido"],
     ["#/ilustraciones","🖼️","Ilustraciones","Sin contenido"],
     ["#/pensamiento","💭","Un pensamiento para meditar","Reflexión"],
     ["#/sugerencias","💬","Sugerencias","Envíanos tus sugerencias"],
@@ -1135,8 +1148,8 @@ const TABS = {
 /* ============ «Lo nuevo» del Inicio ============
    Como en la app original NO es un módulo de avisos: es un feed
    automático de lo más reciente, generado desde los datos y
-   respetando la visibilidad por fecha (semanas visibles y textos
-   diarios hasta hoy). Orden: texto diario más reciente, el anterior,
+   respetando la visibilidad por fecha (semanas visibles). El texto
+   diario ya NO sale aquí porque está arriba en Inicio. Orden:
    Perlas/Tesoros/Estudio/Vida/Atalaya de la semana actual, las dos
    ilustraciones más recientes y las mismas secciones de la semana
    anterior visible; se salta lo que no tenga contenido. En Inicio se
@@ -1145,10 +1158,6 @@ let newsAll = false;
 function newsItems(){
   const items = [];
   const push = (cat, title, line, route, img) => { if (title) items.push({cat:cat, title:title, line:line, route:route, img:img || null}); };
-  const ds = DATA.daily.filter(d => d.date <= TODAY).slice()
-    .sort((a, b) => a.date < b.date ? 1 : -1);
-  ds.slice(0, 2).forEach(d => push("Texto diario", d.ref, d.weekday + " · " + d.label,
-    "#/texto/" + d.date, d.images && d.images.length ? imgSrc(d.images[0]) : null));
   const addWeek = wi => {
     const w = WEEKS[wi]; if (!w) return;
     if (w.perlas && w.perlas.length) push("Perlas escondidas", "Busquemos perlas escondidas", w.range, wkRoute("perlas", wi), w.perlasImage);
@@ -1204,13 +1213,25 @@ function homeHTML(){
   };
   const rows = (homeTab === "mas" ? TABS.mas.rows : wkRows[homeTab]).map(r =>
     '<button class="row" data-go="' + r[0] + '"><span class="ric">' + r[1] + '</span><span>' + esc(r[2]) + "<small>" + esc(r[3]) + '</small></span><span class="arr">›</span></button>').join("");
-  return '<div class="hero"><div class="k">✦ Ayudas para las Reuniones</div>' +
-    "<p>Prepara y consulta el contenido de las reuniones, el texto diario y las ilustraciones.</p></div>" +
+  const today = DATA.daily.find(d => d.date === TODAY);
+  const dailyCard = today ? '<button class="dailycard" data-go="#/texto/' + today.date + '"><div class="dailydate">' + esc(today.weekday) + ' <span>›</span></div><div class="dailytext">' + esc(today.label) + ' (' + esc(today.ref) + ').</div></button>' : "";
+  return '<h1 class="screen">Inicio</h1>' +
+    dailyCard +
     '<div class="tabs">' + tabs + "</div>" +
     '<div class="card">' + rows + "</div>" +
-    (pens ? pensCardHTML(pens, true) : "") +
+    favsHomeHTML() +
+    (pens ? '<h2 class="sec">Un pensamiento para meditar</h2><button class="cardbtn" data-go="#/pensamiento">' + pensCardHTML(pens, false) + "</button>" : "") +
     newsHTML() +
     '<div class="foot">Fuentes oficiales: JW.ORG y la Biblioteca en Línea Watchtower</div>';
+}
+/* Favoritos en Inicio: carrusel horizontal como en JW Library. Si aún
+   no hay favoritos, solo una línea que explica cómo agregarlos. */
+function favsHomeHTML(){
+  let h = '<h2 class="sec">Favoritos</h2>';
+  if (!FAVS.length) return h + '<p style="color:var(--muted);font-size:14.5px;margin:0 0 14px">Todavía no tienes favoritos.<br>Toca «Marcadores» en el menú ⋮ de cualquier pantalla para agregarla aquí.</p>';
+  const cols = ["#7b2d8b","#2471a3","#1e8449","#b7791f","#c0392b","#5d6d7e"];
+  const tiles = FAVS.map((f, i) => '<button class="favtile" data-go="' + esc(f.route) + '"><span class="thumb" style="background:' + cols[i % cols.length] + '">' + esc((f.title || "?").charAt(0).toUpperCase()) + '</span><span class="t">' + esc(f.title) + "</span></button>").join("");
+  return h + '<div class="favscroll">' + tiles + "</div>";
 }
 function head(title, sub, extra){
   return "<h1 class=\"screen\">" + esc(title) + (extra || "") + "</h1>" + (sub ? '<div class="meta">' + sub + "</div>" : "");
@@ -1511,23 +1532,26 @@ function textosHTML(){
     esc(d.label) + "<small>" + esc(d.weekday) + " · " + esc(d.ref) + '</small></span><span class="arr">›</span></button>').join("");
   return head("Texto diario", chips([DATA.daily.length + " textos"])) + '<div class="card">' + rows + "</div>";
 }
+/* Texto diario con el formato del usuario: fecha, tema entre comillas
+   con su cita, comentario, fuente y dos lecciones con su pregunta
+   "Para meditar". */
 function textoHTML(d){
   const id = "texto-" + d.date;
   const imgs = d.images || [];
-  let mainImg = "", extraImgs = "";
-  if (imgs.length){
-    mainImg = imgFig(imgs[0], d.ref);
-    if (imgs.length > 1 && d.example) extraImgs = imgs.slice(1).map(s => imgFig(s, d.ref)).join("");
-    else if (imgs.length > 1) mainImg += imgs.slice(1).map(s => imgFig(s, d.ref)).join("");
-  }
-  let h = head(d.label, chips([d.weekday])) +
-    blocks(d.verse, id + "-verse") +
-    '<div class="pref" style="font-weight:700;font-size:19px">' + linkify(esc(d.ref)) + "</div>" +
+  let mainImg = "";
+  if (imgs.length) mainImg = imgs.map(s => imgFig(s, d.ref)).join("");
+  let h = head("Texto diario", chips([d.fecha || d.weekday])) +
+    '<div class="dldate">' + esc(d.fecha || d.weekday) + "</div>" +
+    '<div class="dlquote">«' + esc(d.label) + '» ' + linkify(esc("(" + d.ref + ")")) + "</div>" +
+    blocks(d.comment, id + "-comment") +
+    (d.source ? '<div class="dlsrc">' + esc(d.source) + "</div>" : "") +
     (d.link ? '<div style="margin:12px 0 4px"><a class="jwlink" href="' + esc(d.link) + '" target="_blank" rel="noopener">Ver en JW.org</a></div>' : "") +
-    mainImg +
-    "<h2 class=\"sec\">COMENTARIO</h2>" + blocks(d.comment, id + "-comment");
-  if (d.example) h += "<h2 class=\"sec\">EJEMPLO</h2>" + extraImgs + blocks(d.example, id + "-example");
-  h += "<h2 class=\"sec\">LECCIONES PRÁCTICAS</h2>" + blocks(d.lessons, id + "-lessons");
+    mainImg;
+  (d.lessons || []).forEach((L, i) => {
+    h += '<h2 class="sec">Lección ' + (i + 1) + ": " + esc(L.title) + "</h2>" +
+      blocks(L.text, id + "-le" + i) +
+      (L.meditar ? '<div class="dlmed"><b>Para meditar:</b> ' + esc(L.meditar) + "</div>" : "");
+  });
   return h + noteBox(id);
 }
 function ilustracionesHTML(){
