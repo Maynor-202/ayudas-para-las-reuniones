@@ -1430,11 +1430,9 @@ function perlasHTML(wi){
   }).join("");
   /* Párrafo de cierre de la semana, al final, en la misma tarjeta .pearl. */
   if (wk.perlasClosing) items += '<div class="pearl">' + blocks(wk.perlasClosing, base + "cierre") + "</div>";
-  /* Sin cinta azul: el audio de la guía va en el botón de audífonos al
-     lado del título, como en el Estudio del libro. */
-  const guiaIcon = wk.audioGuia
-    ? '<button class="title-audio" data-pubaudio="guia" data-wi="' + wi + '" aria-label="Escuchar la guía de esta semana">' + ICO_HEADPHONES + "</button>" : "";
-  return '<div class="titlerow"><h1 class="screen">Busquemos perlas escondidas</h1>' + guiaIcon + "</div>" +
+  /* Sin cinta azul ni audio: las Perlas no llevan audífonos (el usuario no
+     quiere que suene la guía en esta sección). */
+  return '<h1 class="screen">Busquemos perlas escondidas</h1>' +
     '<div class="meta">' + chips([wk.range, list.length + " perlas"]) + "</div>" + items +
     weeksListHTML("perlas", wi, "💎", w2 => (w2.perlas ? w2.perlas.length : 0) + " perlas") +
     noteBox("perlas");
