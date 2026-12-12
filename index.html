@@ -1192,33 +1192,14 @@ function newsHTML(){
   return h;
 }
 function homeHTML(){
-  const tabs = Object.keys(TABS).map(k =>
-    '<button data-tab="' + k + '"' + (homeTab === k ? ' class="on"' : "") + '><span class="tic">' + TABS[k].icon + "</span>" + TABS[k].label + "</button>").join("");
-  /* Las filas de reunión muestran la SEMANA ACTUAL según la fecha (no una
-     fija): enlazan a su ruta y toman de ella títulos y rango. Las semanas
-     futuras no aparecen en Inicio. */
-  const CW = WEEKS[CUR];
+  /* Inicio limpio: sin las tarjetas Entre semana / Fin de semana /
+     Más opciones ni sus filas. Las secciones de reunión se conservan
+     en la pestaña Reuniones; lo de Más opciones pasó al menú ⋮. */
   const pens = pensActivo();
-  const wkRows = {
-    entre: [
-      [wkRoute("tesoros", CUR), "📖", "Tesoros de la Biblia", CW.tesoros ? CW.tesoros.title : "Sin contenido"],
-      [wkRoute("perlas", CUR), "💎", "Busquemos perlas escondidas", (CW.perlas ? CW.perlas.length : 0) + " perlas · " + CW.range],
-      [wkRoute("vida", CUR), "👥", "Nuestra vida cristiana", CW.vida ? CW.vida.title : "Sin contenido"],
-      [wkRoute("estudio", CUR), "🎓", "Estudio bíblico de la congregación", CW.estudio ? CW.estudio.chapter : "Sin contenido"]
-    ],
-    fin: [
-      [wkRoute("discurso", CUR), "🎤", "Discurso público", (CW.discurso && CW.discurso.title) || "Sin contenido publicado"],
-      [wkRoute("atalaya", CUR), "📚", "Estudio de La Atalaya", CW.atalaya ? CW.atalaya.title : "Sin contenido"]
-    ]
-  };
-  const rows = (homeTab === "mas" ? TABS.mas.rows : wkRows[homeTab]).map(r =>
-    '<button class="row" data-go="' + r[0] + '"><span class="ric">' + r[1] + '</span><span>' + esc(r[2]) + "<small>" + esc(r[3]) + '</small></span><span class="arr">›</span></button>').join("");
   const today = DATA.daily.find(d => d.date === TODAY);
   const dailyCard = today ? '<button class="dailycard" data-go="#/texto/' + today.date + '"><div class="dailydate">' + esc(today.weekday) + ' <span>›</span></div><div class="dailytext">' + esc(today.label) + ' (' + esc(today.ref) + ').</div></button>' : "";
   return '<h1 class="screen">Inicio</h1>' +
     dailyCard +
-    '<div class="tabs">' + tabs + "</div>" +
-    '<div class="card">' + rows + "</div>" +
     favsHomeHTML() +
     (pens ? '<h2 class="sec">Un pensamiento para meditar</h2><button class="cardbtn" data-go="#/pensamiento">' + pensCardHTML(pens, false) + "</button>" : "") +
     newsHTML() +
@@ -1693,7 +1674,12 @@ function menuItemsHTML(){
     '<button data-m="compartir">Compartir enlace</button>' +
     '<button data-m="impresa">Edición impresa</button>' +
     '<button data-m="letra">Formato de la letra</button>' +
-    '<button data-m="pantalla">Pantalla completa</button>';
+    '<button data-m="pantalla">Pantalla completa</button>' +
+    '<button data-m="ilustraciones">Ilustraciones</button>' +
+    '<button data-m="pensamiento">Pensamiento para meditar</button>' +
+    '<button data-m="sugerencias">Sugerencias</button>' +
+    '<button data-m="apoyo">Apoyo voluntario</button>' +
+    '<button data-m="configuracion">Configuración</button>';
 }
 function bindMenuButtons(m){
   m.querySelectorAll("[data-m]").forEach(b => b.addEventListener("click", () => menuAction(b.dataset.m)));
@@ -1772,6 +1758,9 @@ function menuAction(act){
     }
     return;
   }
+  /* Lo que estaba en Más opciones: navega a su página y cierra el menú. */
+  const nav = {ilustraciones:"#/ilustraciones", pensamiento:"#/pensamiento", sugerencias:"#/sugerencias", apoyo:"#/apoyo", configuracion:"#/configuracion"};
+  if (nav[act]){ closeMenu(); location.hash = nav[act]; return; }
   closeMenu();
   if (act === "nota") addNoteAction();
   else if (act === "media") openMediaAction();
