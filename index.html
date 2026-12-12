@@ -74,6 +74,22 @@ h4.subh{font-size:15.5px;text-transform:uppercase;letter-spacing:.04em;color:var
 .extrabox .k{font-weight:700;color:var(--accent-dark);font-size:14px;text-transform:uppercase;letter-spacing:.04em}
 .ansbox{background:#eef6ee;border:1px solid #d7e8d7;border-radius:14px;padding:10px 12px;margin:10px 0}
 .ansbox .k{font-weight:700;color:#1e6b34;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+/* Estudio de La Atalaya idéntico a wol.jw.org: cinta naranja con la fecha,
+   canción en azul y gris, título grande verde oscuro, texto tema en cursiva,
+   TEMA con línea naranja y preguntas en gris. */
+.wolband{background:#c15a2e;color:#fff;font-weight:800;letter-spacing:.02em;padding:13px 16px;margin:-16px -16px 18px;font-size:17px}
+.wolsong{display:block;width:100%;text-align:left;background:none;border:0;padding:2px 0;font-size:17px;cursor:pointer}
+.wolsong b{color:#2a6ebb}
+.wolsong span{color:var(--muted)}
+.titlerow{display:flex;align-items:flex-start;gap:8px}
+.titlerow h1{flex:1}
+.titlerow .title-audio{margin-top:6px}
+.woltitle{font-size:32px;line-height:1.15;color:#2e4a4a;margin:12px 0 6px}
+.woltheme{font-style:italic;font-size:17px;line-height:1.5;margin:14px 0}
+.woltema{border-left:3px solid #c15a2e;padding:2px 0 2px 14px;margin:18px 0}
+.woltema .k{font-weight:800;color:#555;letter-spacing:.03em;margin-bottom:4px}
+.wolart .qline{color:#555;font-weight:400}
+.wolart .extrabox .qline{color:var(--ink);font-weight:700}
 .pearl{border-bottom:1px solid var(--line);padding:12px 2px}
 .pearl:last-child{border-bottom:0}
 .pearl .pref{font-weight:700;font-size:17px}
@@ -1294,10 +1310,6 @@ function libroBtnHTML(wk, wi){
   if (!wk.estudio || !wk.estudio.audioLibro) return "";
   return '<button class="listenbtn" data-pubaudio="libro" data-wi="' + wi + '">' + ICO_HEADPHONES + "<span>Escuchar el capítulo</span></button>";
 }
-function atalayaBtnHTML(wk, wi){
-  if (!wk.audioAtalaya) return "";
-  return '<button class="listenbtn" data-pubaudio="atalaya" data-wi="' + wi + '">' + ICO_HEADPHONES + "<span>Escuchar el artículo</span></button>";
-}
 /* Semanas parciales: las secciones que una semana no trae en data.js
    muestran una nota sencilla, sin errores, con la lista de semanas. */
 function sinContenidoHTML(section, wi, icon, title, smallFn){
@@ -1321,6 +1333,14 @@ function songRowHTML(s, route){
   if (!s) return "";
   const label = esc(s.label).replace(/^(Canción \d+)/, '<span class="songblue">$1</span>');
   return '<button class="songrow" data-go="' + route + '">\u266b ' + label + '</button>';
+}
+/* Fila de canción estilo wol.jw.org para La Atalaya: «CANCIÓN 46» en azul
+   y el nombre en gris, sin nota musical ni línea. */
+function wolSongRowHTML(s, route){
+  if (!s) return "";
+  const m = String(s.label).match(/^Canción (\d+)\s*(.*)$/);
+  const inner = m ? "<b>CANCIÓN " + m[1] + "</b> <span>" + esc(m[2]) + "</span>" : esc(s.label);
+  return '<button class="wolsong" data-go="' + route + '">' + inner + '</button>';
 }
 function songPageHTML(wi, src){
   wi = resolveWi(wi);
@@ -1410,7 +1430,12 @@ function perlasHTML(wi){
   }).join("");
   /* Párrafo de cierre de la semana, al final, en la misma tarjeta .pearl. */
   if (wk.perlasClosing) items += '<div class="pearl">' + blocks(wk.perlasClosing, base + "cierre") + "</div>";
-  return head("Busquemos perlas escondidas", chips([wk.range, list.length + " perlas"])) + guiaBtnHTML(wk, wi) + items +
+  /* Sin cinta azul: el audio de la guía va en el botón de audífonos al
+     lado del título, como en el Estudio del libro. */
+  const guiaIcon = wk.audioGuia
+    ? '<button class="title-audio" data-pubaudio="guia" data-wi="' + wi + '" aria-label="Escuchar la guía de esta semana">' + ICO_HEADPHONES + "</button>" : "";
+  return '<div class="titlerow"><h1 class="screen">Busquemos perlas escondidas</h1>' + guiaIcon + "</div>" +
+    '<div class="meta">' + chips([wk.range, list.length + " perlas"]) + "</div>" + items +
     weeksListHTML("perlas", wi, "💎", w2 => (w2.perlas ? w2.perlas.length : 0) + " perlas") +
     noteBox("perlas");
 }
@@ -1523,12 +1548,20 @@ function atalayaHTML(wi){
         '<div class="qline">' + esc(pt.title) + "</div>" +
         blocks(pt.answer, bp + "ata-rev-" + i)).join("");
   }
-  return head("Estudio de La Atalaya", chips([a0.dateLabel])) +
-    songRowHTML(a0.song, "#/cancion/" + wi + "/atalaya") +
-    "<h1 class=\"screen\" style=\"font-size:20px\">" + esc(a0.title) + "</h1>" +
-    atalayaBtnHTML(wk, wi) +
-    blocks(a0.themeText, bp + "ata-tema") + ps + review +
-    songRowHTML(a0.songEnd, "#/cancion/" + wi + "/atalaya-fin") +
+  /* Encabezado idéntico a wol.jw.org; el audio va en el botón de audífonos
+     al lado del título, como en el Estudio del libro. */
+  const themeParts = String(a0.themeText || "").split("\n\nTEMA\n\n");
+  const themeHTML = themeParts.length === 2
+    ? '<p class="woltheme">' + linkify(esc(themeParts[0])) + "</p>" +
+      '<div class="woltema"><div class="k">TEMA</div>' + esc(themeParts[1]) + "</div>"
+    : blocks(a0.themeText, bp + "ata-tema");
+  const audioIcon = wk.audioAtalaya
+    ? '<button class="title-audio" data-pubaudio="atalaya" data-wi="' + wi + '" aria-label="Escuchar el artículo">' + ICO_HEADPHONES + "</button>" : "";
+  return '<div class="wolband">' + esc(String(a0.dateLabel || wk.range).toUpperCase()) + "</div>" +
+    wolSongRowHTML(a0.song, "#/cancion/" + wi + "/atalaya") +
+    '<div class="titlerow"><h1 class="woltitle">' + esc(a0.title) + "</h1>" + audioIcon + "</div>" +
+    themeHTML + '<div class="wolart">' + ps + "</div>" + review +
+    wolSongRowHTML(a0.songEnd, "#/cancion/" + wi + "/atalaya-fin") +
     (a0.note ? '<p style="color:var(--muted);font-size:14px;margin:10px 0">' + esc(a0.note) + "</p>" : "") +
     weeksListHTML("atalaya", wi, "📚", w2 => w2.atalaya ? w2.atalaya.title : "Sin contenido") +
     noteBox(id);

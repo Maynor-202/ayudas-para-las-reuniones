@@ -5,7 +5,7 @@
    - API (/api/*): solo red (no se cachea audio/texto)
    - Navegación: network-first, fallback a index cacheado
 */
-const CACHE = 'ayudas-v32';
+const CACHE = 'ayudas-v33';
 const CORE = [
   '/',
   '/index.html',
