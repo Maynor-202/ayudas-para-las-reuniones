@@ -72,6 +72,8 @@ h4.subh{font-size:15.5px;text-transform:uppercase;letter-spacing:.04em;color:var
 .qline{font-weight:700;margin:14px 0 4px}
 .extrabox{background:#f7f3fa;border:1px solid #e6dcf0;border-radius:14px;padding:10px 12px;margin:10px 0}
 .extrabox .k{font-weight:700;color:var(--accent-dark);font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.ansbox{background:#eef6ee;border:1px solid #d7e8d7;border-radius:14px;padding:10px 12px;margin:10px 0}
+.ansbox .k{font-weight:700;color:#1e6b34;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
 .pearl{border-bottom:1px solid var(--line);padding:12px 2px}
 .pearl:last-child{border-bottom:0}
 .pearl .pref{font-weight:700;font-size:17px}
@@ -1311,15 +1313,22 @@ function sinContenidoHTML(section, wi, icon, title, smallFn){
    para que no ocupe espacio debajo de la introducción. */
 function songHTML(t, wi){
   if (!t || !t.song) return "";
-  const s = t.song;
-  const label = esc(s.label).replace(/^(Canción \d+)/, '<span class="songblue">$1</span>');
-  return '<button class="songrow" data-go="#/cancion/' + wi + '">\u266b ' + label + '</button>';
+  return songRowHTML(t.song, "#/cancion/" + wi);
 }
-function songPageHTML(wi){
+/* Fila de canción (solo «Canción N» en azul, como en la guía): se usa en
+   Tesoros y en el Estudio de La Atalaya (canción inicial y final). */
+function songRowHTML(s, route){
+  if (!s) return "";
+  const label = esc(s.label).replace(/^(Canción \d+)/, '<span class="songblue">$1</span>');
+  return '<button class="songrow" data-go="' + route + '">\u266b ' + label + '</button>';
+}
+function songPageHTML(wi, src){
   wi = resolveWi(wi);
-  const wk = WEEKS[wi], t = wk.tesoros;
-  if (!t || !t.song) return sinContenidoHTML("tesoros", wi, "\u266b", "Canción", () => "");
-  const s = t.song;
+  const wk = WEEKS[wi];
+  const s = src === "atalaya" ? (wk.atalaya && wk.atalaya.song)
+    : src === "atalaya-fin" ? (wk.atalaya && wk.atalaya.songEnd)
+    : (wk.tesoros && wk.tesoros.song);
+  if (!s) return sinContenidoHTML("tesoros", wi, "\u266b", "Canción", () => "");
   const audio = s.audio ? '<audio class="songaudio" controls preload="none" data-pub="' + esc(s.audio.pub) + '" data-issue="' + esc(s.audio.issue) + '" data-track="' + s.audio.track + '"' + (s.audio.fallback ? ' data-fallback="' + esc(s.audio.fallback) + '"' : "") + '></audio>' : "";
   return head("Canción", chips([wk.range])) +
     '<div class="songblock"><div class="songtitle">' + esc(s.title) + (s.ref ? ' <span class="songref">' + esc(s.ref) + '</span>' : "") + '</div>' +
@@ -1485,8 +1494,14 @@ function atalayaHTML(wi){
     let h = "";
     if (p.heading) h += "<h2 class=\"sec\">" + esc(p.heading) + "</h2>";
     h += '<div class="qline">' + p.num + ". " + linkify(esc(p.q)) + "</div>";
-    if (p.image) h += figHTML(p.image, p.imageCaption, p.imageAsterisk ? (p.q ? p.q + " " + p.imageAsterisk : p.imageAsterisk) : p.q);
     h += blocks(p.a, bp + "ata-" + p.num.replace(/\s/g,"") + "-a");
+    /* La imagen va después del párrafo, donde corresponde en jw.org. */
+    if (p.image) h += figHTML(p.image, p.imageCaption, p.imageAsterisk ? (p.q ? p.q + " " + p.imageAsterisk : p.imageAsterisk) : p.q);
+    /* Respuesta preparada para la pregunta del párrafo. */
+    if (p.answer){
+      h += '<div class="ansbox"><div class="k">Respuesta</div>' +
+        blocks(p.answer, bp + "ata-" + p.num.replace(/\s/g,"") + "-ans") + "</div>";
+    }
     if (p.extraQ){
       h += '<div class="extrabox"><div class="k">Pregunta adicional</div>' +
         '<div class="qline" style="margin-top:4px">' + linkify(esc(p.extraQ)) + "</div>" +
@@ -1500,10 +1515,21 @@ function atalayaHTML(wi){
     }
     return h;
   }).join("");
+  /* Recuadro de repaso al final del artículo, como en jw.org. */
+  let review = "";
+  if (a0.review){
+    review = "<h2 class=\"sec\">" + esc(a0.review.heading) + "</h2>" +
+      (a0.review.points || []).map((pt, i) =>
+        '<div class="qline">' + esc(pt.title) + "</div>" +
+        blocks(pt.answer, bp + "ata-rev-" + i)).join("");
+  }
   return head("Estudio de La Atalaya", chips([a0.dateLabel])) +
+    songRowHTML(a0.song, "#/cancion/" + wi + "/atalaya") +
     "<h1 class=\"screen\" style=\"font-size:20px\">" + esc(a0.title) + "</h1>" +
     atalayaBtnHTML(wk, wi) +
-    blocks(a0.themeText, bp + "ata-tema") + ps +
+    blocks(a0.themeText, bp + "ata-tema") + ps + review +
+    songRowHTML(a0.songEnd, "#/cancion/" + wi + "/atalaya-fin") +
+    (a0.note ? '<p style="color:var(--muted);font-size:14px;margin:10px 0">' + esc(a0.note) + "</p>" : "") +
     weeksListHTML("atalaya", wi, "📚", w2 => w2.atalaya ? w2.atalaya.title : "Sin contenido") +
     noteBox(id);
 }
@@ -1808,7 +1834,7 @@ function render(){
   else if (r === "estudio"){ const wi = parts[1] === undefined ? CUR : resolveWi(parseInt(parts[1], 10)); html = estudioHTML(wi); bind = () => bindScreen("estudio" + wkSuffix(wi),"Estudio bíblico de la congregación",wkRoute("estudio", wi)); }
   else if (r === "discurso"){ const wi = parts[1] === undefined ? CUR : resolveWi(parseInt(parts[1], 10)); html = discursoHTML(wi); bind = () => bindScreen("discurso" + wkSuffix(wi),"Discurso público",wkRoute("discurso", wi)); }
   else if (r === "atalaya"){ const wi = parts[1] === undefined ? CUR : resolveWi(parseInt(parts[1], 10)); html = atalayaHTML(wi); bind = () => bindScreen("atalaya" + wkSuffix(wi),"Estudio de La Atalaya",wkRoute("atalaya", wi)); }
-  else if (r === "cancion"){ const wi = parts[1] === undefined ? CUR : resolveWi(parseInt(parts[1], 10)); html = songPageHTML(wi); }
+  else if (r === "cancion"){ const wi = parts[1] === undefined ? CUR : resolveWi(parseInt(parts[1], 10)); html = songPageHTML(wi, parts[2]); }
   else if (r === "reuniones"){ html = reunionesHTML(); }
   else if (r === "biblia"){ html = proximaHTML("Biblia"); }
   else if (r === "biblioteca"){ html = proximaHTML("Biblioteca"); }
