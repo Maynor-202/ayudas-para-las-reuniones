@@ -565,7 +565,11 @@ const DATA = {
   "1 Juan 4:4": "Hijitos, ustedes provienen de Dios y los han vencido a ellos porque el que está en unión con ustedes es más grande que el que está en unión con el mundo.",
   "Colosenses 3:15": "Y que la paz del Cristo reine en sus corazones, porque ustedes fueron llamados a esa paz para formar un solo cuerpo. También demuestren su agradecimiento.",
   "Santiago 1:17": "Todos los regalos buenos y todos los dones perfectos vienen de arriba, descienden del Padre de las luces celestes. Él no varía ni cambia, como sí cambian las sombras.",
-  "Romanos 12:1": "Por lo tanto, hermanos, les suplico por la compasión de Dios que ofrezcan sus cuerpos como un sacrificio vivo, santo y que agrade a Dios; así darán un servicio sagrado con su capacidad de razonar."
+  "Romanos 12:1": "Por lo tanto, hermanos, les suplico por la compasión de Dios que ofrezcan sus cuerpos como un sacrificio vivo, santo y que agrade a Dios; así darán un servicio sagrado con su capacidad de razonar.",
+  "Mateo 4:10": "Jesús entonces le contestó: “¡Vete, Satanás! Porque está escrito: ‘Adora a Jehová tu Dios y sírvele solo a él’”.",
+  "Daniel 3:16-18": "Sadrac, Mesac y Abednego le respondieron al rey: “Oh, Nabucodonosor, no es necesario que te demos una respuesta sobre este asunto. 17 Si tiene que ser así, oh, rey, el Dios al que servimos puede librarnos del horno de fuego y también de tus manos. 18 Pero, incluso si no lo hace, oh, rey, debes saber que no serviremos a tus dioses ni adoraremos la estatua de oro que tú has levantado”.",
+  "Juan 17:16": "Ellos no son parte del mundo, igual que yo no soy parte del mundo.",
+  "Hechos 5:29": "Pedro y los otros apóstoles respondieron: “Tenemos que obedecer a Dios como gobernante más bien que a los hombres."
  },
  "weeks": [
   {
@@ -1037,7 +1041,44 @@ const DATA = {
      "ref": "20. Ezequiel 6:9, 10",
      "comment": "Los sobrevivientes llegarían a reconocer a Jehová y a recordar con pesar su conducta infiel. Este resultado me enseña que la disciplina puede ayudar a una persona a comprender la gravedad de sus decisiones y a cambiar su manera de pensar. Si recibo corrección, quiero evitar ponerme a la defensiva. Aceptarla con humildad puede ayudarme a fortalecer mi amistad con Jehová y a no repetir los mismos errores."
     }
-   ]
+   ],
+   "vida": {
+    "title": "¿Por qué no participamos en ceremonias nacionalistas?",
+    "subtitle": "7. Análisis con el auditorio",
+    "duration": "15 mins.",
+    "song": {
+     "label": "Canción 153 Por ti seré valiente",
+     "title": "Por ti seré valiente",
+     "ref": "2 Reyes 6:16",
+     "audio": {
+      "pub": "sjjm",
+      "issue": "0",
+      "track": 153,
+      "fallback": "https://cfp2.jw-cdn.org/a/6ab375e/2/o/sjjm_S_153.mp3"
+     },
+     "lyrics": "1. Vienen tiempos duros,\nde dudas y temor.\nSon momentos muy oscuros,\nayúdame, Señor.\nTú me das confianza,\njamás me rendiré.\nAbriré con esperanza\nlos ojos de la fe.\n\n(ESTRIBILLO)\nJehová Dios, fortaléceme,\nacércame a ti.\nHaz que vea que de mi lado\nhay más que contra mí.\nQuiero ser valiente\ny no dudar jamás.\nPor ti seré valiente.\n¡Muy pronto, vencerás!\n\n2. Dale valentía\na este corazón.\nNecesito de tu guía\ny de tu protección.\nHaz que sea fuerte,\nJehová, mi Dios leal.\nNi la cárcel ni la muerte\nme van a derrotar.\n\n(ESTRIBILLO)\nJehová Dios, fortaléceme,\nacércame a ti.\nHaz que vea que de mi lado\nhay más que contra mí.\nQuiero ser valiente\ny no dudar jamás.\nPor ti seré valiente.\n¡Muy pronto, vencerás!\n\n(ESTRIBILLO)\nJehová Dios, fortaléceme,\nacércame a ti.\nHaz que vea que de mi lado\nhay más que contra mí.\nQuiero ser valiente\ny no dudar jamás.\nPor ti seré valiente.\n¡Muy pronto, vencerás!\nPor ti seré valiente.\n¡Muy pronto, vencerás!"
+    },
+    "sections": [
+     {
+      "text": "Los cristianos debemos evitar cualquier forma de idolatría. Por ejemplo, no participamos en ceremonias nacionalistas, pues implicaría adorar a algo o a alguien que no es Jehová (Mateo 4:10). Mientras vemos el siguiente video, pensemos en las ceremonias patrióticas que son comunes en el lugar donde vivimos."
+     },
+     {
+      "video": "Seamos neutrales en los eventos públicos"
+     },
+     {
+      "label": "¿A quiénes podemos imitar para ser neutrales?",
+      "answer": "A Sadrac, Mesac y Abednego. Cuando el rey Nabucodonosor ordenó adorar la imagen de oro, ellos se negaron con respeto pero con firmeza, aunque les costara la vida (Daniel 3:16-18). También imitamos a Jesús, que dijo que sus seguidores «no son parte del mundo» (Juan 17:16) y que solo a Jehová debemos adorar (Mateo 4:10). Como ellos, podemos ser respetuosos con las autoridades sin participar en actos de adoración a la nación o a sus símbolos."
+     },
+     {
+      "label": "¿Qué pueden hacer las familias para que ninguna situación las agarre desprevenidas?",
+      "answer": "Hablar del tema en casa antes de que llegue la ceremonia, no el mismo día. Los padres pueden explicar a los hijos con la Biblia por qué somos neutrales, ensayar qué decir con respeto si un maestro o un jefe les pide participar, y avisar con tiempo en la escuela o el trabajo. También ayuda decidir de antemano qué harán durante el acto —por ejemplo, quedarse de pie en silencio sin cantar ni saludar la bandera— para que nadie tenga que improvisar bajo presión."
+     },
+     {
+      "label": "¿Qué información útil sobre este tema has encontrado en nuestras publicaciones?",
+      "answer": "Nuestras publicaciones explican que la neutralidad no es falta de respeto: respetamos a las autoridades y obedecemos las leyes, pero nuestra adoración es solo para Jehová (Hechos 5:29). También recuerdan que saludar una bandera o cantar un himno nacional es un acto de devoción, y por eso los cristianos nos abstenemos, igual que los primeros cristianos se negaban a ofrecer incienso al emperador. Tener claros estos puntos nos ayuda a explicar nuestra postura con calma y convicción."
+     }
+    ]
+   }
   },
   {
    "range": "30 de noviembre al 6 de diciembre de 2026",
@@ -1402,6 +1443,14 @@ const DATA = {
   }
  ],
  "news": [
+  {
+   "cat": "Nuestra vida cristiana",
+   "title": "¿Por qué no participamos en ceremonias nacionalistas?",
+   "route": "#/vida/1",
+   "date": "2026-12-12",
+   "icon": "👥",
+   "color": "#7b2d8b"
+  },
   {
    "cat": "Estudio de La Atalaya",
    "title": "Razones y sugerencias para demostrar agradecimiento",

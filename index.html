@@ -94,6 +94,7 @@ h4.subh{font-size:15.5px;text-transform:uppercase;letter-spacing:.04em;color:var
 .woltema .k{font-weight:800;color:#555;letter-spacing:.03em;margin-bottom:4px}
 .wolart .qline{color:#555;font-weight:400}
 .wolart .extrabox .qline{color:var(--ink);font-weight:700}
+.videoband{background:#4a235a;color:#fff;font-weight:700;border-radius:12px;padding:14px 16px;margin:14px 0;font-size:16px;line-height:1.4}
 .pearl{border-bottom:1px solid var(--line);padding:12px 2px}
 .pearl:last-child{border-bottom:0}
 .pearl .pref{font-weight:700;font-size:17px}
@@ -391,8 +392,6 @@ function pensCardHTML(p, feat){
     '<div class="q">' + pensQuote(p.texto) + "</div>" +
     (p.referencia ? '<div class="pensref">' + esc(p.referencia) + "</div>" : "") +
     (p.aplicacion ? '<div class="pensapl">' + esc(p.aplicacion) + "</div>" : "") +
-    '<span class="tag">' + esc(p.tipo) + "</span>" +
-    (isAct ? ' <span class="tag penswk">Hoy</span>' : "") +
     "</div>";
 }
 /* ================= Utilidades ================= */
@@ -1242,7 +1241,7 @@ function homeHTML(){
   return '<h1 class="screen">Inicio</h1>' +
     dailyCard +
     favsHomeHTML() +
-    (pens ? '<h2 class="sec">Un pensamiento para meditar</h2><button class="cardbtn" data-go="#/pensamiento">' + pensCardHTML(pens, false) + "</button>" : "") +
+    (pens ? '<h2 class="sec">Un pensamiento para meditar</h2><div data-pensadmin="1">' + pensCardHTML(pens, false) + "</div>" : "") +
     newsHTML() +
     '<div class="foot">Fuentes oficiales: JW.ORG y la Biblioteca en Línea Watchtower</div>';
 }
@@ -1370,6 +1369,7 @@ function songPageHTML(wi, src){
   const wk = WEEKS[wi];
   const s = src === "atalaya" ? (wk.atalaya && wk.atalaya.song)
     : src === "atalaya-fin" ? (wk.atalaya && wk.atalaya.songEnd)
+    : src === "vida" ? (wk.vida && wk.vida.song)
     : (wk.tesoros && wk.tesoros.song);
   if (!s) return sinContenidoHTML("tesoros", wi, "\u266b", "Canción", () => "");
   const audio = s.audio ? '<audio class="songaudio" controls preload="none" data-pub="' + esc(s.audio.pub) + '" data-issue="' + esc(s.audio.issue) + '" data-track="' + s.audio.track + '"' + (s.audio.fallback ? ' data-fallback="' + esc(s.audio.fallback) + '"' : "") + '></audio>' : "";
@@ -1464,12 +1464,30 @@ function vidaHTML(wi){
   wi = resolveWi(wi);
   const wk = WEEKS[wi], v = wk.vida, p = wkPrefix(wi), id = "vida" + wkSuffix(wi);
   if (!v) return sinContenidoHTML("vida", wi, "👥", "Nuestra vida cristiana", w2 => w2.vida ? w2.vida.title : "Sin contenido");
+  /* Estilo guía/wol como en la vista previa aprobada: cinta naranja con la
+     fecha, canción en azul, título grande y video en banda morada. */
+  if (v.song){
+    let h = '<div class="wolband">' + esc(String(wk.range).toUpperCase()) + "</div>" +
+      wolSongRowHTML(v.song, "#/cancion/" + wi + "/vida") +
+      '<h1 class="woltitle">' + esc(v.title) + "</h1>" +
+      (v.subtitle ? '<p style="color:var(--muted);margin:4px 0 14px">' + esc(v.subtitle) + (v.duration ? " (" + esc(v.duration) + ")" : "") + "</p>" : "");
+    h += v.sections.map((s,i) => {
+      let sh = "";
+      if (s.video) sh += '<div class="videoband">▶ VIDEO: ' + esc(s.video) + "</div>";
+      if (s.label) sh += "<h2 class=\"sec\">" + esc(s.label) + "</h2>";
+      if (s.text) sh += blocks(s.text, p + "vida-" + i);
+      if (s.answer) sh += '<div class="ansbox"><div class="k">Respuesta</div>' + blocks(s.answer, p + "vida-" + i + "-ans") + "</div>";
+      return sh;
+    }).join("");
+    return h + weeksListHTML("vida", wi, "👥", w2 => w2.vida ? w2.vida.title : "Sin contenido") + noteBox(id);
+  }
   let h = head("Nuestra vida cristiana", chips([wk.range, v.subtitle, v.duration])) +
     guiaBtnHTML(wk, wi) +
     "<h1 class=\"screen\" style=\"font-size:20px\">" + esc(v.title) + "</h1>";
   if (v.image && v.imageAfterSection == null) h += oneImg(v.image, v.imageCaption, v.imageAlt || v.title);
   h += v.sections.map((s,i) => {
-    let sh = "<h2 class=\"sec\">" + esc(s.label) + "</h2>" + blocks(s.text, p + "vida-" + i);
+    let sh = "<h2 class=\"sec\">" + esc(s.label) + "</h2>" + (s.text ? blocks(s.text, p + "vida-" + i) : "");
+    if (s.answer) sh += '<div class="ansbox"><div class="k">Respuesta</div>' + blocks(s.answer, p + "vida-" + i + "-ans") + "</div>";
     if (v.image && v.imageAfterSection === i) sh += oneImg(v.image, v.imageCaption, v.imageAlt || v.title);
     return sh;
   }).join("");
@@ -1681,14 +1699,20 @@ function ajustesHTML(){
 /* Pensamiento elegido en la galería para verlo destacado; null = el
    de la semana. Al tocar una tarjeta de la galería se muestra arriba. */
 let pensSel = null;
+let pensTaps = 0, pensTapAt = 0;
 function pensamientoHTML(){
   if (!DATA.pensamientos || !DATA.pensamientos.length)
     return head("Un pensamiento para meditar") + '<div class="empty">Sin contenido</div>';
   const activo = pensActivo();
+  /* Los usuarios solo ven el pensamiento de hoy, según va apareciendo cada
+     día. La lista completa es solo para el administrador. */
+  if (!store.get("ar1_admin", false))
+    return head("Un pensamiento para meditar") + pensCardHTML(activo, true);
   const feat = (pensSel != null ? DATA.pensamientos.find(p => p.orden === pensSel) : null) || activo;
   const gal = DATA.pensamientos.map(p =>
     '<div data-pens="' + p.orden + '">' + pensCardHTML(p, false) + "</div>").join("");
   return head("Un pensamiento para meditar") +
+    '<p style="color:var(--muted);font-size:14.5px;margin:0 0 12px">Vista de administrador: ' + DATA.pensamientos.length + " pensamientos en rotación.</p>" +
     pensCardHTML(feat, true) +
     '<h2 class="sec">Todos los pensamientos</h2>' + gal;
 }
@@ -1979,6 +2003,19 @@ function render(){
     FAVS = FAVS.filter(f => f.id !== b.dataset.favdel);
     store.set("ar1_favs", FAVS);
     render();
+  }));
+  /* Administrador: 5 toques seguidos en la tarjeta del pensamiento activan
+     la vista completa de pensamientos solo en este dispositivo. */
+  app.querySelectorAll("[data-pensadmin]").forEach(el => el.addEventListener("click", () => {
+    const now = Date.now();
+    pensTaps = (now - pensTapAt < 2500) ? pensTaps + 1 : 1;
+    pensTapAt = now;
+    if (pensTaps >= 5){
+      pensTaps = 0;
+      store.set("ar1_admin", true);
+      toast("Modo administrador activado.");
+      location.hash = "#/pensamiento";
+    }
   }));
   /* Estrella ☆/★ junto al título de cada publicación para guardarla en
      Favoritos (también sigue en el menú ⋮ como «Marcadores»). */
